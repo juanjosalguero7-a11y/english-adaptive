@@ -180,7 +180,7 @@ function renderWorldMap(){
  });
  root.append(skillGrid);
  const mapTitle=document.createElement("div");mapTitle.className="world-section-title";
- mapTitle.innerHTML="<span class='section-kicker'>RUTA DE PROGRESIÓN</span><h3>Explora las cinco regiones</h3><p>Cada región contiene retos de gramática, vocabulario, comprensión, comunicación, escritura y escucha. Las zonas nuevas se abren al demostrar dominio, no solo por subir de XP.</p>";
+ mapTitle.innerHTML="<span class='section-kicker'>RUTA DE PROGRESIÓN</span><h3>Explora las cinco regiones</h3><p>Cada región trabaja cinco dimensiones: gramática, vocabulario, lectura, uso contextual (incluida producción escrita) y comprensión oral. Las zonas nuevas se abren al demostrar dominio, no solo por subir de XP.</p>";
  root.append(mapTitle);
  const path=document.createElement("div");path.className="world-path";
  WORLD_LEVELS.forEach((level,index)=>{
