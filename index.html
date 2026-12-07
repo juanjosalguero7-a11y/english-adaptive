@@ -216,7 +216,17 @@
     .lesson-banner small{color:var(--muted);font-size:.68rem}
     .lesson-progress-track{grid-column:1/-1}
     .course-note{margin-top:20px}
+
     .course-note p{margin-bottom:0}
+    .lesson-intro{padding:21px 18px}
+    .lesson-intro h2{font-size:1.35rem;margin:8px 0}
+    .lesson-intro>p{font-size:.92rem;line-height:1.6}
+    .lesson-examples{display:grid;gap:9px;margin:17px 0}
+    .lesson-example{background:#0d192b;border:1px solid #2a405b;border-radius:13px;padding:12px 13px;font-size:.86rem;line-height:1.5}
+    .lesson-example b{display:block;color:#e8f4ff;margin-bottom:3px}
+    .lesson-intro-foot{display:grid;gap:12px;margin-top:18px}
+    .lesson-intro-foot .primary{min-height:48px}
+
     .home-course-action{display:flex;flex-wrap:wrap}
     @media(min-width:600px){.course-unit{padding:20px}.lesson-node{padding:13px 15px}}
   </style>
@@ -251,7 +261,15 @@
       <div class="actions home-course-action"><button class="primary" id="openCourse">Continuar mi curso <span aria-hidden="true">→</span></button><span class="muted small" id="homeCourseStatus">Tu ruta de aprendizaje te espera</span></div>
       </div>
       <div id="lessonPlayer" class="hidden">
+      <div id="lessonIntro" class="card lesson-intro">
+        <span class="section-kicker">ANTES DE PRACTICAR</span>
+        <h2 id="lessonIntroTitle">Concepto de la lección</h2>
+        <p id="lessonConcept" class="muted"></p>
+        <div id="lessonExamples" class="lesson-examples"></div>
+        <div class="lesson-intro-foot"><span class="muted small">Después comprobarás si sabes reconocerlo, explicarlo y aplicarlo.</span><button class="primary" id="startLessonExercise">Empezar lección →</button></div>
+      </div>
       <div class="lesson-banner"><button class="back-course" id="backToCourse" aria-label="Volver al curso">‹</button><div><span class="section-kicker" id="lessonUnitLabel">UNIDAD 1</span><b id="lessonTitle">Lección</b><small id="lessonProgress">Ejercicio 1 de 2</small></div><div class="lesson-progress-track"><i id="lessonProgressFill"></i></div></div>
+      <div id="lessonExercise" class="hidden">
       <div class="row exercise-meta"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
       <div class="card exercise-card">
         <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="exercise-mark">01</span></div>
@@ -265,6 +283,7 @@
         <div id="reasonBox" class="hidden" style="margin-top:14px"><label for="reason" class="small muted">Explica brevemente tu razonamiento (opcional).</label><textarea id="reason" placeholder="Mi razonamiento es…"></textarea><div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div></div>
       </div>
       <p class="muted small dashboard-footnote">Cada respuesta aporta información para ajustar tus próximos ejercicios. No se trata solo de acertar, sino de comprender y transferir.</p>
+      </div>
       </div>
     </section>
     <section id="course" class="hidden">
