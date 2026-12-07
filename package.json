@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/*.test.mjs && node scripts/smoke-check.mjs"
+    "test": "node --check app.js && node --check curriculum.js && node --test scripts/*.test.mjs && node scripts/smoke-check.mjs"
   }
 }
