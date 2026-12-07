@@ -6,7 +6,13 @@ const sw = readFileSync("sw.js", "utf8");
 const engine = readFileSync("learning-engine.js", "utf8");
 const curriculum = readFileSync("curriculum.js", "utf8");
 
-const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+const htmlIds = new Set(allHtmlIds);
+const duplicateIds = allHtmlIds.filter((id, index) => allHtmlIds.indexOf(id) !== index);
+if (duplicateIds.length) {
+  console.error("Duplicate HTML IDs:", [...new Set(duplicateIds)].join(", "));
+  process.exitCode = 1;
+}
 const referencedIds = [...app.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]);
 const missing = [...new Set(referencedIds.filter((id) => !htmlIds.has(id)))];
 
@@ -36,7 +42,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v13"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v14"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -51,7 +57,7 @@ if (!curriculum.includes("remember-1") || !curriculum.includes("stop-check") || 
   process.exitCode = 1;
 }
 
-if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || !html.includes('id="lessonIntro"') || !html.includes('id="startLessonExercise"')) {
+if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || !html.includes('id="lessonIntro"') || !html.includes('id="startLessonExercise"') || !html.includes('id="courseCelebration"')) {
   console.error("Course path or lesson player is missing.");
   process.exitCode = 1;
 }
