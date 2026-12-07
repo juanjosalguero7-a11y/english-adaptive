@@ -112,12 +112,14 @@ function updateLessonBanner(){
 }
 function startLesson(id){
  const lesson=findLesson(id);if(!lesson||!lessonUnlocked(lesson))return;
- lessonSession={unitId:lesson.unitId,lessonId:id,index:0,intro:true};adaptivePractice=false;data.activeLesson=lessonSession;save();
+ lessonSession={unitId:lesson.unitId,lessonId:id,index:0,intro:true};adaptivePractice=false;data.lastLessonCompleted=null;data.activeLesson=lessonSession;save();
  activateTab("train");render();
 }
 function renderCourse(){
  const host=$("coursePath");if(!host)return;host.replaceChildren();
  const all=allLessons(),completed=data.completedLessons.length,total=all.length;
+ const celebration=$("courseCelebration");
+ if(data.lastLessonCompleted&&celebration){celebration.classList.remove("hidden");$("courseCelebrationTitle").textContent="¡"+(data.lastLessonTitle||"Lección")+" completada!";$("courseCelebrationText").textContent="Has ganado 30 XP y tu siguiente lección ya está disponible."}else if(celebration)celebration.classList.add("hidden");
  $("courseCompleted").textContent=completed;$("courseTotal").textContent=total;
  $("coursePercent").textContent=Math.round(completed/total*100)+"%";
  $("courseTotalFill").style.width=(completed/total*100)+"%";
@@ -240,7 +242,7 @@ $("next").onclick=()=>{
      lessonSession.index++;data.activeLesson=lessonSession;save();render();return;
    }
    if(!data.completedLessons.includes(lesson.id)){
-     data.completedLessons.push(lesson.id);grantXP(30);data.lastLessonCompleted=lesson.id;
+     data.completedLessons.push(lesson.id);grantXP(30);data.lastLessonCompleted=lesson.id;data.lastLessonTitle=lesson.title;
    }
    lessonSession=null;adaptivePractice=false;delete data.activeLesson;save();renderCourse();renderAchievements();refreshGame();
    activateTab("course");
