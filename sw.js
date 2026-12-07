@@ -1,4 +1,4 @@
-const CACHE="english-adaptive-v20";
+const CACHE="english-adaptive-v21";
 const ASSETS=["./","./index.html","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
