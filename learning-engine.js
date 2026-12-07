@@ -54,6 +54,38 @@ const EVIDENCE = {
       { text: "Te detienes para realizar una acción distinta.", correct: false }
     ],
     transfer: { prompt: "Siempre recordarás el viaje. Completa: I'll never forget ___ to Rome.", accepted: ["travelling", "traveling"] }
+  },
+  "adaptive-grammar": {
+    why: [
+      { text: "La respuesta debe respetar el tiempo y la estructura que exige el contexto.", correct: true },
+      { text: "La opción correcta siempre es la frase más larga.", correct: false },
+      { text: "El significado en español determina por sí solo la forma inglesa.", correct: false }
+    ],
+    transfer: { prompt: "El tren se fue antes de que llegáramos. Completa: By the time we arrived, the train ___.", accepted: ["had left"] }
+  },
+  "adaptive-vocabulary": {
+    why: [
+      { text: "El significado de una expresión se deduce por el contexto y su uso habitual.", correct: true },
+      { text: "Cada palabra conserva siempre su traducción literal.", correct: false },
+      { text: "Los phrasal verbs no pueden tener un significado propio.", correct: false }
+    ],
+    transfer: { prompt: "Could you ___ my dog while I'm away? (cuidar de)", accepted: ["look after"] }
+  },
+  "adaptive-reading": {
+    why: [
+      { text: "La respuesta debe estar respaldada por el texto, distinguiendo hechos e inferencias.", correct: true },
+      { text: "Debes elegir lo que probablemente ocurriría en la vida real, aunque el texto no lo diga.", correct: false },
+      { text: "Una palabra conocida basta para decidir sin leer el resto.", correct: false }
+    ],
+    transfer: { prompt: "Si un autor presenta una evidencia como prometedora pero insuficiente, su postura es: (cautious / certain)", accepted: ["cautious"] }
+  },
+  "adaptive-pragmatics": {
+    why: [
+      { text: "La intención, la relación entre interlocutores y el registro determinan la respuesta natural.", correct: true },
+      { text: "La respuesta más literal siempre es la más adecuada.", correct: false },
+      { text: "La cortesía solo depende de usar please.", correct: false }
+    ],
+    transfer: { prompt: "“Would you mind closing the door?” is a: (request / warning / promise)", accepted: ["request", "a request", "polite request", "a polite request"] }
   }
 };
 
