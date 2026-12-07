@@ -5,15 +5,21 @@ import { getEvidenceForSkill } from "../learning-engine.js";
 
 test("the adaptive bank has five valid exercises at each CEFR band", () => {
   const levels = ["A1","A2","B1","B2","C1"];
-  assert.equal(adaptiveExercises.length,25);
+  assert.equal(adaptiveExercises.length,30);
   assert.equal(new Set(adaptiveExercises.map(item=>item.id)).size,adaptiveExercises.length);
   for (const level of levels) {
     const items=adaptiveExercises.filter(item=>item.level===level);
-    assert.equal(items.length,5,level);
+    assert.equal(items.length,6,level);
     for (const item of items) {
-      assert.ok(item.options.length>=2,item.id);
-      assert.ok(Number.isInteger(item.answer),item.id);
-      assert.ok(item.answer>=0&&item.answer<item.options.length,item.id);
+      if(item.mode==="choice"){
+        assert.ok(item.options.length>=2,item.id);
+        assert.ok(Number.isInteger(item.answer),item.id);
+        assert.ok(item.answer>=0&&item.answer<item.options.length,item.id);
+      } else {
+        assert.ok(item.mode==="text",item.id);
+        assert.ok(item.accepted.length>0,item.id);
+        assert.ok(item.answerText,item.id);
+      }
       assert.ok(item.explain.length>15,item.id);
       assert.ok(item.domain&&item.skillId,item.id);
       assert.ok(getEvidenceForSkill(item.skillId),item.skillId);
