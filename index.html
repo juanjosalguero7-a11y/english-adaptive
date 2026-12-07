@@ -266,6 +266,35 @@
     #diagnosticRoot h3{margin:22px 0 8px}
     #diagnosticRoot .primary{margin-top:14px}
     @media(min-width:600px){.diagnostic-card{padding:25px}}
+  
+    /* World map: visible progression and evidence-based mastery */
+    .world-overview{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px;margin:12px 0 18px;background:linear-gradient(125deg,#183d49,#1c344b 55%,#30305b);border:1px solid #46616b;border-radius:22px}
+    .world-overview h3{font-size:1.28rem;margin:6px 0 4px;letter-spacing:-.03em}
+    .world-overview p{font-size:.78rem;color:#c5d6e4;margin:0;max-width:38ch}
+    .world-current{flex:0 0 100px;text-align:center;padding:11px 8px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff25}
+    .world-current span,.world-current small{display:block;font-size:.57rem;color:#d4e5e2;letter-spacing:.08em}
+    .world-current b{display:block;font-size:2rem;color:var(--accent);line-height:1.25}
+    .world-section-title{margin:23px 2px 11px}.world-section-title h3{font-size:1.08rem;margin:5px 0}.world-section-title p{font-size:.77rem;color:var(--muted);margin:0;max-width:54ch}
+    .world-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .world-skill{min-width:0;background:#111f33;border:1px solid #2a405a;border-radius:14px;padding:12px}
+    .world-skill-top{display:flex;flex-direction:column;gap:4px}.world-skill-top b{font-size:.8rem}.world-skill-top span{font-size:.63rem;color:var(--accent);font-weight:750}
+    .world-skill p{font-size:.68rem;color:var(--muted);min-height:32px;margin:7px 0 9px;line-height:1.4}
+    .world-track{height:6px;background:#293950;border-radius:10px;overflow:hidden}.world-track i{height:100%;display:block;background:linear-gradient(90deg,#7fc6ff,#a7f36b);border-radius:10px}
+    .world-path{display:grid;gap:12px;position:relative;padding:3px 0}
+    .world-zone{position:relative;background:linear-gradient(145deg,#14233a,#101a2d);border:1px solid #2a405d;border-radius:19px;padding:15px;overflow:hidden}
+    .world-zone:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#54718a}
+    .world-zone.current{border-color:var(--accent);box-shadow:0 0 0 1px #a7f36b25,0 12px 30px #0002}
+    .world-zone.current:before,.world-zone.mastered:before{background:var(--accent)}
+    .world-zone.locked{opacity:.52}
+    .world-zone-head{display:flex;align-items:center;gap:10px}.world-emblem{width:43px;height:43px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff18;border-radius:14px;font-size:1.35rem;flex:none}
+    .world-zone-head h4{font-size:.9rem;margin:0}.world-zone-head small{font-size:.66rem;color:var(--muted)}
+    .world-zone-state{margin-left:auto;text-align:right;font-size:.55rem;letter-spacing:.08em;color:var(--accent);font-weight:850;max-width:82px}
+    .world-zone-desc{font-size:.74rem;color:#b5c5d8;line-height:1.45;margin:12px 0}
+    .world-zone-progress{margin:12px 0}.world-zone-progress .row{font-size:.66rem;color:#c8d7e8;margin-bottom:7px}.world-zone-progress .row span{color:var(--accent);font-weight:800}
+    .world-zone button{width:100%;min-height:43px}
+    .world-footnote{line-height:1.5;margin:13px 3px 20px}
+    @media(max-width:390px){.world-overview{padding:15px;gap:8px}.world-current{flex-basis:88px}.world-skills{gap:7px}.world-skill{padding:10px}.world-skill-top span{font-size:.58rem}}
+
   </style>
 </head>
 <body>
@@ -326,6 +355,8 @@
     </section>
     <section id="course" class="hidden">
       <div class="course-intro"><span class="section-kicker">TU RECORRIDO</span><h2>Aprende paso a paso.</h2><p>Completa las lecciones para desbloquear nuevos retos. El orden te da estructura; tus resultados ajustan los repasos.</p><div class="course-summary"><div><b id="courseCompleted">0</b><span>lecciones completadas</span></div><div><b id="courseTotal">11</b><span>en este recorrido</span></div><div><b id="coursePercent">0%</b><span>del curso</span></div></div><div class="course-total-track"><i id="courseTotalFill"></i></div></div>
+      <div id="worldMap" class="world-map" aria-live="polite"></div>
+      <div class="section-kicker" style="margin:22px 3px 8px">TALLER DE ESTRUCTURAS · RUTA COMPLEMENTARIA</div>
       <div id="courseCelebration" class="course-celebration hidden" aria-live="polite"><span>🏆</span><div><b id="courseCelebrationTitle">Lección completada</b><p id="courseCelebrationText">Has desbloqueado el siguiente paso.</p></div></div>
       <div id="coursePath" class="course-path" aria-live="polite"></div>
       <div class="card course-note"><b>Tu progreso no es una carrera.</b><p class="muted small">Una lección se desbloquea al completar la anterior. Los repasos adaptativos pueden volver a aparecer aunque ya hayas avanzado, para comprobar que el conocimiento se mantiene.</p><div class="actions"><button class="secondary" id="courseAdaptivePractice">Entrenar mis puntos débiles</button></div></div>
