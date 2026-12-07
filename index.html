@@ -217,7 +217,13 @@
     .lesson-progress-track{grid-column:1/-1}
     .course-note{margin-top:20px}
 
+
+    .course-celebration{display:flex;align-items:center;gap:12px;padding:14px 15px;margin:12px 0 18px;background:linear-gradient(120deg,#1b3b37,#183047);border:1px solid #47745f;border-radius:16px}
+    .course-celebration>span{font-size:1.8rem}
+    .course-celebration b{display:block;font-size:.9rem}
+    .course-celebration p{margin:2px 0 0;color:#c0d8d0;font-size:.75rem}
     .course-note p{margin-bottom:0}
+
     .lesson-intro{padding:21px 18px}
     .lesson-intro h2{font-size:1.35rem;margin:8px 0}
     .lesson-intro>p{font-size:.92rem;line-height:1.6}
@@ -296,6 +302,7 @@
     </section>
     <section id="course" class="hidden">
       <div class="course-intro"><span class="section-kicker">TU RECORRIDO</span><h2>Aprende paso a paso.</h2><p>Completa las lecciones para desbloquear nuevos retos. El orden te da estructura; tus resultados ajustan los repasos.</p><div class="course-summary"><div><b id="courseCompleted">0</b><span>lecciones completadas</span></div><div><b id="courseTotal">11</b><span>en este recorrido</span></div><div><b id="coursePercent">0%</b><span>del curso</span></div></div><div class="course-total-track"><i id="courseTotalFill"></i></div></div>
+      <div id="courseCelebration" class="course-celebration hidden" aria-live="polite"><span>🏆</span><div><b id="courseCelebrationTitle">Lección completada</b><p id="courseCelebrationText">Has desbloqueado el siguiente paso.</p></div></div>
       <div id="coursePath" class="course-path" aria-live="polite"></div>
       <div class="card course-note"><b>Tu progreso no es una carrera.</b><p class="muted small">Una lección se desbloquea al completar la anterior. Los repasos adaptativos pueden volver a aparecer aunque ya hayas avanzado, para comprobar que el conocimiento se mantiene.</p><div class="actions"><button class="secondary" id="courseAdaptivePractice">Entrenar mis puntos débiles</button></div></div>
     </section>
