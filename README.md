@@ -11,7 +11,7 @@ Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido
 - **Transferencia:** una segunda actividad pide aplicar la regla en un contexto diferente.
 - **Progresión:** las lecciones se desbloquean en orden; los retos cierran cada unidad.
 - **Diagnóstico inicial:** 20 preguntas de A1 a C1 para estimar un punto de partida y obtener un perfil por gramática, vocabulario, comprensión y comunicación.
-- **Banco por niveles:** 25 ejercicios nuevos (cinco por nivel A1–C1), además del bloque gramatical inicial.
+- **Banco por niveles:** 30 ejercicios nuevos (seis por nivel A1–C1, incluidos ejercicios de producción escrita), además del bloque gramatical inicial.
 - **Práctica adaptativa:** después del diagnóstico, selecciona ejercicios del nivel estimado y niveles cercanos, dando más peso a las áreas con peor resultado y a los errores recientes.
 - **Retención:** cada respuesta programa una revisión según acierto y seguridad declarada.
 - **Motivación:** objetivos diarios, rachas, XP, niveles y medallas.
