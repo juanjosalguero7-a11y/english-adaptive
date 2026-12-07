@@ -30,7 +30,16 @@
     .bar{height:8px;background:#30394a;border-radius:10px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
     .small{font-size:.88rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
     footer{text-align:center;color:#8490a5;font-size:.78rem;padding:22px 0}
-    @media(min-width:600px){.wrap{padding-top:35px}.prompt{font-size:1.45rem}}
+    .game-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#243d70,#392f68 58%,#563c78);border:1px solid #6378b4;border-radius:22px;padding:18px;margin:0 0 16px;box-shadow:0 15px 40px #10172b88}
+    .game-hero:after{content:"✦";position:absolute;right:17px;top:-19px;font-size:110px;color:#ffffff12;transform:rotate(15deg)}
+    .hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.level-pill{background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:6px 11px;font-weight:750;font-size:.82rem}
+    .xp-line{height:10px;background:#111a35aa;border-radius:20px;overflow:hidden;margin:12px 0 6px}.xp-line i{display:block;height:100%;background:linear-gradient(90deg,#ffd56a,#fff0a8);border-radius:20px;transition:width .35s}
+    .hero-meta{display:flex;justify-content:space-between;color:#e0e7ff;font-size:.78rem}.mission{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff24;border-radius:13px;padding:10px 12px;margin-top:14px;font-size:.84rem;position:relative;z-index:1}
+    .mission-icon{font-size:1.35rem}.reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reward-tile{background:#202838;border:1px solid var(--line);border-radius:14px;padding:13px}.reward-tile b{display:block;font-size:1.2rem}.reward-tile span{font-size:.78rem;color:var(--muted)}
+    .badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement{display:flex;gap:10px;align-items:center;background:#202838;border:1px solid var(--line);border-radius:13px;padding:11px}.achievement.locked{opacity:.42;filter:grayscale(1)}.achievement .medal{font-size:1.55rem}.achievement b{display:block;font-size:.84rem}.achievement small{color:var(--muted);font-size:.72rem}
+    .option{transition:transform .15s,border-color .15s,background .15s}.option:active{transform:scale(.985)}
+    .card{backdrop-filter:blur(8px)}
+    @media(min-width:600px){.wrap{padding-top:35px}.prompt{font-size:1.45rem}.badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   </style>
 </head>
 <body>
@@ -58,7 +67,7 @@
     </section>
     <section id="progress" class="hidden">
       <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
-      <div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>\n      <div class="card"><h2>Revisión y siguiente paso</h2><p id="dueSummary" class="muted small">Calculando revisiones…</p><p id="recommendation" class="small"></p></div><div class="card"><h2>Dominio por habilidad</h2><p class="muted small">La precisión se calcula por cada distinción gramatical, no solo por tema general.</p><div id="skillsBreakdown" class="muted small">Completa nuevos ejercicios para generar el diagnóstico.</div></div>\n      <div class="card"><h2>Errores recurrentes</h2><div id="review" class="muted small">Todavía no hay patrones suficientes.</div></div>
+      <div class="card"><h2>Recompensas</h2><div class="reward-grid"><div class="reward-tile"><b id="rewardXP">0 XP</b><span>Experiencia total</span></div><div class="reward-tile"><b id="rewardLevel">Nivel 1</b><span>Tu nivel actual</span></div><div class="reward-tile"><b id="rewardBadges">0</b><span>Logros desbloqueados</span></div><div class="reward-tile"><b id="rewardDaily">0/5</b><span>Misión de hoy</span></div></div></div><div class="card"><h2>Medallas y logros</h2><div id="achievements" class="badge-grid"></div></div><div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>\n      <div class="card"><h2>Revisión y siguiente paso</h2><p id="dueSummary" class="muted small">Calculando revisiones…</p><p id="recommendation" class="small"></p></div><div class="card"><h2>Dominio por habilidad</h2><p class="muted small">La precisión se calcula por cada distinción gramatical, no solo por tema general.</p><div id="skillsBreakdown" class="muted small">Completa nuevos ejercicios para generar el diagnóstico.</div></div>\n      <div class="card"><h2>Errores recurrentes</h2><div id="review" class="muted small">Todavía no hay patrones suficientes.</div></div>
       <div class="card"><h2>Datos</h2><p class="muted small">El progreso se guarda en este dispositivo. Puedes exportarlo para conservar una copia.</p><div class="actions"><button class="secondary" id="export">Exportar datos</button><button class="secondary" id="reset">Borrar progreso</button></div></div>
     </section>
     <section id="profile" class="hidden">
