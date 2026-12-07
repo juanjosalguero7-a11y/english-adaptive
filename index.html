@@ -225,7 +225,14 @@
     .lesson-example{background:#0d192b;border:1px solid #2a405b;border-radius:13px;padding:12px 13px;font-size:.86rem;line-height:1.5}
     .lesson-example b{display:block;color:#e8f4ff;margin-bottom:3px}
     .lesson-intro-foot{display:grid;gap:12px;margin-top:18px}
+
     .lesson-intro-foot .primary{min-height:48px}
+    .word-bank-selected,.word-bank-choices{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:10px;background:#0b1728;border:1px dashed #3c526d;border-radius:13px;margin:9px 0}
+    .word-bank-choices{border-style:solid}
+    .word-chip{background:#20334c;border:1px solid #49617e;color:#f4f7ff;border-radius:10px;padding:9px 11px;font:inherit;font-size:.88rem}
+    .word-chip.selected{background:#294f42;border-color:#65a782}
+    .word-chip:active{transform:scale(.97)}
+
 
     .home-course-action{display:flex;flex-wrap:wrap}
     @media(min-width:600px){.course-unit{padding:20px}.lesson-node{padding:13px 15px}}
@@ -278,6 +285,7 @@
         <label for="confidence" class="small muted">¿Con cuánta seguridad respondes?</label><select id="confidence" style="width:100%;padding:10px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px"><option value="sure">Estoy seguro</option><option value="unsure" selected>Dudo entre opciones</option><option value="guess">Respondo por intuición</option></select>
         <label for="ruleSelect" class="small muted">¿Qué regla crees que se aplica?</label><select id="ruleSelect" style="width:100%;padding:11px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">No lo tengo claro / Prefiero no indicarlo</option><option value="remember-exp">Recordar una experiencia pasada · remember + -ing</option><option value="remember-task">Recordar realizar una tarea · remember + to</option><option value="stop-quit">Abandonar una actividad · stop + -ing</option><option value="stop-purpose">Detenerse para hacer algo · stop + to</option><option value="want-person">Querer que otra persona actúe · want + persona + to</option><option value="forget-task">Olvidar realizar una tarea · forget + to</option><option value="forget-exp">Recordar / no olvidar una experiencia · forget + -ing</option></select>
         <p class="prompt" id="question"></p><div class="options" id="options"></div>
+        <div id="wordBankBox" class="hidden word-bank" style="margin-top:15px"><label class="small muted">Construye la frase tocando las palabras en el orden correcto</label><div id="wordBankSelected" class="word-bank-selected"></div><div id="wordBankChoices" class="word-bank-choices"></div><div class="actions"><button class="primary" id="submitWordBank" disabled>Comprobar frase</button><button class="secondary" id="clearWordBank">Reiniciar</button></div></div>
         <div id="typedBox" class="hidden" style="margin-top:12px"><label for="typedAnswer" class="small muted">Escribe tu respuesta en inglés</label><input id="typedAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la frase completa…" style="width:100%;padding:12px;margin:6px 0 10px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit"><button class="primary" id="submitTyped">Comprobar respuesta</button></div>
         <div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="evidenceBox" class="card hidden" style="margin-top:14px" aria-live="polite"></div>
         <div id="reasonBox" class="hidden" style="margin-top:14px"><label for="reason" class="small muted">Explica brevemente tu razonamiento (opcional).</label><textarea id="reason" placeholder="Mi razonamiento es…"></textarea><div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div></div>
