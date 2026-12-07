@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync("index.html", "utf8");
 const app = readFileSync("app.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
+const engine = readFileSync("learning-engine.js", "utf8");
 
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 const referencedIds = [...app.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]);
@@ -27,20 +28,25 @@ if (missing.length) {
   console.log("DOM smoke check passed:", referencedIds.length, "static ID references found.");
 }
 
-for (const required of ["ruleSelect", "reasoningSummary", "feedback", "submitTyped"]) {
+for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "evidenceBox", "feedback", "submitTyped"]) {
   if (!htmlIds.has(required)) {
     console.error("Required interface element is missing:", required);
     process.exitCode = 1;
   }
 }
 
-if (!/const CACHE="english-adaptive-v5"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v6"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
 
-if (!html.includes('<script src="./app.js"></script>')) {
+if (!html.includes('<script type="module" src="./app.js"></script>')) {
   console.error("The application script is not linked from index.html.");
+  process.exitCode = 1;
+}
+
+if (!engine.includes("evaluateChoice") || !engine.includes("evaluateTextAnswer")) {
+  console.error("Learning engine exports are missing.");
   process.exitCode = 1;
 }
 
