@@ -225,14 +225,7 @@ function renderWordBank(exercise){
  exercise.wordBank.forEach(word=>{if(available[word]<=0)return;available[word]--;const b=document.createElement("button");b.type="button";b.className="word-chip";b.textContent=word;b.onclick=()=>{wordBankSelection.push(word);renderWordBank(exercise)};choices.append(b)});
  $("submitWordBank").disabled=wordBankSelection.length===0;
 }
-$("submitWordBank").onclick=()=>{const v=wordBankSelection.join(" ");if(v)answer(null,v)};
-$("clearWordBank").onclick=()=>{wordBankSelection=[];renderWordBank(current)};
-function renderWordBank(exercise){
- const selected=$("wordBankSelected"),choices=$("wordBankChoices");selected.replaceChildren();choices.replaceChildren();
- wordBankSelection.forEach((word,index)=>{const b=document.createElement("button");b.type="button";b.className="word-chip selected";b.textContent=word;b.onclick=()=>{wordBankSelection.splice(index,1);renderWordBank(exercise)};selected.append(b)});
- exercise.wordBank.forEach((word,index)=>{const used=wordBankSelection.filter(x=>x===word).length,available=exercise.wordBank.slice(0,index).filter(x=>x===word).length>=used;if(!available)return;const b=document.createElement("button");b.type="button";b.className="word-chip";b.textContent=word;b.onclick=()=>{wordBankSelection.push(word);renderWordBank(exercise)};choices.append(b)});
- $("submitWordBank").disabled=wordBankSelection.length===0;
-}$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()});
+$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()});
 $("reason").addEventListener("input",()=>{if(attempt){attempt.reason=$("reason").value;save()}});$("confidence").addEventListener("change",()=>{if(attempt){attempt.confidence=$("confidence").value;save()}});
 $("next").onclick=()=>{
  if(adaptivePractice){render();return}
