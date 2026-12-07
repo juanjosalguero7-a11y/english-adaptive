@@ -10,7 +10,9 @@ Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido
 - **Comprensión:** después de responder, se comprueba si el alumno puede justificar la estructura elegida.
 - **Transferencia:** una segunda actividad pide aplicar la regla en un contexto diferente.
 - **Progresión:** las lecciones se desbloquean en orden; los retos cierran cada unidad.
-- **Práctica adaptativa:** prioriza habilidades con errores recientes, menor precisión o repasos pendientes.
+- **Diagnóstico inicial:** 20 preguntas de A1 a C1 para estimar un punto de partida y obtener un perfil por gramática, vocabulario, comprensión y comunicación.
+- **Banco por niveles:** 25 ejercicios nuevos (cinco por nivel A1–C1), además del bloque gramatical inicial.
+- **Práctica adaptativa:** después del diagnóstico, selecciona ejercicios del nivel estimado y niveles cercanos, dando más peso a las áreas con peor resultado y a los errores recientes.
 - **Retención:** cada respuesta programa una revisión según acierto y seguridad declarada.
 - **Motivación:** objetivos diarios, rachas, XP, niveles y medallas.
 - **Evolución:** estadísticas por habilidad, comprensión y transferencia.
@@ -25,7 +27,7 @@ La app no mide únicamente si una respuesta es correcta. Mantiene evidencias sep
 4. Transferencia a una frase nueva.
 5. Retención mediante repasos.
 
-El curso proporciona una secuencia común; la práctica adaptativa prioriza las habilidades que necesitan más atención.
+El recorrido guiado inicial conserva su secuencia; una vez completado el diagnóstico, la práctica adaptativa usa el perfil estimado para evitar empezar obligatoriamente desde A1. La estimación es provisional y se contrasta con nuevos ejercicios.
 
 ## Privacidad y almacenamiento
 
@@ -62,5 +64,7 @@ https://juanjosalguero7-a11y.github.io/english-adaptive/
 
 - La corrección de respuestas escritas utiliza variantes aceptadas explícitas; no interpreta cualquier frase mediante un modelo de lenguaje.
 - La comprensión se evalúa con opciones estructuradas, no mediante análisis semántico libre.
-- La ruta actual es el primer bloque de contenidos; no representa todavía un curso completo de todos los niveles del inglés.
+- El diagnóstico es orientativo: 20 preguntas no equivalen a una certificación MCER ni bastan para determinar con precisión el nivel oral y escrito.
+- El banco A1–C1 es una primera capa de práctica, no un curso completo de todos los contenidos de cada nivel.
+- Las explicaciones escritas se guardan, pero no se califican semánticamente con IA.
 - El progreso permanece en el dispositivo donde se utiliza la app.
