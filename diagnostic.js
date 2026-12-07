@@ -62,3 +62,26 @@ export function initDiagnostic(){
  }
  render();return render;
 }
+
+export function getDiagnosticProfile() {
+  const state = read();
+  if (!state.finished || state.answers.length < QUESTIONS.length) return null;
+  const byLevel = {}, domains = {};
+  QUESTIONS.forEach(q => {
+    const answer = state.answers.find(item => item.id === q.id);
+    if (!answer) return;
+    byLevel[q.level] ||= {correct:0,total:0};
+    domains[q.domain] ||= {correct:0,total:0,rate:0};
+    byLevel[q.level].total++;
+    domains[q.domain].total++;
+    if (answer.correct) { byLevel[q.level].correct++; domains[q.domain].correct++; }
+  });
+  let level = "A1";
+  for (const candidate of LEVELS) {
+    const score = byLevel[candidate];
+    if (!score || score.total < 4 || score.correct < 3) break;
+    level = candidate;
+  }
+  Object.values(domains).forEach(score => { score.rate = score.total ? score.correct / score.total : 0; });
+  return {level,domains,completedAt:state.startedAt || null};
+}
