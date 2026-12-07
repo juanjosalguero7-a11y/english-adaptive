@@ -1,5 +1,7 @@
 import { getEvidenceForSkill, evaluateChoice, evaluateTextAnswer } from "./learning-engine.js";
 import { curriculum } from "./curriculum.js";
+import { initDiagnostic } from "./diagnostic.js";
+const renderDiagnostic = initDiagnostic();
 // Motor adaptativo local inspirado en prácticas abiertas de repetición espaciada.
 const exercises = [
 {id:"r1",topic:"Remember",skillId:"remember-exp",skill:"Remember · experiencia pasada",mode:"choice",instruction:"Recuerdas una experiencia que viviste.",question:"¿Qué significa «Recuerdo haber conocido a Sarah»?",options:["I remember to meet Sarah.","I remember meeting Sarah.","I remembered to meet Sarah."],answer:1,explain:"Remember + -ing presenta una acción pasada que recuerdas como experiencia.",contrast:"Remember + to + verbo significa acordarse de realizar una tarea: «Remember to call Sarah»."},
@@ -246,8 +248,9 @@ $("next").onclick=()=>{
 };
 function activateTab(tab){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- ["train","course","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
+ ["train","course","diagnostic","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
  if(tab==="course")renderCourse();
+ if(tab==="diagnostic")renderDiagnostic();
  if(tab==="train"&&!lessonSession&&!adaptivePractice)render();
  if(tab==="progress"){progress();refreshGame();renderAchievements()}
 }
