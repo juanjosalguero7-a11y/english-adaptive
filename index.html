@@ -40,6 +40,106 @@
     .option{transition:transform .15s,border-color .15s,background .15s}.option:active{transform:scale(.985)}
     .card{backdrop-filter:blur(8px)}
     @media(min-width:600px){.wrap{padding-top:35px}.prompt{font-size:1.45rem}.badge-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+    /* Visual redesign v1: learning dashboard */
+    :root{
+      color-scheme:dark;--bg:#090f1d;--panel:#111c30;--panel2:#1a2941;
+      --text:#f4f7ff;--muted:#9eacc4;--accent:#a7f36b;--good:#75e0b0;
+      --bad:#ff929b;--line:#263750;
+    }
+    *{box-sizing:border-box}
+    body{
+      background:
+        radial-gradient(ellipse at 82% -8%,#244b55 0,transparent 34%),
+        radial-gradient(ellipse at 0% 38%,#182b4b 0,transparent 38%),
+        #090f1d;
+      color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing:.005em;
+    }
+    .wrap{max-width:720px;padding:24px 18px calc(42px + env(safe-area-inset-bottom))}
+    header{padding:18px 4px 24px}
+    header .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.7rem;letter-spacing:.16em}
+    header .eyebrow:before{content:"";width:20px;height:2px;background:var(--accent);border-radius:4px}
+    h1{font-size:clamp(2rem,8vw,2.65rem);letter-spacing:-.055em;font-weight:850;margin:8px 0 5px}
+    header p{font-size:.94rem;color:#b1bfd4;max-width:34ch}
+    nav{position:sticky;top:8px;z-index:5;gap:5px;background:#101b2cdd;border:1px solid #2a3a53;padding:5px;border-radius:16px;margin:0 0 18px;backdrop-filter:blur(18px);box-shadow:0 8px 26px #0004}
+    nav button{padding:11px 8px;border-radius:11px;font-size:.88rem;letter-spacing:.01em}
+    nav button.active{background:#263a51;color:var(--accent);box-shadow:inset 0 0 0 1px #3b5368}
+    .game-hero{
+      background:linear-gradient(125deg,#183d49 0%,#1c344b 48%,#30305b 100%);
+      border:1px solid #46616b;border-radius:25px;padding:21px 19px 18px;margin-bottom:20px;
+      box-shadow:0 18px 45px #0005;isolation:isolate
+    }
+    .game-hero:after{content:"✳";right:12px;top:-35px;font-size:145px;color:#d9ffbd12}
+    .hero-top{align-items:flex-start}
+    .game-hero .small{font-size:.68rem;letter-spacing:.14em;font-weight:800}
+    .game-hero .hero-top div div+div{font-size:1.55rem!important;letter-spacing:-.04em;line-height:1.2;margin-top:5px}
+    .level-pill{background:#a7f36b;color:#132319;border:0;padding:7px 12px;font-size:.72rem;letter-spacing:.04em}
+    .xp-line{height:9px;background:#081c28;margin:17px 0 8px}
+    .xp-line i{background:linear-gradient(90deg,#a7f36b,#e2ff9d);box-shadow:0 0 14px #b5ff7c66}
+    .hero-meta{font-size:.72rem;color:#d0dfeb}
+    .mission{background:#ffffff0d;border-color:#ffffff20;border-radius:12px;padding:11px 12px;font-size:.78rem}
+    .row{align-items:center}
+    .tag{background:#172a38;color:var(--accent);border:1px solid #365345;border-radius:8px;font-size:.68rem;letter-spacing:.09em;padding:6px 9px}
+    #train>.row{margin:0 2px 10px}
+    .card{
+      background:linear-gradient(155deg,#142139 0%,#101a2d 100%);
+      border:1px solid #293b56;border-radius:22px;padding:20px;margin:11px 0;
+      box-shadow:0 14px 35px #0003;backdrop-filter:none
+    }
+    #train>.card{padding:21px 18px}
+    h2{font-size:1.12rem;letter-spacing:-.025em;font-weight:760}
+    h3{font-size:1rem}
+    #skill{font-size:1.02rem;color:#d8e5f7}
+    #instruction{line-height:1.45;margin:8px 0 16px}
+    label.small{display:block;color:#aabbd2;font-size:.78rem;line-height:1.45}
+    select,input,textarea{
+      background:#0b1526!important;color:#f4f7ff!important;border:1px solid #31445f!important;
+      border-radius:12px!important;min-height:46px;outline:none
+    }
+    select:focus,input:focus,textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px #a7f36b1c}
+    .prompt{font-size:clamp(1.35rem,5vw,1.75rem);letter-spacing:-.035em;line-height:1.35;margin:22px 0 18px;font-weight:780}
+    .options{gap:10px}
+    .option{
+      position:relative;background:#17263d;border:1px solid #31445f;border-radius:15px;
+      padding:15px 15px 15px 17px;font-size:.96rem;line-height:1.45;min-height:58px;
+    }
+    .option:hover{background:#1d304a;border-color:#678096}
+    .option:active{transform:scale(.99)}
+    button.primary{background:var(--accent);color:#142016;border:0;border-radius:13px;padding:13px 18px;font-weight:800;box-shadow:0 5px 16px #a7f36b22}
+    button.primary:active{transform:translateY(1px)}
+    button.secondary{background:#1a2a42;color:#dce8f8;border:1px solid #354a66;border-radius:12px}
+    .feedback{background:#172a3a;border:1px solid #426273;border-radius:15px;padding:16px;line-height:1.55}
+    .feedback.good{background:#12352d;border-color:#3a8b69}
+    .feedback.bad{background:#3a202c;border-color:#985260}
+    #evidenceBox{background:#0d192b;border-color:#354a66;padding:16px}
+    .stats{gap:9px}
+    .stat{background:#0d192b;border:1px solid #263a55;border-radius:15px;padding:13px 11px}
+    .stat b{font-size:1.5rem;letter-spacing:-.04em;color:#f4f7ff}
+    .stat span{font-size:.7rem;line-height:1.3;display:block;margin-top:3px}
+    .bar{background:#263750;height:7px}
+    .bar i{background:var(--accent)}
+    .reward-tile,.achievement{background:#0d192b;border:1px solid #293d59;border-radius:15px}
+    .reward-tile b{font-size:1.35rem;color:var(--accent);letter-spacing:-.03em}
+    .reward-tile span{font-size:.72rem}
+    .achievement{padding:13px 11px}
+    .achievement .medal{font-size:1.7rem}
+    .achievement b{font-size:.78rem}
+    .small{line-height:1.5}
+    .actions{gap:9px}
+    footer{color:#71839e;font-size:.72rem}
+    @media(max-width:420px){
+      .wrap{padding-left:14px;padding-right:14px}
+      header{padding-top:12px}
+      .game-hero{padding:18px 16px}
+      #train>.card{padding:18px 15px}
+      .card{padding:17px 15px}
+      .stats{gap:6px}
+      .stat{padding:11px 8px}
+      .stat b{font-size:1.3rem}
+      .badge-grid{gap:7px}
+    }
+    @media(min-width:700px){.wrap{padding-top:38px}.card{padding:24px}}
   </style>
 </head>
 <body>
