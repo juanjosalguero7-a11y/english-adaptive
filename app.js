@@ -137,7 +137,7 @@ function renderCourse(){
    const list=document.createElement("div");list.className="lesson-list";
    unit.lessons.forEach((lesson)=>{
      const done=data.completedLessons.includes(lesson.id),unlocked=lessonUnlocked({...lesson,unitId:unit.id});
-     const btn=document.createElement("button");btn.type="button";btn.className="lesson-node"+(done?" done":!unlocked?" locked":" current");btn.disabled=!done&&!unlocked;
+     const btn=document.createElement("button");btn.type="button";btn.className="lesson-node"+(done?" done":!unlocked?" locked":" current");btn.disabled=!unlocked;
      const node=document.createElement("span");node.className="node-icon";node.textContent=done?"✓":!unlocked?"🔒":lesson.kind==="RETO"?"★":"▶";
      const textWrap=document.createElement("span");textWrap.className="node-copy";
      const name=document.createElement("b");name.textContent=lesson.title;
@@ -145,7 +145,7 @@ function renderCourse(){
      textWrap.append(name,goal);
      const kind=document.createElement("span");kind.className="node-kind";kind.textContent=done?"COMPLETADA":lesson.kind;
      btn.append(node,textWrap,kind);
-     if(!done&&unlocked)btn.onclick=()=>startLesson(lesson.id);
+     if(unlocked)btn.onclick=()=>startLesson(lesson.id);
      list.append(btn);
    });
    section.append(list);host.append(section);
