@@ -5,11 +5,11 @@ import { getEvidenceForSkill } from "../learning-engine.js";
 
 test("the adaptive bank has six valid exercises at each CEFR band", () => {
   const levels = ["A1","A2","B1","B2","C1"];
-  assert.equal(adaptiveExercises.length,30);
+  assert.equal(adaptiveExercises.length,35);
   assert.equal(new Set(adaptiveExercises.map(item=>item.id)).size,adaptiveExercises.length);
   for (const level of levels) {
     const items=adaptiveExercises.filter(item=>item.level===level);
-    assert.equal(items.length,6,level);
+    assert.equal(items.length,7,level);
     for (const item of items) {
       if(item.mode==="choice"){
         assert.ok(item.options.length>=2,item.id);
@@ -29,5 +29,5 @@ test("the adaptive bank has six valid exercises at each CEFR band", () => {
 
 test("adaptive content covers the four diagnostic skill domains", () => {
   const domains=new Set(adaptiveExercises.map(item=>item.domain));
-  for (const domain of ["Gramática","Vocabulario","Comprensión","Uso contextual"]) assert.ok(domains.has(domain),domain);
+  for (const domain of ["Gramática","Vocabulario","Comprensión","Uso contextual","Comprensión oral"]) assert.ok(domains.has(domain),domain);
 });
