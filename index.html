@@ -44,7 +44,7 @@
       <div class="row"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
       <div class="card">
         <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="muted small">≈ 5 min</span></div>
-        <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p>
+        <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p><label for="confidence" class="small muted">¿Con cuánta seguridad respondes?</label><select id="confidence" style="width:100%;padding:10px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px"><option value="sure">Estoy seguro</option><option value="unsure" selected>Dudo entre opciones</option><option value="guess">Respondo por intuición</option></select>
         <p class="prompt" id="question"></p>
         <div class="options" id="options"></div><div id="typedBox" class="hidden" style="margin-top:12px"><label for="typedAnswer" class="small muted">Escribe tu respuesta en inglés</label><input id="typedAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la frase completa…" style="width:100%;padding:12px;margin:6px 0 10px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit"><button class="primary" id="submitTyped">Comprobar respuesta</button></div>
         <div id="feedback" class="feedback hidden" aria-live="polite"></div>
