@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Entrenamiento personal de inglés adaptativo.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>English Adaptive</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131b;--panel:#191e2a;--panel2:#222a39;--text:#f4f6fb;--muted:#aab3c4;--accent:#8ca9ff;--good:#67d6a0;--bad:#ff8c91;--line:#30394a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2540 0,var(--bg) 48%);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:22px 18px calc(38px + env(safe-area-inset-bottom))}
+    header{padding:18px 2px 22px}header .eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}h1{font-size:2rem;line-height:1.12;margin:7px 0}header p{color:var(--muted);margin:8px 0 0}
+    nav{display:flex;gap:8px;background:#111722;border:1px solid var(--line);padding:5px;border-radius:15px;margin-bottom:18px}
+    nav button{flex:1;background:transparent;color:var(--muted);border:0;padding:11px 8px;border-radius:11px;font-weight:650;font-size:.95rem}nav button.active{background:var(--panel2);color:var(--text)}
+    .card{background:linear-gradient(145deg,var(--panel),#171c27);border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 12px 35px #0002}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.tag{font-size:.76rem;color:var(--accent);background:#263453;padding:5px 9px;border-radius:30px;font-weight:700}
+    h2{font-size:1.18rem;margin:0 0 12px}h3{font-size:1.05rem;margin:12px 0 6px}
+    .prompt{font-size:1.28rem;font-weight:700;line-height:1.4;margin:16px 0}.options{display:grid;gap:9px}
+    .option{width:100%;text-align:left;background:#202838;border:1px solid #354258;color:var(--text);padding:14px;border-radius:13px;font-size:1rem}
+    .option:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.option:disabled{opacity:.85}
+    button.primary{background:var(--accent);color:#101522;border:0;border-radius:12px;padding:12px 16px;font-weight:750;font-size:1rem}
+    button.secondary{background:#242d3d;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:650}
+    textarea{width:100%;min-height:88px;resize:vertical;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
+    .feedback{border-radius:13px;padding:14px;margin-top:14px;background:#222a39;border:1px solid var(--line)}.feedback.good{border-color:#357e60}.feedback.bad{border-color:#9c4c56}
+    .feedback strong{display:block;margin-bottom:5px}.hidden{display:none!important}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#202838;border-radius:13px;padding:13px}.stat b{display:block;font-size:1.4rem}.stat span{font-size:.78rem;color:var(--muted)}
+    .bar{height:8px;background:#30394a;border-radius:10px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+    .small{font-size:.88rem}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    footer{text-align:center;color:#8490a5;font-size:.78rem;padding:22px 0}
+    @media(min-width:600px){.wrap{padding-top:35px}.prompt{font-size:1.45rem}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="eyebrow">Tu entrenamiento personal</div><h1>English Adaptive</h1><p>Comprende la lógica. Practica. Transfiere lo aprendido.</p></header>
+  <nav aria-label="Secciones">
+    <button class="active" data-tab="train">Entrenar</button><button data-tab="progress">Progreso</button><button data-tab="profile">Método</button>
+  </nav>
+  <main>
+    <section id="train">
+      <div class="row"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
+      <div class="card">
+        <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="muted small">≈ 5 min</span></div>
+        <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p>
+        <p class="prompt" id="question"></p>
+        <div class="options" id="options"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <div id="reasonBox" class="hidden" style="margin-top:14px">
+          <label for="reason" class="small muted">Explica brevemente por qué has elegido esa respuesta (opcional).</label>
+          <textarea id="reason" placeholder="Mi razonamiento es…"></textarea>
+          <div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div>
+        </div>
+      </div>
+      <p class="muted small">No buscamos solo acertar: queremos comprobar si puedes aplicar la diferencia en una situación nueva.</p>
+    </section>
+    <section id="progress" class="hidden">
+      <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
+      <div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>
+      <div class="card"><h2>Datos</h2><p class="muted small">El progreso se guarda en este dispositivo. Puedes exportarlo para conservar una copia.</p><div class="actions"><button class="secondary" id="export">Exportar datos</button><button class="secondary" id="reset">Borrar progreso</button></div></div>
+    </section>
+    <section id="profile" class="hidden">
+      <div class="card"><h2>Cómo trabajamos</h2><p>La app combina una explicación breve con práctica y comprobación del razonamiento.</p><ol><li><b>Reconocimiento:</b> identificar la estructura correcta.</li><li><b>Comprensión:</b> explicar qué significa y por qué.</li><li><b>Transferencia:</b> aplicar la idea en otro contexto.</li><li><b>Retención:</b> volver a comprobarlo más adelante.</li></ol></div>
+      <div class="card"><h2>Adaptación inicial</h2><p class="muted">Si fallas, la explicación contrasta los significados y te propone otra oportunidad. Estos primeros ejercicios usan reglas sencillas; todavía no hay un modelo de IA ni diagnóstico automático avanzado.</p></div>
+    </section>
+  </main>
+  <footer>Versión inicial · Tus respuestas permanecen en tu dispositivo</footer>
+</div>
+<script src="./app.js"></script>
+</body></html>
