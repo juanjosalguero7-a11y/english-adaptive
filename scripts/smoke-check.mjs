@@ -44,7 +44,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v23"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v24"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -69,12 +69,12 @@ if (!app.includes("function renderCourse()") || !app.includes("function startLes
   process.exitCode = 1;
 }
 
-if (!diagnostic.includes("initDiagnostic") || !diagnostic.includes("C1") || !html.includes('id="diagnosticRoot"') || !html.includes('data-tab="diagnostic"')) {
+if (!diagnostic.includes("initDiagnostic") || !diagnostic.includes("C1") || !html.includes('id="diagnosticRoot"') || !html.includes('id="audioPrompt"') || !html.includes('data-tab="diagnostic"')) {
   console.error("Placement diagnostic is missing or incomplete.");
   process.exitCode = 1;
 }
 
-if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 30 || !app.includes("getDiagnosticProfile")) {
+if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 35 || !app.includes("getDiagnosticProfile")) {
   console.error("Level-based adaptive practice is missing or incomplete.");
   process.exitCode = 1;
 }
