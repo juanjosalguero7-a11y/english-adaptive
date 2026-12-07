@@ -46,17 +46,17 @@ if (!html.includes('<script type="module" src="./app.js"></script>')) {
   process.exitCode = 1;
 }
 
-if (!curriculum.includes("remember-1") || !curriculum.includes("stop-check") || !curriculum.includes("forget-check")) {
+if (!curriculum.includes("remember-1") || !curriculum.includes("stop-check") || !curriculum.includes("forget-check") || (curriculum.match(/concept:/g) || []).length < 10) {
   console.error("Structured course curriculum is incomplete.");
   process.exitCode = 1;
 }
 
-if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"')) {
+if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || !html.includes('id="lessonIntro"') || !html.includes('id="startLessonExercise"')) {
   console.error("Course path or lesson player is missing.");
   process.exitCode = 1;
 }
 
-if (!app.includes("function renderCourse()") || !app.includes("function startLesson(") || !app.includes("data.completedLessons")) {
+if (!app.includes("function renderCourse()") || !app.includes("function startLesson(") || !app.includes("function renderLessonIntro()") || !app.includes("data.completedLessons")) {
   console.error("Course progression logic is missing.");
   process.exitCode = 1;
 }
