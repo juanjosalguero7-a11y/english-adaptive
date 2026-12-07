@@ -28,7 +28,7 @@ const exercises = [
 ];
 const KEY="englishAdaptive.v1",DAY=86400000,$=id=>document.getElementById(id);
 let data;try{data=JSON.parse(localStorage.getItem(KEY)||"null")||{attempts:[],index:0,streak:0}}catch{data={attempts:[],index:0,streak:0}}
-if(!Array.isArray(data.attempts))data.attempts=[];if(!Array.isArray(data.completedLessons))data.completedLessons=[];data.xp=Number(data.xp)||0;data.unlockedBadges=Array.isArray(data.unlockedBadges)?data.unlockedBadges:[];data.bestStreak=Number(data.bestStreak)||0;let current,answered=false,attempt=null,lessonSession=data.activeLesson||null,wordBankSelection=[];
+if(!Array.isArray(data.attempts))data.attempts=[];if(!Array.isArray(data.completedLessons))data.completedLessons=[];data.xp=Number(data.xp)||0;data.unlockedBadges=Array.isArray(data.unlockedBadges)?data.unlockedBadges:[];data.bestStreak=Number(data.bestStreak)||0;let current,answered=false,attempt=null,lessonSession=data.activeLesson||null,adaptivePractice=false,wordBankSelection=[];
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 const BADGES=[
 {id:"first",icon:"🌱",name:"Primer paso",desc:"Completa tu primer ejercicio",test:d=>d.attempts.length>=1},
@@ -112,7 +112,7 @@ function updateLessonBanner(){
 }
 function startLesson(id){
  const lesson=findLesson(id);if(!lesson||!lessonUnlocked(lesson))return;
- lessonSession={unitId:lesson.unitId,lessonId:id,index:0,intro:true};data.activeLesson=lessonSession;save();
+ lessonSession={unitId:lesson.unitId,lessonId:id,index:0,intro:true};adaptivePractice=false;data.activeLesson=lessonSession;save();
  activateTab("train");render();
 }
 function renderCourse(){
@@ -158,13 +158,16 @@ function render(){
    else current=exercises.find(x=>x.id===lesson.exerciseIds[lessonSession.index])||exercises[0];
  }else current=choose();
  answered=false;attempt=null;
- if($("homeDashboard"))$("homeDashboard").classList.toggle("hidden",!!lessonSession);
- if($("lessonPlayer"))$("lessonPlayer").classList.toggle("hidden",!lessonSession);
+ if($("homeDashboard"))$("homeDashboard").classList.toggle("hidden",!!lessonSession||adaptivePractice);
+ if($("lessonPlayer"))$("lessonPlayer").classList.toggle("hidden",!lessonSession&&!adaptivePractice);
  if(lessonSession){
    updateLessonBanner();
    $("lessonIntro").classList.toggle("hidden",!lessonSession.intro);
    $("lessonExercise").classList.toggle("hidden",!!lessonSession.intro);
    if(lessonSession.intro)renderLessonIntro();
+ }else if(adaptivePractice){
+   $("lessonIntro").classList.add("hidden");$("lessonExercise").classList.remove("hidden");
+   $("lessonUnitLabel").textContent="ENTRENAMIENTO PERSONALIZADO";$("lessonTitle").textContent="Práctica adaptativa";$("lessonProgress").textContent="La siguiente pregunta se elige según tus resultados";$("lessonProgressFill").style.width="0%";
  }
  refreshGame();if($("evidenceBox")){$("evidenceBox").classList.add("hidden");$("evidenceBox").replaceChildren()}$("submitTyped").disabled=false;$("confidence").disabled=false;$("confidence").value="unsure";if($("ruleSelect")){$("ruleSelect").disabled=false;$("ruleSelect").value=""}let e=current;$("topic").textContent=e.topic.toUpperCase()+" · USO";$("skill").textContent=e.skill;$("instruction").textContent=e.instruction;$("question").textContent=e.question;$("counter").textContent=lessonSession?"Lección · "+(lessonSession.index+1)+"/"+findLesson(lessonSession.lessonId).exerciseIds.length:"Práctica adaptativa";$("options").innerHTML="";$("typedBox").classList.toggle("hidden",e.mode!=="text");$("wordBankBox").classList.toggle("hidden",e.mode!=="wordbank");$("typedAnswer").value="";if(e.mode==="choice")e.options.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i,"");$("options").append(b)});if(e.mode==="wordbank")renderWordBank(e);$("feedback").className="feedback hidden";$("reasonBox").classList.add("hidden");$("reason").value="";if($("confidence"))$("confidence").value="unsure"}
 
@@ -230,6 +233,7 @@ function renderWordBank(exercise){
 }$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()});
 $("reason").addEventListener("input",()=>{if(attempt){attempt.reason=$("reason").value;save()}});$("confidence").addEventListener("change",()=>{if(attempt){attempt.confidence=$("confidence").value;save()}});
 $("next").onclick=()=>{
+ if(adaptivePractice){render();return}
  if(lessonSession){
    const lesson=findLesson(lessonSession.lessonId);
    if(lessonSession.index+1<lesson.exerciseIds.length){
@@ -238,7 +242,7 @@ $("next").onclick=()=>{
    if(!data.completedLessons.includes(lesson.id)){
      data.completedLessons.push(lesson.id);grantXP(30);data.lastLessonCompleted=lesson.id;
    }
-   lessonSession=null;delete data.activeLesson;save();renderCourse();renderAchievements();refreshGame();
+   lessonSession=null;adaptivePractice=false;delete data.activeLesson;save();renderCourse();renderAchievements();refreshGame();
    activateTab("course");
    $("homeCourseStatus").textContent="Lección completada · +30 XP. Ya puedes continuar.";
    return;
@@ -253,7 +257,8 @@ function activateTab(tab){
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
 $("openCourse").onclick=()=>activateTab("course");
-$("backToCourse").onclick=()=>{lessonSession=null;delete data.activeLesson;save();activateTab("course");render()};
+$("backToCourse").onclick=()=>{lessonSession=null;adaptivePractice=false;delete data.activeLesson;save();activateTab("course");render()};
+$("startAdaptivePractice").onclick=()=>{lessonSession=null;adaptivePractice=true;delete data.activeLesson;activateTab("train");render()};
 $("startLessonExercise").onclick=()=>{if(!lessonSession)return;lessonSession.intro=false;data.activeLesson=lessonSession;save();render()};
 
 function progress(){let a=data.attempts,n=a.length,c=a.filter(x=>x.correct).length;refreshGame();renderAchievements();$("attempts").textContent=n;$("correct").textContent=n?Math.round(c/n*100)+"%":"0%";$("streak").textContent=data.streak||0;$("breakdown").innerHTML="";[...new Set(exercises.map(x=>x.topic))].forEach(topic=>{let rows=a.filter(x=>x.topic===topic),rate=rows.length?Math.round(rows.filter(x=>x.correct).length/rows.length*100):0;let div=document.createElement("div");div.style.margin="12px 0";let row=document.createElement("div");row.className="row";let name=document.createElement("b");name.textContent=topic;let value=document.createElement("span");value.textContent=rows.length?rate+"% · "+rows.length+" intentos":"Sin datos";row.append(name,value);let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);div.append(row,bar);$("breakdown").append(div)});let ids=[...new Set(exercises.map(x=>x.skillId))],due=ids.filter(id=>{let s=stats(id);return s.last&&Date.parse(s.last.nextReview)<=Date.now()}).length;$("dueSummary").textContent=due?due+" habilidades tienen una revisión pendiente. Se priorizarán en la sesión.":"No hay revisiones vencidas; el motor seguirá reforzando las habilidades menos asentadas.";$("skillsBreakdown").innerHTML="";ids.forEach(id=>{let e=exercises.find(x=>x.skillId===id),s=stats(id),rate=Math.round(s.rate*100),status=s.n<3?(s.n?"Muestra inicial":"Sin datos"):rate<60?"Necesita refuerzo":rate<85?"En consolidación":s.n>=5?"Dominio provisional":"Buen progreso";let div=document.createElement("div");div.style.margin="13px 0";let row=document.createElement("div");row.className="row";let name=document.createElement("b");name.textContent=e.skill;let val=document.createElement("span");val.textContent=s.n?rate+"% · "+s.n+" intentos":"Sin datos";row.append(name,val);let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);let meta=document.createElement("p");meta.className="muted small";meta.textContent=status+(s.last?" · repaso "+new Date(s.last.nextReview).toLocaleString("es-ES"):"");div.append(row,bar,meta);$("skillsBreakdown").append(div)});let errors={};a.filter(x=>!x.correct).forEach(x=>{let id=sid(x);if(id)errors[id]=(errors[id]||0)+1});let repeated=Object.entries(errors).filter(x=>x[1]>=2).sort((x,y)=>y[1]-x[1]);$("review").innerHTML="";if(!n)$("review").textContent="Completa ejercicios para detectar patrones.";else if(!repeated.length)$("review").textContent="Aún no hay una confusión repetida; el motor seguirá observando.";else repeated.forEach(([id,count])=>{let e=exercises.find(x=>x.skillId===id),p=document.createElement("p");p.textContent=(e?e.skill:id)+" · "+count+" errores acumulados. Se priorizará esta habilidad.";$("review").append(p)});let reasoned=data.attempts.filter(x=>x.reasoningCorrect===true||x.reasoningCorrect===false),reasoningHits=reasoned.filter(x=>x.reasoningCorrect).length;if($("reasoningSummary"))$("reasoningSummary").textContent=reasoned.length?"Criterio identificado correctamente en "+reasoningHits+" de "+reasoned.length+" respuestas evaluadas ("+Math.round(reasoningHits/reasoned.length*100)+"%). Los desajustes influyen en la prioridad de repaso.":"Aún no hay respuestas con regla declarada. Selecciona una regla antes de responder para evaluar tu razonamiento.";let whyRows=a.filter(x=>x.reasoningExplanationCorrect===true||x.reasoningExplanationCorrect===false),whyHits=whyRows.filter(x=>x.reasoningExplanationCorrect).length,transferRows=a.filter(x=>x.transferCorrect===true||x.transferCorrect===false),transferHits=transferRows.filter(x=>x.transferCorrect).length;if($("evidenceSummary"))$("evidenceSummary").textContent="Comprensión: "+(whyRows.length?Math.round(whyHits/whyRows.length*100)+"% ("+whyHits+"/"+whyRows.length+")":"sin datos")+" · Transferencia: "+(transferRows.length?Math.round(transferHits/transferRows.length*100)+"% ("+transferHits+"/"+transferRows.length+")":"sin datos")+". Las omisiones no cuentan como fallos.";let best=ids.sort((x,y)=>priority(y)-priority(x))[0],target=exercises.find(x=>x.skillId===best);$("recommendation").textContent=n?"Prioridad actual: "+target.skill+". La selección cambia después de cada respuesta.":"Completa algunos ejercicios para iniciar tu diagnóstico."}
