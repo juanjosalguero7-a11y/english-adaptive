@@ -46,10 +46,10 @@
         <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="muted small">≈ 5 min</span></div>
         <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p>
         <p class="prompt" id="question"></p>
-        <div class="options" id="options"></div>
+        <div class="options" id="options"></div><div id="typedBox" class="hidden" style="margin-top:12px"><label for="typedAnswer" class="small muted">Escribe tu respuesta en inglés</label><input id="typedAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la frase completa…" style="width:100%;padding:12px;margin:6px 0 10px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit"><button class="primary" id="submitTyped">Comprobar respuesta</button></div>
         <div id="feedback" class="feedback hidden" aria-live="polite"></div>
         <div id="reasonBox" class="hidden" style="margin-top:14px">
-          <label for="reason" class="small muted">Explica brevemente por qué has elegido esa respuesta (opcional).</label>
+          <label for="confidence" class="small muted">¿Con cuánta seguridad has respondido?</label><select id="confidence" style="width:100%;padding:10px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px"><option value="sure">Estaba seguro</option><option value="unsure" selected>Dudaba</option><option value="guess">He respondido por intuición</option></select><label for="reason" class="small muted">Explica brevemente tu razonamiento (opcional).</label>
           <textarea id="reason" placeholder="Mi razonamiento es…"></textarea>
           <div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div>
         </div>
@@ -58,7 +58,7 @@
     </section>
     <section id="progress" class="hidden">
       <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
-      <div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>\n      <div class="card"><h2>Dominio por habilidad</h2><p class="muted small">La precisión se calcula por cada distinción gramatical, no solo por tema general.</p><div id="skillsBreakdown" class="muted small">Completa nuevos ejercicios para generar el diagnóstico.</div></div>\n      <div class="card"><h2>Errores recurrentes</h2><div id="review" class="muted small">Todavía no hay patrones suficientes.</div></div>
+      <div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>\n      <div class="card"><h2>Revisión y siguiente paso</h2><p id="dueSummary" class="muted small">Calculando revisiones…</p><p id="recommendation" class="small"></p></div><div class="card"><h2>Dominio por habilidad</h2><p class="muted small">La precisión se calcula por cada distinción gramatical, no solo por tema general.</p><div id="skillsBreakdown" class="muted small">Completa nuevos ejercicios para generar el diagnóstico.</div></div>\n      <div class="card"><h2>Errores recurrentes</h2><div id="review" class="muted small">Todavía no hay patrones suficientes.</div></div>
       <div class="card"><h2>Datos</h2><p class="muted small">El progreso se guarda en este dispositivo. Puedes exportarlo para conservar una copia.</p><div class="actions"><button class="secondary" id="export">Exportar datos</button><button class="secondary" id="reset">Borrar progreso</button></div></div>
     </section>
     <section id="profile" class="hidden">
@@ -66,7 +66,7 @@
       <div class="card"><h2>Adaptación inicial</h2><p class="muted">Si fallas, la explicación contrasta los significados y te propone otra oportunidad. Estos primeros ejercicios usan reglas sencillas; todavía no hay un modelo de IA ni diagnóstico automático avanzado.</p></div>
     </section>
   </main>
-  <footer>Versión inicial · Tus respuestas permanecen en tu dispositivo</footer>
+  <footer>Motor adaptativo local · Sin API de pago</footer>
 </div>
 <script src="./app.js"></script>
 </body></html>
