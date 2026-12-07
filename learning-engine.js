@@ -79,6 +79,14 @@ const EVIDENCE = {
     ],
     transfer: { prompt: "Si un autor presenta una evidencia como prometedora pero insuficiente, su postura es: (cautious / certain)", accepted: ["cautious"] }
   },
+  "adaptive-listening": {
+    why: [
+      { text: "La comprensión oral exige captar detalles, relaciones y matices de lo que realmente se oye.", correct: true },
+      { text: "Basta con reconocer una palabra aislada sin atender al resto de la frase.", correct: false },
+      { text: "La primera interpretación siempre es la correcta aunque contradiga el final.", correct: false }
+    ],
+    transfer: { prompt: "If someone says “I haven't got round to it yet”, have they done it? (yes / no)", accepted: ["no"] }
+  },
   "adaptive-production": {
     why: [
       { text: "La respuesta debe construir una frase propia con la estructura y el significado adecuados.", correct: true },
