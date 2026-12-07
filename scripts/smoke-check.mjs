@@ -1,0 +1,35 @@
+import { readFileSync } from "node:fs";
+
+const html = readFileSync("index.html", "utf8");
+const app = readFileSync("app.js", "utf8");
+const sw = readFileSync("sw.js", "utf8");
+
+const htmlIds = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map((m) => m[1]));
+const referencedIds = [...app.matchAll(/\\$\\("([^"]+)"\\)/g)].map((m) => m[1]);
+const missing = [...new Set(referencedIds.filter((id) => !htmlIds.has(id)))];
+
+if (missing.length) {
+  console.error("IDs referenced in app.js but missing from index.html:", missing.join(", "));
+  process.exitCode = 1;
+} else {
+  console.log("DOM smoke check passed:", referencedIds.length, "static ID references found.");
+}
+
+for (const required of ["ruleSelect", "reasoningSummary", "feedback", "submitTyped"]) {
+  if (!htmlIds.has(required)) {
+    console.error("Required interface element is missing:", required);
+    process.exitCode = 1;
+  }
+}
+
+if (!/const CACHE="english-adaptive-v5"/.test(sw)) {
+  console.error("Service worker cache version was not updated.");
+  process.exitCode = 1;
+}
+
+if (!html.includes('<script src="./app.js"></script>')) {
+  console.error("The application script is not linked from index.html.");
+  process.exitCode = 1;
+}
+
+if (!process.exitCode) console.log("Application smoke checks passed.");
