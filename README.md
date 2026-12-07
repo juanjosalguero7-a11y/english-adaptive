@@ -12,7 +12,9 @@ Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido
 - **Progresión:** las lecciones se desbloquean en orden; los retos cierran cada unidad.
 - **Diagnóstico inicial:** 20 preguntas de A1 a C1 para estimar un punto de partida y obtener un perfil por gramática, vocabulario, comprensión y comunicación.
 - **Banco por niveles:** 35 ejercicios nuevos (siete por nivel A1–C1, con producción escrita y escucha mediante voz sintética del dispositivo), además del bloque gramatical inicial.
-- **Práctica adaptativa:** después del diagnóstico, selecciona ejercicios del nivel estimado y niveles cercanos, dando más peso a las áreas con peor resultado y a los errores recientes.
+- **Mapa de progreso:** cinco regiones A1–C1, con una zona de trabajo y una frontera siguiente según el diagnóstico y la evidencia acumulada.
+- **Perfil de dominio:** separa señales iniciales del diagnóstico de resultados obtenidos en prácticas repetidas; distingue puntos fuertes, áreas en consolidación y posibles brechas.
+- **Práctica adaptativa:** prioriza ejercicios aún no realizados de la zona elegida y, después, refuerza las habilidades con más errores recientes.
 - **Retención:** cada respuesta programa una revisión según acierto y seguridad declarada.
 - **Motivación:** objetivos diarios, rachas, XP, niveles y medallas.
 - **Evolución:** estadísticas por habilidad, comprensión y transferencia.
@@ -27,7 +29,9 @@ La app no mide únicamente si una respuesta es correcta. Mantiene evidencias sep
 4. Transferencia a una frase nueva.
 5. Retención mediante repasos.
 
-El recorrido guiado inicial conserva su secuencia; una vez completado el diagnóstico, la práctica adaptativa usa el perfil estimado para evitar empezar obligatoriamente desde A1. La estimación es provisional y se contrasta con nuevos ejercicios.
+El mapa usa el nivel del diagnóstico solo como hipótesis de partida. Cada región contiene siete actividades actualmente; el contador registra actividades distintas y el dominio provisional exige aciertos, comprensión y transferencia. La app abre una prueba de frontera del nivel siguiente, pero no declara dominio por una única prueba.
+
+La cobertura todavía es limitada: cinco dimensiones y siete actividades por nivel no bastan para certificar un nivel MCER completo. Las respuestas escritas se validan con variantes predefinidas y la escucha usa voz sintética del dispositivo; no hay todavía corrección semántica con IA ni evaluación oral.
 
 ## Privacidad y almacenamiento
 
