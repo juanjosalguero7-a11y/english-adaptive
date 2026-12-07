@@ -42,7 +42,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v14"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v15"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -62,7 +62,7 @@ if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || 
   process.exitCode = 1;
 }
 
-if (!app.includes("function renderCourse()") || !app.includes("function startLesson(") || !app.includes("function renderLessonIntro()") || !app.includes("function renderWordBank(") || !app.includes('mode:"wordbank"') || !app.includes("adaptivePractice") || !app.includes("data.completedLessons")) {
+if (!app.includes("function renderCourse()") || !app.includes("function startLesson(") || !app.includes("function renderLessonIntro()") || !app.includes("function renderWordBank(") || !app.includes('mode:"wordbank"') || !app.includes("adaptivePractice") || !app.includes('tab==="train"&&!lessonSession&&!adaptivePractice') || !app.includes("data.completedLessons")) {
   console.error("Course progression logic is missing.");
   process.exitCode = 1;
 }
