@@ -1,3 +1,66 @@
 # English Adaptive
 
-Aplicación personal de aprendizaje adaptativo de inglés.
+Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido de lecciones y práctica adaptativa.
+
+## Experiencia de aprendizaje
+
+- **Ruta de curso:** cuatro unidades iniciales (Remember, Stop, Want y Forget), con 11 lecciones, prácticas y retos de unidad.
+- **Lecciones guiadas:** cada sesión comienza con una explicación breve y ejemplos contrastivos antes de practicar.
+- **Actividades variadas:** elección de significado, respuesta escrita y construcción de frases mediante un banco de palabras.
+- **Comprensión:** después de responder, se comprueba si el alumno puede justificar la estructura elegida.
+- **Transferencia:** una segunda actividad pide aplicar la regla en un contexto diferente.
+- **Progresión:** las lecciones se desbloquean en orden; los retos cierran cada unidad.
+- **Práctica adaptativa:** prioriza habilidades con errores recientes, menor precisión o repasos pendientes.
+- **Retención:** cada respuesta programa una revisión según acierto y seguridad declarada.
+- **Motivación:** objetivos diarios, rachas, XP, niveles y medallas.
+- **Evolución:** estadísticas por habilidad, comprensión y transferencia.
+
+## Adaptación pedagógica
+
+La app no mide únicamente si una respuesta es correcta. Mantiene evidencias separadas de:
+
+1. Reconocimiento de la estructura.
+2. Identificación de la regla.
+3. Comprensión de por qué se usa.
+4. Transferencia a una frase nueva.
+5. Retención mediante repasos.
+
+El curso proporciona una secuencia común; la práctica adaptativa prioriza las habilidades que necesitan más atención.
+
+## Privacidad y almacenamiento
+
+- El progreso se guarda localmente en el navegador mediante localStorage.
+- No requiere cuenta, servidor propio ni API de pago.
+- El service worker permite cargar la aplicación sin conexión después de la primera visita.
+- El progreso no se sincroniza automáticamente entre dispositivos. Se puede exportar desde la pantalla de evolución.
+
+## Ejecutar en local
+
+Al ser una PWA estática con módulos JavaScript, sirve la carpeta desde un servidor HTTP local:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abre http://localhost:8000 en el navegador.
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Las pruebas comprueban el motor de evidencias, la estructura del curso, las referencias entre lecciones y ejercicios, y la integridad básica de la interfaz.
+
+## Despliegue
+
+El repositorio está preparado para GitHub Pages:
+
+https://juanjosalguero7-a11y.github.io/english-adaptive/
+
+## Límites actuales
+
+- La corrección de respuestas escritas utiliza variantes aceptadas explícitas; no interpreta cualquier frase mediante un modelo de lenguaje.
+- La comprensión se evalúa con opciones estructuradas, no mediante análisis semántico libre.
+- La ruta actual es el primer bloque de contenidos; no representa todavía un curso completo de todos los niveles del inglés.
+- El progreso permanece en el dispositivo donde se utiliza la app.
