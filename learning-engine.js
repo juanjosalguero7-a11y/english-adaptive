@@ -79,6 +79,14 @@ const EVIDENCE = {
     ],
     transfer: { prompt: "Si un autor presenta una evidencia como prometedora pero insuficiente, su postura es: (cautious / certain)", accepted: ["cautious"] }
   },
+  "adaptive-production": {
+    why: [
+      { text: "La respuesta debe construir una frase propia con la estructura y el significado adecuados.", correct: true },
+      { text: "Basta con traducir cada palabra española en el mismo orden.", correct: false },
+      { text: "La producción escrita se demuestra solo reconociendo una opción correcta.", correct: false }
+    ],
+    transfer: { prompt: "Escribe la forma correcta: “If I ___ (have) more time, I would practise every day.”", accepted: ["had"] }
+  },
   "adaptive-pragmatics": {
     why: [
       { text: "La intención, la relación entre interlocutores y el registro determinan la respuesta natural.", correct: true },
