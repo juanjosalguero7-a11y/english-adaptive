@@ -8,7 +8,15 @@ const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 const referencedIds = [...app.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]);
 const missing = [...new Set(referencedIds.filter((id) => !htmlIds.has(id)))];
 
-if (missing.length) {
+const ruleSelect = html.match(/<select id="ruleSelect"[^>]*>([\s\S]*?)<\/select>/);
+const ruleValues = ruleSelect
+  ? [...ruleSelect[1].matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).filter(Boolean)
+  : [];
+const skillIds = [...new Set([...app.matchAll(/skillId:"([^"]+)"/g)].map((m) => m[1]))];
+const missingRules = skillIds.filter((id) => !ruleValues.includes(id));
+
+
+if (missingRules.length) {\n  console.error("Exercise skills without a matching reasoning rule:", missingRules.join(", "));\n  process.exitCode = 1;\n}\n\nif (missing.length) {
   console.error("IDs referenced in app.js but missing from index.html:", missing.join(", "));
   process.exitCode = 1;
 } else {
