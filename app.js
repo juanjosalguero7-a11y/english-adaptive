@@ -16,7 +16,7 @@ const KEY="englishAdaptive.v1",DAY=86400000,$=id=>document.getElementById(id);
 let data;try{data=JSON.parse(localStorage.getItem(KEY)||"null")||{attempts:[],index:0,streak:0}}catch{data={attempts:[],index:0,streak:0}}
 if(!Array.isArray(data.attempts))data.attempts=[];let current,answered=false,attempt=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function norm(s){return String(s||"").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/g,"").replace(/\\s+/g," ")}
+function norm(s){return String(s||"").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/g,"").replace(/\s+/g," ")}
 function sid(a){if(a.skillId)return a.skillId;let s=String(a.skill||a.topic||"").toLowerCase();if(s.includes("remember"))return s.includes("pendiente")||s.includes("tarea")?"remember-task":"remember-exp";if(s.includes("stop"))return s.includes("finalidad")||s.includes("pausa")?"stop-purpose":"stop-quit";if(s.includes("want"))return s.includes("persona")?"want-person":"want-self";if(s.includes("forget"))return s.includes("experiencia")?"forget-exp":"forget-task";return null}
 function stats(id){let a=data.attempts.filter(x=>sid(x)===id);let last=a[a.length-1],streak=0;for(let i=a.length-1;i>=0&&a[i].correct;i--)streak++;return{n:a.length,rate:a.length?a.filter(x=>x.correct).length/a.length:.5,wrong:a.slice(-3).filter(x=>!x.correct).length,last,streak}}
 function priority(id){let s=stats(id),due=!s.last||!s.last.nextReview||Date.parse(s.last.nextReview)<=Date.now();return(due?2:0)+(1-s.rate)+(s.n<3?.35:0)+s.wrong*.25}
