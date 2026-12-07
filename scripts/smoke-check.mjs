@@ -74,7 +74,7 @@ if (!diagnostic.includes("initDiagnostic") || !diagnostic.includes("C1") || !htm
   process.exitCode = 1;
 }
 
-if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 20 || !app.includes("getDiagnosticProfile")) {
+if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 30 || !app.includes("getDiagnosticProfile")) {
   console.error("Level-based adaptive practice is missing or incomplete.");
   process.exitCode = 1;
 }
