@@ -255,6 +255,7 @@ function activateTab(tab){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  ["train","course","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
  if(tab==="course")renderCourse();
+ if(tab==="train"&&!lessonSession&&!adaptivePractice)render();
  if(tab==="progress"){progress();refreshGame();renderAchievements()}
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
