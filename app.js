@@ -58,7 +58,7 @@ function renderDashboard(){
  if($("dashboardStreak"))$("dashboardStreak").textContent=data.streak||0;
  if($("dashboardAccuracy"))$("dashboardAccuracy").textContent=today.length?Math.round(hits/today.length*100)+"%":"—";
  if($("dashboardLevel"))$("dashboardLevel").textContent=gameLevel();
- if($("dashboardFocus")){const profile=getDiagnosticProfile();$("dashboardFocus").textContent=profile?"Nivel "+profile.level+" · ruta adaptada":current?current.skill:"Haz el diagnóstico para ajustar tu ruta"}
+ if($("dashboardFocus")){const profile=getDiagnosticProfile();$("dashboardFocus").textContent=profile?"Nivel "+profile.level+" · ruta adaptada":current?current.skill:"Haz el diagnóstico para ajustar tu ruta";const action=$("openCourse");if(action)action.firstChild.textContent=profile?"Empezar mi ruta personalizada ":"Continuar mi curso "}
  const host=$("weeklyActivity");if(host){host.replaceChildren();const names=["D","L","M","X","J","V","S"],now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=dayKey(d.getTime()),count=data.attempts.filter(a=>dayKey(Date.parse(a.at))===key).length,el=document.createElement("div");el.className="week-day"+(count?" active":"")+(i===0?" today":"");const n=document.createElement("b");n.textContent=names[d.getDay()];const bar=document.createElement("i");bar.style.height=Math.max(5,Math.min(count,5)/5*48)+"px";bar.title=count+" ejercicios";el.append(n,bar);host.append(el)}}
 }
 function refreshGame(){
