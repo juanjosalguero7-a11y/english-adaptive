@@ -247,13 +247,30 @@
 
     .home-course-action{display:flex;flex-wrap:wrap}
     @media(min-width:600px){.course-unit{padding:20px}.lesson-node{padding:13px 15px}}
+
+    .diagnostic-card{padding:21px 18px}
+    .diagnostic-title{font-size:1.45rem;letter-spacing:-.04em;margin:8px 0}
+    .diagnostic-counter{font-size:.72rem;color:var(--muted);margin:12px 0 3px}
+    .diagnostic-prompt{margin:12px 0 17px}
+    .diagnostic-select,.diagnostic-reasoning{display:block;width:100%;margin:7px 0 15px;padding:12px;background:#0b1526;color:var(--text);border:1px solid #31445f;border-radius:12px;font:inherit}
+    .diagnostic-reasoning{min-height:74px;resize:vertical}
+    .diagnostic-result{margin:18px 0;padding:18px;border:1px solid #46616b;border-radius:18px;background:linear-gradient(125deg,#183d49,#30305b)}
+    .diagnostic-result-label{display:block;font-size:.65rem;letter-spacing:.13em;color:#d4e5e2;font-weight:800}
+    .diagnostic-level{display:block;font-size:3rem;letter-spacing:-.06em;color:var(--accent);line-height:1.2}
+    .diagnostic-score-row{display:flex;justify-content:space-between;gap:12px;margin:12px 0 6px;font-size:.85rem}
+    .diagnostic-score-row span{color:var(--muted);white-space:nowrap}
+    .diagnostic-track{height:8px;background:#293950;border-radius:20px;overflow:hidden;margin:7px 0 13px}
+    .diagnostic-track i{height:100%;display:block;background:var(--accent);border-radius:20px;transition:width .25s}
+    #diagnosticRoot h3{margin:22px 0 8px}
+    #diagnosticRoot .primary{margin-top:14px}
+    @media(min-width:600px){.diagnostic-card{padding:25px}}
   </style>
 </head>
 <body>
 <div class="wrap">
   <header><div class="eyebrow">TU ESPACIO DE APRENDIZAJE</div><h1>English Adaptive<span class="brand-dot">.</span></h1><p>Un entrenamiento que aprende de tus respuestas.</p></header>
   <nav aria-label="Secciones">
-    <button class="active" data-tab="train">Inicio</button><button data-tab="course">Mi curso</button><button data-tab="progress">Evolución</button><button data-tab="profile">Método</button>
+    <button class="active" data-tab="train">Inicio</button><button data-tab="course">Mi curso</button><button data-tab="diagnostic">Diagnóstico</button><button data-tab="progress">Evolución</button><button data-tab="profile">Método</button>
   </nav>
   <main>
     <section id="train">
@@ -311,6 +328,7 @@
       <div id="coursePath" class="course-path" aria-live="polite"></div>
       <div class="card course-note"><b>Tu progreso no es una carrera.</b><p class="muted small">Una lección se desbloquea al completar la anterior. Los repasos adaptativos pueden volver a aparecer aunque ya hayas avanzado, para comprobar que el conocimiento se mantiene.</p><div class="actions"><button class="secondary" id="courseAdaptivePractice">Entrenar mis puntos débiles</button></div></div>
     </section>
+    <section id="diagnostic" class="hidden"><div class="card diagnostic-card"><div id="diagnosticRoot"></div></div></section>
     <section id="progress" class="hidden">
       <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
       <div class="card"><h2>Recompensas</h2><div class="reward-grid"><div class="reward-tile"><b id="rewardXP">0 XP</b><span>Experiencia total</span></div><div class="reward-tile"><b id="rewardLevel">Nivel 1</b><span>Tu nivel actual</span></div><div class="reward-tile"><b id="rewardBadges">0</b><span>Logros desbloqueados</span></div><div class="reward-tile"><b id="rewardDaily">0/5</b><span>Misión de hoy</span></div></div></div><div class="card"><h2>Medallas y logros</h2><div id="achievements" class="badge-grid"></div></div><div class="card"><h2>Por contenido</h2><div id="breakdown" class="muted small">Aún no hay datos. Completa algunos ejercicios.</div></div>\n      <div class="card"><h2>Revisión y siguiente paso</h2><p id="dueSummary" class="muted small">Calculando revisiones…</p><p id="recommendation" class="small"></p></div><div class="card"><h2>Dominio por habilidad</h2><p class="muted small">La precisión se calcula por cada distinción gramatical, no solo por tema general.</p><div id="skillsBreakdown" class="muted small">Completa nuevos ejercicios para generar el diagnóstico.</div></div>\n      <div class="card"><h2>Errores recurrentes</h2><div id="review" class="muted small">Todavía no hay patrones suficientes.</div><p id="reasoningSummary" class="muted small" style="margin-top:12px">El diagnóstico del razonamiento aparecerá cuando indiques una regla en tus respuestas.</p><p id="evidenceSummary" class="muted small" style="margin-top:10px">La comprensión y la transferencia aparecerán cuando completes esos niveles.</p></div>
