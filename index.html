@@ -268,6 +268,7 @@
     @media(min-width:600px){.diagnostic-card{padding:25px}}
   
     /* World map: visible progression and evidence-based mastery */
+    .course-summary,.course-intro .course-total-track{display:none}
     .world-overview{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px;margin:12px 0 18px;background:linear-gradient(125deg,#183d49,#1c344b 55%,#30305b);border:1px solid #46616b;border-radius:22px}
     .world-overview h3{font-size:1.28rem;margin:6px 0 4px;letter-spacing:-.03em}
     .world-overview p{font-size:.78rem;color:#c5d6e4;margin:0;max-width:38ch}
@@ -354,7 +355,7 @@
       </div>
     </section>
     <section id="course" class="hidden">
-      <div class="course-intro"><span class="section-kicker">TU RECORRIDO</span><h2>Aprende paso a paso.</h2><p>Completa las lecciones para desbloquear nuevos retos. El orden te da estructura; tus resultados ajustan los repasos.</p><div class="course-summary"><div><b id="courseCompleted">0</b><span>lecciones completadas</span></div><div><b id="courseTotal">11</b><span>en este recorrido</span></div><div><b id="coursePercent">0%</b><span>del curso</span></div></div><div class="course-total-track"><i id="courseTotalFill"></i></div></div>
+      <div class="course-intro"><span class="section-kicker">TU ATLAS PERSONAL</span><h2>Un mundo que se abre contigo.</h2><p>Empiezas donde estás. Cada reto aporta pruebas sobre lo que ya sabes y lo que necesitas reforzar; tu siguiente región se desbloquea con progreso real.</p><div class="course-summary"><div><b id="courseCompleted">0</b><span>lecciones completadas</span></div><div><b id="courseTotal">11</b><span>en este recorrido</span></div><div><b id="coursePercent">0%</b><span>del curso</span></div></div><div class="course-total-track"><i id="courseTotalFill"></i></div></div>
       <div id="worldMap" class="world-map" aria-live="polite"></div>
       <div class="section-kicker" style="margin:22px 3px 8px">TALLER DE ESTRUCTURAS · RUTA COMPLEMENTARIA</div>
       <div id="courseCelebration" class="course-celebration hidden" aria-live="polite"><span>🏆</span><div><b id="courseCelebrationTitle">Lección completada</b><p id="courseCelebrationText">Has desbloqueado el siguiente paso.</p></div></div>
