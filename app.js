@@ -8,7 +8,7 @@ const exercises = [
 ];
 const KEY="englishAdaptive.v1";
 let data=JSON.parse(localStorage.getItem(KEY)||'{"attempts":[],"index":0,"streak":0}');
-let current=0,answered=false;
+let current=0,answered=false,currentAttempt=null;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 function render(){
@@ -19,19 +19,27 @@ function render(){
 }
 function answer(choice){
  if(answered)return;answered=true;const e=exercises[current],ok=choice===e.answer;
- data.attempts.push({topic:e.topic,correct:ok,choice,at:new Date().toISOString()});data.streak=ok?data.streak+1:0;save();
+ currentAttempt={topic:e.topic,skill:e.skill,correct:ok,choice,selected:e.options[choice],expected:e.options[e.answer],reason:"",at:new Date().toISOString()};data.attempts.push(currentAttempt);data.streak=ok?data.streak+1:0;save();
  [...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===e.answer)b.style.borderColor="var(--good)";if(i===choice&&!ok)b.style.borderColor="var(--bad)";});
  const f=$("feedback");f.className="feedback "+(ok?"good":"bad");f.innerHTML="<strong>"+(ok?"Correcto.":"No exactamente.")+"</strong><span></span><p class='small'></p>";
  f.querySelector("span").textContent=e.explain;f.querySelector("p").textContent=e.contrast;
  $("reasonBox").classList.remove("hidden");
 }
-$("next").addEventListener("click",()=>{data.index++;save();render();});
+$("reason").addEventListener("input",()=>{if(currentAttempt){currentAttempt.reason=$("reason").value;save();}});\n$("next").addEventListener("click",()=>{data.index++;save();render();});
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["train","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="progress")renderProgress();}));
 function renderProgress(){
- const a=data.attempts,n=a.length,c=a.filter(x=>x.correct).length;$("attempts").textContent=n;$("correct").textContent=n?Math.round(c/n*100)+"%":"0%";$("streak").textContent=data.streak;
+ const a=data.attempts,n=a.length,c=a.filter(x=>x.correct).length;
+ $("attempts").textContent=n;$("correct").textContent=n?Math.round(c/n*100)+"%":"0%";$("streak").textContent=data.streak;
  const topics=[...new Set(exercises.map(x=>x.topic))];$("breakdown").innerHTML="";
  topics.forEach(t=>{const rows=a.filter(x=>x.topic===t),rate=rows.length?Math.round(rows.filter(x=>x.correct).length/rows.length*100):0;const div=document.createElement("div");div.style.margin="13px 0";const label=document.createElement("div");label.className="row";const name=document.createElement("b");name.textContent=t;const val=document.createElement("span");val.textContent=rows.length?rate+"% · "+rows.length+" intentos":"Sin datos";label.append(name,val);const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);div.append(label,bar);$("breakdown").append(div);});
  if(!n)$("breakdown").textContent="Aún no hay datos. Completa algunos ejercicios.";
+ const skills=[...new Set(a.filter(x=>x.skill).map(x=>x.skill))];$("skillsBreakdown").innerHTML="";
+ skills.forEach(skill=>{const rows=a.filter(x=>x.skill===skill),rate=Math.round(rows.filter(x=>x.correct).length/rows.length*100);const div=document.createElement("div");div.style.margin="13px 0";const label=document.createElement("div");label.className="row";const name=document.createElement("b");name.textContent=skill;const val=document.createElement("span");val.textContent=rate+"% · "+rows.length+" intentos";label.append(name,val);const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);div.append(label,bar);$("skillsBreakdown").append(div);});
+ if(!skills.length)$("skillsBreakdown").textContent="Los intentos anteriores no incluyen este nivel de detalle. Los nuevos ejercicios empezarán a registrarlo.";
+ const mistakes=a.filter(x=>!x.correct&&x.skill),counts={};mistakes.forEach(x=>counts[x.skill]=(counts[x.skill]||0)+1);const repeated=Object.entries(counts).filter(([,count])=>count>=2).sort((x,y)=>y[1]-x[1]);$("review").innerHTML="";
+ if(!mistakes.length)$("review").textContent="Todavía no hay errores registrados con detalle.";
+ else if(!repeated.length)$("review").textContent="Aún no hay errores repetidos. Sigue practicando para detectar patrones.";
+ else repeated.forEach(([skill,count])=>{const p=document.createElement("p");p.textContent=skill+" · "+count+" errores. Conviene volver a practicar esta distinción.";$("review").append(p);});
 }
 $("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="english-adaptive-progreso.json";a.click();URL.revokeObjectURL(url);});
 $("reset").addEventListener("click",()=>{if(confirm("¿Borrar todo el progreso guardado en este dispositivo?")){data={attempts:[],index:0,streak:0};save();renderProgress();}});
