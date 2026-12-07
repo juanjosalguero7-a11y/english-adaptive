@@ -35,7 +35,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v9"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v10"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
