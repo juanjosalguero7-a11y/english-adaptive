@@ -265,7 +265,7 @@
       <div class="week-card"><div class="row"><div><span class="section-kicker">TU RITMO</span><h3>Actividad de la semana</h3></div><span class="week-note">Objetivo · 5 al día</span></div><div class="week-bars" id="weeklyActivity" aria-label="Actividad de los últimos siete días"></div></div>
       <div class="session-heading"><div><span class="section-kicker">SIGUIENTE PASO</span><h2>Tu sesión de aprendizaje</h2></div><span class="session-time">≈ 5 MIN</span></div>
       <div class="focus-strip"><span class="focus-pulse"></span><span>Enfoque recomendado</span><b id="dashboardFocus">Detectando tu prioridad…</b></div>
-      <div class="actions home-course-action"><button class="primary" id="openCourse">Continuar mi curso <span aria-hidden="true">→</span></button><span class="muted small" id="homeCourseStatus">Tu ruta de aprendizaje te espera</span></div>
+      <div class="actions home-course-action"><button class="primary" id="openCourse">Continuar mi curso <span aria-hidden="true">→</span></button><button class="secondary" id="startAdaptivePractice">Práctica inteligente</button><span class="muted small" id="homeCourseStatus">Tu ruta de aprendizaje te espera</span></div>
       </div>
       <div id="lessonPlayer" class="hidden">
       <div id="lessonIntro" class="card lesson-intro">
@@ -275,7 +275,7 @@
         <div id="lessonExamples" class="lesson-examples"></div>
         <div class="lesson-intro-foot"><span class="muted small">Después comprobarás si sabes reconocerlo, explicarlo y aplicarlo.</span><button class="primary" id="startLessonExercise">Empezar lección →</button></div>
       </div>
-      <div class="lesson-banner"><button class="back-course" id="backToCourse" aria-label="Volver al curso">‹</button><div><span class="section-kicker" id="lessonUnitLabel">UNIDAD 1</span><b id="lessonTitle">Lección</b><small id="lessonProgress">Ejercicio 1 de 2</small></div><div class="lesson-progress-track"><i id="lessonProgressFill"></i></div></div>
+      <div class="lesson-banner" id="lessonBanner"><button class="back-course" id="backToCourse" aria-label="Volver al curso">‹</button><div><span class="section-kicker" id="lessonUnitLabel">UNIDAD 1</span><b id="lessonTitle">Lección</b><small id="lessonProgress">Ejercicio 1 de 2</small></div><div class="lesson-progress-track"><i id="lessonProgressFill"></i></div></div>
       <div id="lessonExercise" class="hidden">
       <div class="row exercise-meta"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
       <div class="card exercise-card">
@@ -297,7 +297,7 @@
     <section id="course" class="hidden">
       <div class="course-intro"><span class="section-kicker">TU RECORRIDO</span><h2>Aprende paso a paso.</h2><p>Completa las lecciones para desbloquear nuevos retos. El orden te da estructura; tus resultados ajustan los repasos.</p><div class="course-summary"><div><b id="courseCompleted">0</b><span>lecciones completadas</span></div><div><b id="courseTotal">11</b><span>en este recorrido</span></div><div><b id="coursePercent">0%</b><span>del curso</span></div></div><div class="course-total-track"><i id="courseTotalFill"></i></div></div>
       <div id="coursePath" class="course-path" aria-live="polite"></div>
-      <div class="card course-note"><b>Tu progreso no es una carrera.</b><p class="muted small">Una lección se desbloquea al completar la anterior. Los repasos adaptativos pueden volver a aparecer aunque ya hayas avanzado, para comprobar que el conocimiento se mantiene.</p></div>
+      <div class="card course-note"><b>Tu progreso no es una carrera.</b><p class="muted small">Una lección se desbloquea al completar la anterior. Los repasos adaptativos pueden volver a aparecer aunque ya hayas avanzado, para comprobar que el conocimiento se mantiene.</p><div class="actions"><button class="secondary" id="courseAdaptivePractice">Entrenar mis puntos débiles</button></div></div>
     </section>
     <section id="progress" class="hidden">
       <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
