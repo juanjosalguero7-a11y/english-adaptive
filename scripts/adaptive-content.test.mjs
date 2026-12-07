@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { adaptiveExercises } from "../adaptive-content.js";
 import { getEvidenceForSkill } from "../learning-engine.js";
 
-test("the adaptive bank has five valid exercises at each CEFR band", () => {
+test("the adaptive bank has six valid exercises at each CEFR band", () => {
   const levels = ["A1","A2","B1","B2","C1"];
   assert.equal(adaptiveExercises.length,30);
   assert.equal(new Set(adaptiveExercises.map(item=>item.id)).size,adaptiveExercises.length);
