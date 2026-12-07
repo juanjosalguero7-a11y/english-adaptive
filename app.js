@@ -126,10 +126,12 @@ const WORLD_LEVELS=["A1","A2","B1","B2","C1"];
 function worldZoneSnapshot(level){
  const bank=adaptiveExercises.filter(x=>x.level===level);
  const attempts=data.attempts.filter(x=>x.level===level&&x.exerciseId);
- const unique=new Set(attempts.map(x=>x.exerciseId));
- const accuracy=attempts.length?attempts.filter(x=>x.correct).length/attempts.length:0;
- const why=attempts.filter(x=>x.reasoningExplanationCorrect===true||x.reasoningExplanationCorrect===false);
- const transfer=attempts.filter(x=>x.transferCorrect===true||x.transferCorrect===false);
+ const latestById=new Map();attempts.forEach(item=>latestById.set(item.exerciseId,item));
+ const evidence=[...latestById.values()];
+ const unique=new Set(evidence.map(x=>x.exerciseId));
+ const accuracy=evidence.length?evidence.filter(x=>x.correct).length/evidence.length:0;
+ const why=evidence.filter(x=>x.reasoningExplanationCorrect===true||x.reasoningExplanationCorrect===false);
+ const transfer=evidence.filter(x=>x.transferCorrect===true||x.transferCorrect===false);
  const whyRate=why.length?why.filter(x=>x.reasoningExplanationCorrect).length/why.length:0;
  const transferRate=transfer.length?transfer.filter(x=>x.transferCorrect).length/transfer.length:0;
  const mastered=unique.size>=5&&accuracy>=.8&&why.length>=3&&whyRate>=.75&&transfer.length>=3&&transferRate>=.75;
@@ -159,9 +161,11 @@ function renderWorldMap(){
  root.append(skillTitle);
  const skillGrid=document.createElement("div");skillGrid.className="world-skills";
  const domainRows=domains.map(domain=>{
-  const rows=data.attempts.filter(x=>x.domain===domain&&x.exerciseId);
+  const rawRows=data.attempts.filter(x=>x.domain===domain&&x.exerciseId);
+  const latestById=new Map();rawRows.forEach(item=>latestById.set(item.exerciseId,item));
+  const rows=[...latestById.values()];
   const rate=rows.length?rows.filter(x=>x.correct).length/rows.length:(diagnosticDomains[domain]?.rate??null);
-  const unique=new Set(rows.map(x=>x.exerciseId)).size;
+  const unique=rows.length;
   const diag=diagnosticDomains[domain];
   let status="Por evaluar",detail="Todavía no hay evidencia suficiente.";
   if(rows.length>=3){if(rate>=.8){status="Punto fuerte en práctica";detail=unique+" actividades distintas · "+Math.round(rate*100)+"% de acierto"}else if(rate<.6){status="Necesita refuerzo";detail=unique+" actividades distintas · "+Math.round(rate*100)+"% de acierto"}else{status="En consolidación";detail=unique+" actividades distintas · "+Math.round(rate*100)+"% de acierto"}}
