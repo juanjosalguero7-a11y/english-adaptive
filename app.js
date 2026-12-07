@@ -1,4 +1,5 @@
 import { getEvidenceForSkill, evaluateChoice, evaluateTextAnswer } from "./learning-engine.js";
+import { curriculum } from "./curriculum.js";
 // Motor adaptativo local inspirado en prácticas abiertas de repetición espaciada.
 const exercises = [
 {id:"r1",topic:"Remember",skillId:"remember-exp",skill:"Remember · experiencia pasada",mode:"choice",instruction:"Recuerdas una experiencia que viviste.",question:"¿Qué significa «Recuerdo haber conocido a Sarah»?",options:["I remember to meet Sarah.","I remember meeting Sarah.","I remembered to meet Sarah."],answer:1,explain:"Remember + -ing presenta una acción pasada que recuerdas como experiencia.",contrast:"Remember + to + verbo significa acordarse de realizar una tarea: «Remember to call Sarah»."},
@@ -15,7 +16,7 @@ const exercises = [
 ];
 const KEY="englishAdaptive.v1",DAY=86400000,$=id=>document.getElementById(id);
 let data;try{data=JSON.parse(localStorage.getItem(KEY)||"null")||{attempts:[],index:0,streak:0}}catch{data={attempts:[],index:0,streak:0}}
-if(!Array.isArray(data.attempts))data.attempts=[];data.xp=Number(data.xp)||0;data.unlockedBadges=Array.isArray(data.unlockedBadges)?data.unlockedBadges:[];data.bestStreak=Number(data.bestStreak)||0;let current,answered=false,attempt=null;
+if(!Array.isArray(data.attempts))data.attempts=[];if(!Array.isArray(data.completedLessons))data.completedLessons=[];data.xp=Number(data.xp)||0;data.unlockedBadges=Array.isArray(data.unlockedBadges)?data.unlockedBadges:[];data.bestStreak=Number(data.bestStreak)||0;let current,answered=false,attempt=null,lessonSession=data.activeLesson||null;
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
 const BADGES=[
 {id:"first",icon:"🌱",name:"Primer paso",desc:"Completa tu primer ejercicio",test:d=>d.attempts.length>=1},
@@ -70,7 +71,71 @@ function sid(a){if(a.skillId)return a.skillId;let s=String(a.skill||a.topic||"")
 function stats(id){let a=data.attempts.filter(x=>sid(x)===id);let last=a[a.length-1],streak=0;for(let i=a.length-1;i>=0&&a[i].correct;i--)streak++;return{n:a.length,rate:a.length?a.filter(x=>x.correct).length/a.length:.5,wrong:a.slice(-3).filter(x=>!x.correct).length,reasonWrong:a.slice(-5).filter(x=>x.reasoningCorrect===false).length,whyWrong:a.slice(-5).filter(x=>x.reasoningExplanationCorrect===false).length,transferWrong:a.slice(-5).filter(x=>x.transferCorrect===false).length,last,streak}}
 function priority(id){let s=stats(id),due=!s.last||!s.last.nextReview||Date.parse(s.last.nextReview)<=Date.now();return(due?2:0)+(1-s.rate)+(s.n<3?.35:0)+s.wrong*2+s.reasonWrong*1.5+s.whyWrong*1+s.transferWrong*1.5}
 function choose(){let ids=[...new Set(exercises.map(x=>x.skillId))].sort((a,b)=>priority(b)-priority(a));let best=ids.slice(0,3);let pool=exercises.filter(x=>best.includes(x.skillId)&&x.id!==data.lastExerciseId);let p=pool.filter(x=>x.skillId===best[0]);if(p.length)pool=p;return pool[Math.floor(Math.random()*pool.length)]||exercises[0]}
-function render(){current=choose();answered=false;attempt=null;refreshGame();if($("evidenceBox")){$("evidenceBox").classList.add("hidden");$("evidenceBox").replaceChildren()}$("submitTyped").disabled=false;$("confidence").disabled=false;$("confidence").value="unsure";if($("ruleSelect")){$("ruleSelect").disabled=false;$("ruleSelect").value=""}let e=current;$("topic").textContent=e.topic.toUpperCase()+" · USO";$("skill").textContent=e.skill;$("instruction").textContent=e.instruction;$("question").textContent=e.question;$("counter").textContent="Ejercicio "+(data.attempts.length+1);$("options").innerHTML="";$("typedBox").classList.toggle("hidden",e.mode!=="text");$("typedAnswer").value="";if(e.mode==="choice")e.options.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i,"");$("options").append(b)});$("feedback").className="feedback hidden";$("reasonBox").classList.add("hidden");$("reason").value="";if($("confidence"))$("confidence").value="unsure"}
+
+function findLesson(id){for(const unit of curriculum){const lesson=unit.lessons.find(x=>x.id===id);if(lesson)return {...lesson,unitId:unit.id,unitTitle:unit.title}}return null}
+function allLessons(){return curriculum.flatMap(unit=>unit.lessons.map(lesson=>({...lesson,unitId:unit.id,unitTitle:unit.title})))}
+function lessonUnlocked(lesson){
+ const all=allLessons(),index=all.findIndex(x=>x.id===lesson.id);
+ return index===0||data.completedLessons.includes(all[index-1].id);
+}
+function updateLessonBanner(){
+ const lesson=findLesson(lessonSession.lessonId),unitIndex=curriculum.findIndex(x=>x.id===lesson.unitId);
+ $("lessonUnitLabel").textContent="UNIDAD "+(unitIndex+1)+" · "+lesson.unitTitle.toUpperCase();
+ $("lessonTitle").textContent=lesson.title;
+ $("lessonProgress").textContent="Ejercicio "+(lessonSession.index+1)+" de "+lesson.exerciseIds.length+" · "+lesson.goal;
+ $("lessonProgressFill").style.width=((lessonSession.index)/lesson.exerciseIds.length*100)+"%";
+}
+function startLesson(id){
+ const lesson=findLesson(id);if(!lesson||!lessonUnlocked(lesson))return;
+ lessonSession={unitId:lesson.unitId,lessonId:id,index:0};data.activeLesson=lessonSession;save();
+ activateTab("train");render();
+}
+function renderCourse(){
+ const host=$("coursePath");if(!host)return;host.replaceChildren();
+ const all=allLessons(),completed=data.completedLessons.length,total=all.length;
+ $("courseCompleted").textContent=completed;$("courseTotal").textContent=total;
+ $("coursePercent").textContent=Math.round(completed/total*100)+"%";
+ $("courseTotalFill").style.width=(completed/total*100)+"%";
+ const next=all.find(x=>!data.completedLessons.includes(x.id));
+ if($("homeCourseStatus"))$("homeCourseStatus").textContent=next?"Siguiente: "+next.title:"Has completado todo el recorrido inicial";
+ curriculum.forEach((unit,unitIndex)=>{
+   const section=document.createElement("section");section.className="course-unit";section.style.setProperty("--unit-color",["#a7f36b","#7fc6ff","#c3a2ff","#ffc66f"][unitIndex%4]);
+   const heading=document.createElement("div");heading.className="unit-heading";
+   const icon=document.createElement("div");icon.className="unit-icon";icon.textContent=unit.icon;
+   const copy=document.createElement("div"),title=document.createElement("h3"),sub=document.createElement("p"),status=document.createElement("span");
+   title.textContent="Unidad "+(unitIndex+1)+" · "+unit.title;sub.textContent=unit.subtitle;
+   const unitDone=unit.lessons.filter(l=>data.completedLessons.includes(l.id)).length;
+   status.className="unit-status";status.textContent=unitDone+"/"+unit.lessons.length;
+   copy.append(title,sub);heading.append(icon,copy,status);section.append(heading);
+   const list=document.createElement("div");list.className="lesson-list";
+   unit.lessons.forEach((lesson)=>{
+     const done=data.completedLessons.includes(lesson.id),unlocked=lessonUnlocked({...lesson,unitId:unit.id});
+     const btn=document.createElement("button");btn.type="button";btn.className="lesson-node"+(done?" done":!unlocked?" locked":" current");btn.disabled=!done&&!unlocked;
+     const node=document.createElement("span");node.className="node-icon";node.textContent=done?"✓":!unlocked?"🔒":lesson.kind==="RETO"?"★":"▶";
+     const textWrap=document.createElement("span");textWrap.className="node-copy";
+     const name=document.createElement("b");name.textContent=lesson.title;
+     const goal=document.createElement("small");goal.textContent=lesson.goal;
+     textWrap.append(name,goal);
+     const kind=document.createElement("span");kind.className="node-kind";kind.textContent=done?"COMPLETADA":lesson.kind;
+     btn.append(node,textWrap,kind);
+     if(!done&&unlocked)btn.onclick=()=>startLesson(lesson.id);
+     list.append(btn);
+   });
+   section.append(list);host.append(section);
+ });
+}
+
+function render(){
+ if(lessonSession){
+   const lesson=findLesson(lessonSession.lessonId);
+   if(!lesson){lessonSession=null;delete data.activeLesson;save()}
+   else current=exercises.find(x=>x.id===lesson.exerciseIds[lessonSession.index])||exercises[0];
+ }else current=choose();
+ answered=false;attempt=null;
+ if($("homeDashboard"))$("homeDashboard").classList.toggle("hidden",!!lessonSession);
+ if($("lessonPlayer"))$("lessonPlayer").classList.toggle("hidden",!lessonSession);
+ if(lessonSession)updateLessonBanner();
+ refreshGame();if($("evidenceBox")){$("evidenceBox").classList.add("hidden");$("evidenceBox").replaceChildren()}$("submitTyped").disabled=false;$("confidence").disabled=false;$("confidence").value="unsure";if($("ruleSelect")){$("ruleSelect").disabled=false;$("ruleSelect").value=""}let e=current;$("topic").textContent=e.topic.toUpperCase()+" · USO";$("skill").textContent=e.skill;$("instruction").textContent=e.instruction;$("question").textContent=e.question;$("counter").textContent=lessonSession?"Lección · "+(lessonSession.index+1)+"/"+findLesson(lessonSession.lessonId).exerciseIds.length:"Práctica adaptativa";$("options").innerHTML="";$("typedBox").classList.toggle("hidden",e.mode!=="text");$("typedAnswer").value="";if(e.mode==="choice")e.options.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i,"");$("options").append(b)});$("feedback").className="feedback hidden";$("reasonBox").classList.add("hidden");$("reason").value="";if($("confidence"))$("confidence").value="unsure"}
 
 function evidenceButton(label,handler,primary=false){let b=document.createElement("button");b.className=primary?"primary":"secondary";b.textContent=label;b.type="button";b.onclick=handler;return b}
 function startEvidence(exercise){
@@ -115,10 +180,34 @@ function finishEvidence(){
 function answer(choice,typed){if(answered)return;let e=current,ok=e.mode==="choice"?choice===e.answer:e.accepted.some(x=>norm(x)===norm(typed));answered=true;let now=Date.now(),confidence=$("confidence")?$("confidence").value:"unsure",reasoningCode=$("ruleSelect")?$("ruleSelect").value:"",reasoningCorrect=reasoningCode?reasoningCode===e.skillId:null;let prev=stats(e.skillId),n=prev.streak+1;let interval;if(!ok)interval=10/1440;else{let seq=confidence==="sure"?[1,3,7,14,30,60]:confidence==="unsure"?[.5,1,3,7,14]:[.25,.5,1,3];interval=seq[Math.min(n-1,seq.length-1)]}let record={skillId:e.skillId,skill:e.skill,topic:e.topic,correct:ok,response:e.mode==="choice"?e.options[choice]:typed,expected:e.mode==="choice"?e.options[e.answer]:e.answerText,confidence,reason:"",reasoningCode,reasoningCorrect,at:new Date(now).toISOString(),nextReview:new Date(now+interval*DAY).toISOString()};attempt=record;$("confidence").disabled=true;if($("ruleSelect"))$("ruleSelect").disabled=true;data.attempts.push(record);data.streak=ok?(data.streak||0)+1:0;data.bestStreak=Math.max(data.bestStreak,data.streak);let xpBefore=Number(data.xp)||0;grantXP(ok?10:2);if(data.streak>0&&data.streak%5===0)grantXP(15);let todayBefore=data.attempts.filter(x=>dayKey(Date.parse(x.at))===dayKey()).length;if(todayBefore===5&&!data.dailyBonusDay||todayBefore===5&&data.dailyBonusDay!==dayKey()){grantXP(20);data.dailyBonusDay=dayKey()}let newBadges=unlockBadges();let xpEarned=(Number(data.xp)||0)-xpBefore;record.xpEarned=xpEarned;record.badgesUnlocked=newBadges.map(b=>b.id);data.lastExerciseId=e.id;save();refreshGame();[...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===e.answer)b.style.borderColor="var(--good)";if(i===choice&&!ok)b.style.borderColor="var(--bad)"});$("submitTyped").disabled=true;let f=$("feedback");f.className="feedback "+(ok?"good":"bad");let strong=document.createElement("strong");strong.textContent=ok?"Correcto.":"Vamos a corregirlo.";let p=document.createElement("p");p.textContent=e.explain;let c=document.createElement("p");c.className="small";c.textContent=e.contrast;let d=document.createElement("p");d.className="small muted";d.textContent=ok?"Próxima revisión: "+new Date(record.nextReview).toLocaleString("es-ES"):"La habilidad queda marcada para refuerzo y volverá a priorizarse.";let r=document.createElement("p");r.className="small";r.textContent=reasoningCorrect===null?"Criterio no evaluado: la próxima vez puedes indicar qué regla has aplicado.":reasoningCorrect?"Buen razonamiento: la regla que has identificado coincide con el objetivo.":"Desajuste conceptual: has elegido otra regla. Esta habilidad tendrá más prioridad en próximos ejercicios.";let reward=document.createElement("p");reward.className="small";reward.style.cssText="margin-top:12px;padding:10px 12px;border-radius:10px;background:#ffffff12;border:1px solid #ffffff24";reward.textContent="✨ +"+xpEarned+" XP · Total: "+data.xp+" XP · Nivel "+gameLevel()+(newBadges.length?" · Medalla nueva: "+newBadges.map(b=>b.name).join(", "):"");f.replaceChildren(strong,p,c,d,r,reward);startEvidence(e)}
 $("submitTyped").onclick=()=>{let v=$("typedAnswer").value.trim();if(v)answer(null,v);else $("typedAnswer").focus()};$("typedAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitTyped").click()});
 $("reason").addEventListener("input",()=>{if(attempt){attempt.reason=$("reason").value;save()}});$("confidence").addEventListener("change",()=>{if(attempt){attempt.confidence=$("confidence").value;save()}});
-$("next").onclick=()=>{data.index=(data.index||0)+1;save();render()};
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["train","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="progress"){progress();refreshGame();renderAchievements()}}));
+$("next").onclick=()=>{
+ if(lessonSession){
+   const lesson=findLesson(lessonSession.lessonId);
+   if(lessonSession.index+1<lesson.exerciseIds.length){
+     lessonSession.index++;data.activeLesson=lessonSession;save();render();return;
+   }
+   if(!data.completedLessons.includes(lesson.id)){
+     data.completedLessons.push(lesson.id);grantXP(30);data.lastLessonCompleted=lesson.id;
+   }
+   lessonSession=null;delete data.activeLesson;save();renderCourse();renderAchievements();refreshGame();
+   activateTab("course");
+   $("homeCourseStatus").textContent="Lección completada · +30 XP. Ya puedes continuar.";
+   return;
+ }
+ data.index=(data.index||0)+1;save();render();
+};
+function activateTab(tab){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ ["train","course","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
+ if(tab==="course")renderCourse();
+ if(tab==="progress"){progress();refreshGame();renderAchievements()}
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
+$("openCourse").onclick=()=>activateTab("course");
+$("backToCourse").onclick=()=>{lessonSession=null;delete data.activeLesson;save();activateTab("course");render()};
+
 function progress(){let a=data.attempts,n=a.length,c=a.filter(x=>x.correct).length;refreshGame();renderAchievements();$("attempts").textContent=n;$("correct").textContent=n?Math.round(c/n*100)+"%":"0%";$("streak").textContent=data.streak||0;$("breakdown").innerHTML="";[...new Set(exercises.map(x=>x.topic))].forEach(topic=>{let rows=a.filter(x=>x.topic===topic),rate=rows.length?Math.round(rows.filter(x=>x.correct).length/rows.length*100):0;let div=document.createElement("div");div.style.margin="12px 0";let row=document.createElement("div");row.className="row";let name=document.createElement("b");name.textContent=topic;let value=document.createElement("span");value.textContent=rows.length?rate+"% · "+rows.length+" intentos":"Sin datos";row.append(name,value);let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);div.append(row,bar);$("breakdown").append(div)});let ids=[...new Set(exercises.map(x=>x.skillId))],due=ids.filter(id=>{let s=stats(id);return s.last&&Date.parse(s.last.nextReview)<=Date.now()}).length;$("dueSummary").textContent=due?due+" habilidades tienen una revisión pendiente. Se priorizarán en la sesión.":"No hay revisiones vencidas; el motor seguirá reforzando las habilidades menos asentadas.";$("skillsBreakdown").innerHTML="";ids.forEach(id=>{let e=exercises.find(x=>x.skillId===id),s=stats(id),rate=Math.round(s.rate*100),status=s.n<3?(s.n?"Muestra inicial":"Sin datos"):rate<60?"Necesita refuerzo":rate<85?"En consolidación":s.n>=5?"Dominio provisional":"Buen progreso";let div=document.createElement("div");div.style.margin="13px 0";let row=document.createElement("div");row.className="row";let name=document.createElement("b");name.textContent=e.skill;let val=document.createElement("span");val.textContent=s.n?rate+"% · "+s.n+" intentos":"Sin datos";row.append(name,val);let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("i");fill.style.width=rate+"%";bar.append(fill);let meta=document.createElement("p");meta.className="muted small";meta.textContent=status+(s.last?" · repaso "+new Date(s.last.nextReview).toLocaleString("es-ES"):"");div.append(row,bar,meta);$("skillsBreakdown").append(div)});let errors={};a.filter(x=>!x.correct).forEach(x=>{let id=sid(x);if(id)errors[id]=(errors[id]||0)+1});let repeated=Object.entries(errors).filter(x=>x[1]>=2).sort((x,y)=>y[1]-x[1]);$("review").innerHTML="";if(!n)$("review").textContent="Completa ejercicios para detectar patrones.";else if(!repeated.length)$("review").textContent="Aún no hay una confusión repetida; el motor seguirá observando.";else repeated.forEach(([id,count])=>{let e=exercises.find(x=>x.skillId===id),p=document.createElement("p");p.textContent=(e?e.skill:id)+" · "+count+" errores acumulados. Se priorizará esta habilidad.";$("review").append(p)});let reasoned=data.attempts.filter(x=>x.reasoningCorrect===true||x.reasoningCorrect===false),reasoningHits=reasoned.filter(x=>x.reasoningCorrect).length;if($("reasoningSummary"))$("reasoningSummary").textContent=reasoned.length?"Criterio identificado correctamente en "+reasoningHits+" de "+reasoned.length+" respuestas evaluadas ("+Math.round(reasoningHits/reasoned.length*100)+"%). Los desajustes influyen en la prioridad de repaso.":"Aún no hay respuestas con regla declarada. Selecciona una regla antes de responder para evaluar tu razonamiento.";let whyRows=a.filter(x=>x.reasoningExplanationCorrect===true||x.reasoningExplanationCorrect===false),whyHits=whyRows.filter(x=>x.reasoningExplanationCorrect).length,transferRows=a.filter(x=>x.transferCorrect===true||x.transferCorrect===false),transferHits=transferRows.filter(x=>x.transferCorrect).length;if($("evidenceSummary"))$("evidenceSummary").textContent="Comprensión: "+(whyRows.length?Math.round(whyHits/whyRows.length*100)+"% ("+whyHits+"/"+whyRows.length+")":"sin datos")+" · Transferencia: "+(transferRows.length?Math.round(transferHits/transferRows.length*100)+"% ("+transferHits+"/"+transferRows.length+")":"sin datos")+". Las omisiones no cuentan como fallos.";let best=ids.sort((x,y)=>priority(y)-priority(x))[0],target=exercises.find(x=>x.skillId===best);$("recommendation").textContent=n?"Prioridad actual: "+target.skill+". La selección cambia después de cada respuesta.":"Completa algunos ejercicios para iniciar tu diagnóstico."}
 $("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="english-adaptive-progreso.json";a.click();URL.revokeObjectURL(url)};
 $("reset").onclick=()=>{if(confirm("¿Borrar todo el progreso guardado en este dispositivo?")){data={attempts:[],index:0,streak:0,xp:0,unlockedBadges:[],bestStreak:0};save();progress();render()}};
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-render();refreshGame();
+render();refreshGame();renderCourse();
