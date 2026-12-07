@@ -4,6 +4,7 @@ const html = readFileSync("index.html", "utf8");
 const app = readFileSync("app.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 const engine = readFileSync("learning-engine.js", "utf8");
+const diagnostic = readFileSync("diagnostic.js", "utf8");
 const curriculum = readFileSync("curriculum.js", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
@@ -42,7 +43,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v18"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v19"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -64,6 +65,11 @@ if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || 
 
 if (!app.includes("function renderCourse()") || !app.includes("function startLesson(") || !app.includes("function renderLessonIntro()") || !app.includes("function renderWordBank(") || !app.includes('mode:"wordbank"') || !app.includes("adaptivePractice") || !app.includes('tab==="train"&&!lessonSession&&!adaptivePractice') || !app.includes("allLessons().find(lesson=>!data.completedLessons.includes(lesson.id)&&lessonUnlocked(lesson))") || !app.includes("data.completedLessons")) {
   console.error("Course progression logic is missing.");
+  process.exitCode = 1;
+}
+
+if (!diagnostic.includes("initDiagnostic") || !diagnostic.includes("C1") || !html.includes('id="diagnosticRoot"') || !html.includes('data-tab="diagnostic"')) {
+  console.error("Placement diagnostic is missing or incomplete.");
   process.exitCode = 1;
 }
 
