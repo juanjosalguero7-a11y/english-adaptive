@@ -259,7 +259,10 @@ function activateTab(tab){
  if(tab==="progress"){progress();refreshGame();renderAchievements()}
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>activateTab(b.dataset.tab)));
-$("openCourse").onclick=()=>activateTab("course");
+$("openCourse").onclick=()=>{
+ const next=allLessons().find(lesson=>!data.completedLessons.includes(lesson.id)&&lessonUnlocked(lesson));
+ if(next)startLesson(next.id);else activateTab("course");
+};
 $("backToCourse").onclick=()=>{lessonSession=null;adaptivePractice=false;delete data.activeLesson;save();activateTab("course");render()};
 $("startAdaptivePractice").onclick=()=>{lessonSession=null;adaptivePractice=true;delete data.activeLesson;activateTab("train");render()};
 $("courseAdaptivePractice").onclick=()=>{lessonSession=null;adaptivePractice=true;delete data.activeLesson;activateTab("train");render()};
