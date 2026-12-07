@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { getEvidenceForSkill, evaluateChoice, normalizeAnswer, evaluateTextAnswer } from "../learning-engine.js";
 
-const skills = ["remember-exp", "remember-task", "stop-quit", "stop-purpose", "want-person", "forget-task", "forget-exp"];
+const skills = ["remember-exp", "remember-task", "stop-quit", "stop-purpose", "want-person", "forget-task", "forget-exp", "adaptive-grammar", "adaptive-vocabulary", "adaptive-reading", "adaptive-pragmatics"];
 
 test("every grammar skill has a rationale and a transfer task", () => {
   for (const skill of skills) {
