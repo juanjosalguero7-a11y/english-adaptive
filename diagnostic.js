@@ -83,5 +83,5 @@ export function getDiagnosticProfile() {
     level = candidate;
   }
   Object.values(domains).forEach(score => { score.rate = score.total ? score.correct / score.total : 0; });
-  return {level,domains,completedAt:state.startedAt || null};
+  return {level,domains};
 }
