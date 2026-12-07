@@ -140,32 +140,81 @@
       .badge-grid{gap:7px}
     }
     @media(min-width:700px){.wrap{padding-top:38px}.card{padding:24px}}
+
+    /* Dashboard experience */
+    .brand-dot{color:var(--accent)}
+    .dashboard-welcome{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 19px}
+    .section-kicker{display:block;color:var(--accent);font-size:.66rem;font-weight:850;letter-spacing:.15em}
+    .dashboard-welcome h2{font-size:1.55rem;letter-spacing:-.045em;margin:7px 0 3px;max-width:290px;line-height:1.18}
+    .dashboard-welcome p{color:var(--muted);font-size:.84rem;margin:0}
+    .welcome-mark{font-size:3.2rem;color:#a7f36b;opacity:.85;text-shadow:0 0 30px #a7f36b55;padding-right:10px}
+    .daily-card{background:linear-gradient(120deg,#1d4147,#1b344a 68%,#282d52);border:1px solid #42666a;border-radius:21px;padding:18px;margin-bottom:12px;box-shadow:0 12px 30px #0003}
+    .daily-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .daily-head h3{margin:5px 0 0;font-size:1.03rem}
+    .daily-count{text-align:right;white-space:nowrap}.daily-count b{display:block;font-size:1.45rem;letter-spacing:-.04em;color:#eaffd8;line-height:1.15}.daily-count span{font-size:.66rem;color:#c4d5d4}
+    .daily-track{height:8px;background:#0d222e;border-radius:20px;overflow:hidden;margin:17px 0 9px}.daily-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#a7f36b,#e6ffae);border-radius:20px;transition:width .3s}
+    .daily-foot{display:flex;justify-content:space-between;gap:10px;color:#c4d6d8;font-size:.7rem}.daily-foot span:last-child{color:#dfffaf;font-weight:800}
+    .dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+    .dash-stat{background:#121f32;border:1px solid #2a3d55;border-radius:16px;padding:12px 11px;min-width:0}
+    .dash-icon{display:block;color:var(--accent);font-size:1rem;margin-bottom:5px}.dash-stat b{display:block;font-size:1.35rem;letter-spacing:-.04em}.dash-stat small{display:block;color:var(--muted);font-size:.67rem;white-space:nowrap}
+    .week-card{background:#111c2e;border:1px solid #263951;border-radius:18px;padding:16px;margin:12px 0 22px}
+    .week-card h3{margin:4px 0 0;font-size:.98rem}.week-note{color:var(--muted);font-size:.65rem}
+    .week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:77px;margin-top:16px}
+    .week-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+    .week-day b{font-size:.61rem;color:#b6c4d8;font-weight:650}.week-day i{display:block;width:100%;max-width:22px;min-height:4px;background:#2c4255;border-radius:7px 7px 3px 3px;position:relative}
+    .week-day.active i{background:linear-gradient(180deg,#c7ff91,#65bd74)}.week-day.today b{color:var(--accent)}
+    .session-heading{display:flex;justify-content:space-between;align-items:end;margin:20px 3px 10px}.session-heading h2{font-size:1.24rem;margin:5px 0 0;letter-spacing:-.035em}
+    .session-time{font-size:.64rem;letter-spacing:.1em;color:var(--muted);border:1px solid #34465d;padding:5px 8px;border-radius:8px}
+    .focus-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#132638;border:1px solid #2b4a57;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:.72rem;color:#afc4d4}
+    .focus-strip b{color:#e8f4ff;font-size:.73rem;margin-left:auto}
+    .focus-pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #a7f36b88}
+    .exercise-meta{margin:0 2px 9px}.exercise-card{margin-top:0!important;padding:20px 18px}
+    .exercise-card h2{margin-bottom:0}.exercise-mark{font-size:.72rem;color:#7589a7;border:1px solid #344963;border-radius:8px;padding:5px 8px}
+    .learning-step{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:18px 0 16px;color:var(--accent);font-size:.57rem;font-weight:850;letter-spacing:.07em}
+    .learning-step>span:first-child{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#a7f36b;color:#142016;font-size:.65rem}
+    .step-line{height:1px;flex:1;min-width:10px;background:#3a5361}.step-muted{color:#687c95}
+    .dashboard-footnote{padding:0 4px;line-height:1.6}
+    @media(max-width:390px){.dashboard-welcome h2{font-size:1.35rem}.dash-stat{padding:10px 8px}.dash-stat small{font-size:.61rem}.daily-card{padding:16px}.week-bars{gap:5px}}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <header><div class="eyebrow">Tu entrenamiento personal</div><h1>English Adaptive</h1><p>Comprende la lógica. Practica. Transfiere lo aprendido.</p></header>
+  <header><div class="eyebrow">TU ESPACIO DE APRENDIZAJE</div><h1>English Adaptive<span class="brand-dot">.</span></h1><p>Un entrenamiento que aprende de tus respuestas.</p></header>
   <nav aria-label="Secciones">
-    <button class="active" data-tab="train">Entrenar</button><button data-tab="progress">Progreso</button><button data-tab="profile">Método</button>
+    <button class="active" data-tab="train">Inicio</button><button data-tab="progress">Mi evolución</button><button data-tab="profile">Método</button>
   </nav>
   <main>
     <section id="train">
-      <div class="game-hero"><div class="hero-top"><div><div class="small" style="color:#dbe5ff">TU AVENTURA DE INGLÉS</div><div style="font-size:1.45rem;font-weight:850">Sigue subiendo de nivel</div></div><div class="level-pill" id="levelPill">NIVEL 1</div></div><div class="xp-line"><i id="xpFill" style="width:0%"></i></div><div class="hero-meta"><span id="xpText">0 / 100 XP</span><span id="xpTotal">0 XP acumulados</span></div><div class="mission"><span class="mission-icon">🎯</span><span id="missionText">Misión diaria: completa 5 ejercicios · 0/5</span></div></div>
-
-      <div class="row"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
-      <div class="card">
-        <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="muted small">≈ 5 min</span></div>
-        <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p><label for="confidence" class="small muted">¿Con cuánta seguridad respondes?</label><select id="confidence" style="width:100%;padding:10px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px"><option value="sure">Estoy seguro</option><option value="unsure" selected>Dudo entre opciones</option><option value="guess">Respondo por intuición</option></select>
-        <label for="ruleSelect" class="small muted">¿Qué regla crees que se aplica? (sirve para evaluar tu razonamiento)</label><select id="ruleSelect" style="width:100%;padding:11px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">No lo tengo claro / Prefiero no indicarlo</option><option value="remember-exp">Recordar una experiencia pasada · remember + -ing</option><option value="remember-task">Recordar realizar una tarea · remember + to</option><option value="stop-quit">Abandonar una actividad · stop + -ing</option><option value="stop-purpose">Detenerse para hacer algo · stop + to</option><option value="want-person">Querer que otra persona actúe · want + persona + to</option><option value="forget-task">Olvidar realizar una tarea · forget + to</option><option value="forget-exp">Recordar / no olvidar una experiencia · forget + -ing</option></select><p class="prompt" id="question"></p>
-        <div class="options" id="options"></div><div id="typedBox" class="hidden" style="margin-top:12px"><label for="typedAnswer" class="small muted">Escribe tu respuesta en inglés</label><input id="typedAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la frase completa…" style="width:100%;padding:12px;margin:6px 0 10px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit"><button class="primary" id="submitTyped">Comprobar respuesta</button></div>
-        <div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="evidenceBox" class="card hidden" style="margin-top:14px" aria-live="polite"></div>
-        <div id="reasonBox" class="hidden" style="margin-top:14px">
-          <label for="reason" class="small muted">Explica brevemente tu razonamiento (opcional).</label>
-          <textarea id="reason" placeholder="Mi razonamiento es…"></textarea>
-          <div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div>
-        </div>
+      <div class="dashboard-welcome">
+        <div><span class="section-kicker">TU PANEL DE HOY</span><h2>Un paso más hacia tu fluidez.</h2><p>La constancia importa más que hacerlo perfecto.</p></div>
+        <div class="welcome-mark" aria-hidden="true">✦</div>
       </div>
-      <p class="muted small">No buscamos solo acertar: queremos comprobar si puedes aplicar la diferencia en una situación nueva.</p>
+      <div class="daily-card">
+        <div class="daily-head"><div><span class="section-kicker">OBJETIVO DIARIO</span><h3>5 ejercicios para avanzar</h3></div><div class="daily-count"><b id="dashboardToday">0/5</b><span>completados</span></div></div>
+        <div class="daily-track"><i id="dashboardTodayFill"></i></div>
+        <div class="daily-foot"><span id="dashboardMission">Tu misión empieza aquí.</span><span id="dashboardXP">+20 XP</span></div>
+      </div>
+      <div class="dashboard-stats">
+        <div class="dash-stat"><span class="dash-icon">⚡</span><b id="dashboardStreak">0</b><small>racha actual</small></div>
+        <div class="dash-stat"><span class="dash-icon">◎</span><b id="dashboardAccuracy">—</b><small>precisión hoy</small></div>
+        <div class="dash-stat"><span class="dash-icon">✧</span><b id="dashboardLevel">1</b><small>nivel actual</small></div>
+      </div>
+      <div class="week-card"><div class="row"><div><span class="section-kicker">TU RITMO</span><h3>Actividad de la semana</h3></div><span class="week-note">Objetivo · 5 al día</span></div><div class="week-bars" id="weeklyActivity" aria-label="Actividad de los últimos siete días"></div></div>
+      <div class="session-heading"><div><span class="section-kicker">SIGUIENTE PASO</span><h2>Tu sesión de aprendizaje</h2></div><span class="session-time">≈ 5 MIN</span></div>
+      <div class="focus-strip"><span class="focus-pulse"></span><span>Enfoque recomendado</span><b id="dashboardFocus">Detectando tu prioridad…</b></div>
+      <div class="row exercise-meta"><span class="tag" id="topic">GRAMÁTICA · USO</span><span class="muted small" id="counter">Ejercicio 1</span></div>
+      <div class="card exercise-card">
+        <div class="row"><h2 id="skill">Remember: recordar o acordarse</h2><span class="exercise-mark">01</span></div>
+        <p class="muted small" id="instruction">Elige la frase que expresa la intención indicada.</p>
+        <div class="learning-step"><span>01</span><span>RECONOCE LA ESTRUCTURA</span><span class="step-line"></span><span class="step-muted">02 COMPRENDE</span><span class="step-muted">03 TRANSFIERE</span></div>
+        <label for="confidence" class="small muted">¿Con cuánta seguridad respondes?</label><select id="confidence" style="width:100%;padding:10px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px"><option value="sure">Estoy seguro</option><option value="unsure" selected>Dudo entre opciones</option><option value="guess">Respondo por intuición</option></select>
+        <label for="ruleSelect" class="small muted">¿Qué regla crees que se aplica?</label><select id="ruleSelect" style="width:100%;padding:11px;margin:6px 0 12px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit"><option value="">No lo tengo claro / Prefiero no indicarlo</option><option value="remember-exp">Recordar una experiencia pasada · remember + -ing</option><option value="remember-task">Recordar realizar una tarea · remember + to</option><option value="stop-quit">Abandonar una actividad · stop + -ing</option><option value="stop-purpose">Detenerse para hacer algo · stop + to</option><option value="want-person">Querer que otra persona actúe · want + persona + to</option><option value="forget-task">Olvidar realizar una tarea · forget + to</option><option value="forget-exp">Recordar / no olvidar una experiencia · forget + -ing</option></select>
+        <p class="prompt" id="question"></p><div class="options" id="options"></div>
+        <div id="typedBox" class="hidden" style="margin-top:12px"><label for="typedAnswer" class="small muted">Escribe tu respuesta en inglés</label><input id="typedAnswer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la frase completa…" style="width:100%;padding:12px;margin:6px 0 10px;background:#111722;color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit"><button class="primary" id="submitTyped">Comprobar respuesta</button></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div><div id="evidenceBox" class="card hidden" style="margin-top:14px" aria-live="polite"></div>
+        <div id="reasonBox" class="hidden" style="margin-top:14px"><label for="reason" class="small muted">Explica brevemente tu razonamiento (opcional).</label><textarea id="reason" placeholder="Mi razonamiento es…"></textarea><div class="actions"><button class="primary" id="next">Siguiente ejercicio</button></div></div>
+      </div>
+      <p class="muted small dashboard-footnote">Cada respuesta aporta información para ajustar tus próximos ejercicios. No se trata solo de acertar, sino de comprender y transferir.</p>
     </section>
     <section id="progress" class="hidden">
       <div class="card"><h2>Tu progreso</h2><div class="stats"><div class="stat"><b id="attempts">0</b><span>Intentos</span></div><div class="stat"><b id="correct">0%</b><span>Aciertos</span></div><div class="stat"><b id="streak">0</b><span>Racha actual</span></div></div></div>
