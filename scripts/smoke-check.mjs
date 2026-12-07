@@ -4,8 +4,8 @@ const html = readFileSync("index.html", "utf8");
 const app = readFileSync("app.js", "utf8");
 const sw = readFileSync("sw.js", "utf8");
 
-const htmlIds = new Set([...html.matchAll(/\\bid="([^"]+)"/g)].map((m) => m[1]));
-const referencedIds = [...app.matchAll(/\\$\\("([^"]+)"\\)/g)].map((m) => m[1]);
+const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+const referencedIds = [...app.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]);
 const missing = [...new Set(referencedIds.filter((id) => !htmlIds.has(id)))];
 
 if (missing.length) {
