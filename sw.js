@@ -1,5 +1,5 @@
-const CACHE="english-adaptive-v18";
-const ASSETS=["./","./index.html","./app.js","./learning-engine.js","./curriculum.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="english-adaptive-v19";
+const ASSETS=["./","./index.html","./app.js","./diagnostic.js","./learning-engine.js","./curriculum.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
