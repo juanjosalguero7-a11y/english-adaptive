@@ -210,6 +210,26 @@ function renderWorldMap(){
  const sceneLevelValue=document.createElement("b");sceneLevelValue.textContent=currentLevel;
  const sceneLevelLabel=document.createElement("small");sceneLevelLabel.textContent="TU NIVEL";
  sceneLevel.append(sceneLevelValue,sceneLevelLabel);sceneHead.append(sceneCopy,sceneLevel);scene.append(sceneHead);
+
+ const stage=document.createElement("div");stage.className="world-3d-stage";stage.setAttribute("aria-label","Mapa tridimensional interactivo de las cinco regiones de inglés");
+ stage.innerHTML='<div class="world-3d-caption"><div><b>Explora tu mundo</b><small>Islas flotantes · toca una región para viajar</small></div><span class="world-3d-chip">MODO AVENTURA</span></div><span class="world-3d-cloud cloud-a" aria-hidden="true"></span><span class="world-3d-cloud cloud-b" aria-hidden="true"></span><svg class="world-3d-route" viewBox="0 0 360 365" preserveAspectRatio="none" aria-hidden="true"><path d="M 40 245 C 72 220, 100 118, 157 105 S 268 110, 309 178 S 251 280, 185 286 S 80 265, 40 245"/></svg>';
+ const islandPositions=[["12%","64%"],["42%","34%"],["82%","48%"],["26%","88%"],["72%","82%"]];
+ WORLD_LEVELS.forEach((level,index)=>{
+   const snapshot=worldZoneSnapshot(level),isUnlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank;
+   const island=document.createElement("button");island.type="button";island.className="world-3d-island"+(snapshot.mastered?" mastered":"")+(isCurrent?" current":"")+(isUnlocked?"":" locked");
+   island.style.setProperty("--x",islandPositions[index][0]);island.style.setProperty("--y",islandPositions[index][1]);
+   island.disabled=!isUnlocked;island.setAttribute("aria-label",level+(isUnlocked?" · Explorar región":" · Región bloqueada"));
+   const terrain=document.createElement("span");terrain.className="world-island-rock";
+   const icon=document.createElement("span");icon.className="world-island-icon";icon.textContent=snapshot.mastered?"🏆":["🌱","🌿","🧭","🏔️","🌌"][index];
+   const label=document.createElement("span");label.className="world-island-label";label.textContent=["BASE","VALLE","CIUDAD","CUMBRE","HORIZONTE"][index];
+   const levelTag=document.createElement("small");levelTag.textContent=level;label.append(levelTag);
+   island.append(terrain,icon,label);
+   if(!isUnlocked){const lock=document.createElement("span");lock.className="world-island-lock";lock.textContent="🔒";island.append(lock)}
+   island.onclick=()=>{data.worldFocusLevel=level;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
+   stage.append(island);
+ });
+ scene.append(stage);
+
  const path=document.createElement("div");path.className="world-journey";
  WORLD_LEVELS.forEach((level,index)=>{
   const snapshot=worldZoneSnapshot(level),isUnlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank,isFrontier=rank[level]===currentRank+1;
