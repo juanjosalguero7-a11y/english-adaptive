@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10131b",
-  "theme_color": "#10131b",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
   "description": "Sistema personal de aprendizaje, desarrollo de habilidades y evolución continua.",
   "icons": [
     {
