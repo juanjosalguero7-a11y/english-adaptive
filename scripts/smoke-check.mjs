@@ -152,5 +152,5 @@ if (!evolveCss.includes(".ev-coach-option") || !evolveCss.includes(".ev-coach-fe
   process.exitCode = 1;
 }
 
-if (!evolve.includes("createLocalTutor") || !evolve.includes("ev-ai-form") || !localAI.includes("CreateMLCEngine") || !localAI.includes("Llama-3.2-1B-Instruct-q4f16_1-MLC") || !localAI.includes("navigator.gpu")) { console.error("Optional on-device AI mentor is missing or not capability-gated."); process.exitCode = 1; }
+if (!evolve.includes("createLocalTutor") || !evolve.includes("ev-ai-form") || !localAI.includes("CreateMLCEngine") || !localAI.includes("Llama-3.2-1B-Instruct-q4f32_1-MLC") || !localAI.includes("navigator.gpu")) { console.error("Optional on-device AI mentor is missing or not capability-gated."); process.exitCode = 1; }
 if (!evolve.includes("state.challenge.progress") || !evolve.includes("if(data.complete)return") || !evolve.includes("state.challenge.xp=(state.challenge.xp||0)+10")) { console.error("Coach progression and anti-repeat XP guard are missing."); process.exitCode = 1; }
