@@ -58,7 +58,7 @@ function renderDashboard(){
  if($("dashboardStreak"))$("dashboardStreak").textContent=data.streak||0;
  if($("dashboardAccuracy"))$("dashboardAccuracy").textContent=today.length?Math.round(hits/today.length*100)+"%":"—";
  if($("dashboardLevel"))$("dashboardLevel").textContent=gameLevel();
- if($("dashboardFocus")){const profile=getDiagnosticProfile();$("dashboardFocus").textContent=profile?"Nivel "+profile.level+" · ruta adaptada":current?current.skill:"Haz el diagnóstico para ajustar tu ruta";const action=$("openCourse");if(action)action.firstChild.textContent=profile?"Empezar mi ruta personalizada ":"Continuar mi curso "}
+ if($("dashboardFocus")){const profile=getDiagnosticProfile();$("dashboardFocus").textContent=profile?"Nivel "+profile.level+" · ruta adaptada":current?current.skill:"Haz el diagnóstico para ajustar tu ruta";const action=$("openCourse");if(action)action.firstChild.textContent=profile?"Empezar mi ruta personalizada ":"Continuar mi curso ";const worldTitle=$("dashboardWorldTitle"),worldNext=$("dashboardWorldNext");if(worldTitle)worldTitle.textContent=profile?"Tu aventura · "+profile.level:"Descubre tu punto de partida";if(worldNext){const ranks={A1:1,A2:2,B1:3,B2:4,C1:5},r=ranks[profile?.level]||1;worldNext.textContent=profile?(r<5?"Tu próxima frontera: "+["","A2","B1","B2","C1"][r]+". Demuestra que estás preparado.":"Has llegado a la última región. Sigue perfeccionando tu inglés."):"Haz el diagnóstico y abre tu primera región."}}
  const host=$("weeklyActivity");if(host){host.replaceChildren();const names=["D","L","M","X","J","V","S"],now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=dayKey(d.getTime()),count=data.attempts.filter(a=>dayKey(Date.parse(a.at))===key).length,el=document.createElement("div");el.className="week-day"+(count?" active":"")+(i===0?" today":"");const n=document.createElement("b");n.textContent=names[d.getDay()];const bar=document.createElement("i");bar.style.height=Math.max(5,Math.min(count,5)/5*48)+"px";bar.title=count+" ejercicios";el.append(n,bar);host.append(el)}}
 }
 function refreshGame(){
@@ -183,29 +183,42 @@ function renderWorldMap(){
   card.append(top,detail,bar);skillGrid.append(card);
  });
  root.append(skillGrid);
- const mapTitle=document.createElement("div");mapTitle.className="world-section-title";
- mapTitle.innerHTML="<span class='section-kicker'>RUTA DE PROGRESIÓN</span><h3>Explora las cinco regiones</h3><p>Cada región trabaja cinco dimensiones: gramática, vocabulario, lectura, uso contextual (incluida producción escrita) y comprensión oral. Las zonas nuevas se abren al demostrar dominio, no solo por subir de XP.</p>";
- root.append(mapTitle);
- const path=document.createElement("div");path.className="world-path";
+
+ const scene=document.createElement("section");scene.className="world-map-scene";
+ const sceneHead=document.createElement("div");sceneHead.className="world-scene-header";
+ const sceneCopy=document.createElement("div");
+ const sceneKicker=document.createElement("span");sceneKicker.className="section-kicker";sceneKicker.textContent="MAPA DE AVENTURA";
+ const sceneTitle=document.createElement("h3");sceneTitle.textContent="Tu camino hacia la fluidez";
+ const sceneDesc=document.createElement("p");sceneDesc.textContent="Toca una región disponible para explorarla. Cada reto deja huella en tu mapa.";
+ sceneCopy.append(sceneKicker,sceneTitle,sceneDesc);
+ const sceneLevel=document.createElement("div");sceneLevel.className="world-scene-level";
+ const sceneLevelValue=document.createElement("b");sceneLevelValue.textContent=currentLevel;
+ const sceneLevelLabel=document.createElement("small");sceneLevelLabel.textContent="TU NIVEL";
+ sceneLevel.append(sceneLevelValue,sceneLevelLabel);sceneHead.append(sceneCopy,sceneLevel);scene.append(sceneHead);
+ const path=document.createElement("div");path.className="world-journey";
  WORLD_LEVELS.forEach((level,index)=>{
   const snapshot=worldZoneSnapshot(level),isUnlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank,isFrontier=rank[level]===currentRank+1;
-  const card=document.createElement("article");card.className="world-zone"+(snapshot.mastered?" mastered":"")+(isCurrent?" current":"")+(isUnlocked?"":" locked");
-  const head=document.createElement("div");head.className="world-zone-head";
-  const emblem=document.createElement("span");emblem.className="world-emblem";emblem.textContent=["🌱","🌿","🧭","🏔️","🌌"][index];
-  const labels=document.createElement("div");const title=document.createElement("h4");title.textContent=["Campamento base","Valle de los descubrimientos","Ciudad de la autonomía","Cumbre de la precisión","Horizonte avanzado"][index];
-  const levelTag=document.createElement("small");levelTag.textContent=level+" · "+["Fundamentos","Vida cotidiana","Independencia","Matices y fluidez","Dominio avanzado"][index];labels.append(title,levelTag);
-  const state=document.createElement("span");state.className="world-zone-state";state.textContent=snapshot.mastered?"DOMINIO PROVISIONAL":isCurrent?"TU ZONA":isFrontier?"SIGUIENTE RETO":isUnlocked?"REPASO ABIERTO":"BLOQUEADA";
-  head.append(emblem,labels,state);
-  const desc=document.createElement("p");desc.className="world-zone-desc";
-  desc.textContent=snapshot.mastered?"Has reunido evidencias de reconocimiento, comprensión y transferencia en esta región.":isCurrent?"Esta es tu zona de trabajo. La app irá identificando qué habilidades ya utilizas y cuáles necesitan más práctica.":isFrontier?"Una prueba de frontera comprobará si ya puedes trabajar en el siguiente nivel. No se presupone que lo domines.":isUnlocked?"Puedes volver aquí para reforzar los fundamentos cuando lo necesites.":"Completa y consolida la región anterior para abrir esta zona.";
-  const progress=document.createElement("div");progress.className="world-zone-progress";
-  const count=document.createElement("div");count.className="row";const countLabel=document.createElement("b");countLabel.textContent=snapshot.unique.size+"/"+snapshot.bank.length+" retos distintos";const percent=document.createElement("span");percent.textContent=snapshot.bank.length?Math.round(snapshot.unique.size/snapshot.bank.length*100)+"%":"0%";count.append(countLabel,percent);
-  const track=document.createElement("div");track.className="world-track";const bar=document.createElement("i");bar.style.width=(snapshot.bank.length?snapshot.unique.size/snapshot.bank.length*100:0)+"%";track.append(bar);progress.append(count,track);
-  const button=document.createElement("button");button.type="button";button.className=isUnlocked?"primary":"secondary";button.disabled=!isUnlocked;button.textContent=!isUnlocked?"Completa la región anterior":isFrontier?"Ponerme a prueba":"Explorar región";
-  button.onclick=()=>{data.worldFocusLevel=level;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
-  card.append(head,desc,progress,button);path.append(card);
+  const title=["Campamento base","Valle de los descubrimientos","Ciudad de la autonomía","Cumbre de la precisión","Horizonte avanzado"][index];
+  const sub=["Fundamentos y primeras conexiones","Inglés para la vida cotidiana","Comunicación independiente","Precisión, matices y naturalidad","Dominio avanzado y flexibilidad"][index];
+  const node=document.createElement("button");node.type="button";node.className="world-stop"+(snapshot.mastered?" mastered":"")+(isCurrent?" current":"")+(isUnlocked?"":" locked");node.disabled=!isUnlocked;
+  node.setAttribute("aria-label",level+" "+title+(isUnlocked?" · Explorar región":" · Región bloqueada"));
+  const orb=document.createElement("span");orb.className="world-stop-orb";orb.textContent=snapshot.mastered?"🏆":["🌱","🌿","🧭","🏔️","🌌"][index];
+  const copy=document.createElement("span");copy.className="world-stop-copy";
+  const tag=document.createElement("small");tag.textContent=level+" · "+(snapshot.mastered?"REGIÓN CONSOLIDADA":isCurrent?"TU ZONA ACTUAL":isFrontier?"SIGUIENTE FRONTERA":isUnlocked?"REGIÓN ABIERTA":"POR DESBLOQUEAR");
+  const name=document.createElement("b");name.textContent=title;
+  const desc=document.createElement("p");desc.textContent=isCurrent?"Aquí se adapta el entrenamiento a tus conocimientos reales.":isFrontier?"Comprueba si ya puedes afrontar retos de este nivel.":snapshot.mastered?"Has reunido evidencias de dominio en esta región.":sub;
+  const meter=document.createElement("span");meter.className="world-stop-meter";const fill=document.createElement("i");const percent=snapshot.bank.length?Math.round(snapshot.unique.size/snapshot.bank.length*100):0;fill.style.width=percent+"%";meter.append(fill);
+  const meta=document.createElement("span");meta.className="world-stop-meta";const count=document.createElement("span");count.textContent=snapshot.unique.size+"/"+snapshot.bank.length+" retos";const pct=document.createElement("strong");pct.textContent=percent+"%";meta.append(count,pct);
+  copy.append(tag,name,desc,meter,meta);
+  const arrow=document.createElement("span");arrow.className="world-stop-arrow";arrow.textContent=isUnlocked?"›":"🔒";
+  node.append(orb,copy,arrow);
+  node.onclick=()=>{data.worldFocusLevel=level;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
+  path.append(node);
  });
- root.append(path);
+ scene.append(path);
+ const legend=document.createElement("div");legend.className="world-map-legend";
+ [["","Disponible"],["","Consolidada"],["","Bloqueada"]].forEach((item,index)=>{const entry=document.createElement("span"),dot=document.createElement("i");dot.setAttribute("aria-hidden","true");const label=document.createElement("span");label.textContent=item[1];entry.append(dot,label);legend.append(entry)});
+ scene.append(legend);root.append(scene);
  const note=document.createElement("p");note.className="muted small world-footnote";note.textContent="Criterio de dominio: al menos cinco actividades distintas, buen rendimiento y evidencias suficientes de comprensión y transferencia. Es una señal de progreso de esta app, no una certificación oficial MCER.";root.append(note);
 }
 
@@ -353,6 +366,7 @@ $("openCourse").onclick=()=>{
  const next=allLessons().find(lesson=>!data.completedLessons.includes(lesson.id)&&lessonUnlocked(lesson));
  if(next)startLesson(next.id);else activateTab("course");
 };
+$("openWorldMap").onclick=()=>activateTab("course");
 $("backToCourse").onclick=()=>{lessonSession=null;adaptivePractice=false;delete data.activeLesson;save();activateTab("course");render()};
 $("startAdaptivePractice").onclick=()=>{data.worldFocusLevel=null;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
 $("courseAdaptivePractice").onclick=()=>{data.worldFocusLevel=null;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
