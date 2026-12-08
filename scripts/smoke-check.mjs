@@ -44,7 +44,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v27"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v28"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -61,6 +61,11 @@ if (!curriculum.includes("remember-1") || !curriculum.includes("stop-check") || 
 
 if (!html.includes('id="coursePath"') || !html.includes('id="lessonPlayer"') || !html.includes('id="lessonIntro"') || !html.includes('id="startLessonExercise"') || !html.includes('id="courseCelebration"')) {
   console.error("Course path or lesson player is missing.");
+  process.exitCode = 1;
+}
+
+if (!app.includes("reward-moment") || !app.includes("missionCompleted") || !html.includes(".reward-moment")) {
+  console.error("Milestone reward feedback is missing.");
   process.exitCode = 1;
 }
 
