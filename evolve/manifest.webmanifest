@@ -1,0 +1,20 @@
+{
+  "name": "EVOLVE — Tu mundo evoluciona contigo",
+  "short_name": "EVOLVE",
+  "description": "Sistema personal adaptativo de aprendizaje, autonomía y progreso.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080e1d",
+  "theme_color": "#080e1d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
