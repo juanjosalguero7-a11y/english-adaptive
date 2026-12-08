@@ -105,8 +105,21 @@ const EVIDENCE = {
   }
 };
 
-export function getEvidenceForSkill(skillId) {
-  return EVIDENCE[skillId] || null;
+const LEVEL_TRANSFER = {
+  "adaptive-grammar": {
+    A1: { prompt: "Tom ___ (work) in a shop every day.", accepted: ["works"] },
+    A2: { prompt: "We ___ (not / see) Tom last night.", accepted: ["didn't see", "did not see"] },
+    B1: { prompt: "I ___ (live) here since 2022.", accepted: ["have lived"] },
+    B2: { prompt: "If I had known, I ___ (tell) you.", accepted: ["would have told"] },
+    C1: { prompt: "Only after the meeting ___ (we / understand) the problem.", accepted: ["did we understand"] }
+  }
+};
+
+export function getEvidenceForSkill(skillId, level) {
+  const evidence = EVIDENCE[skillId];
+  if (!evidence) return null;
+  const transfer = LEVEL_TRANSFER[skillId]?.[level];
+  return transfer ? { ...evidence, transfer } : evidence;
 }
 
 export function evaluateChoice(selected, options) {
