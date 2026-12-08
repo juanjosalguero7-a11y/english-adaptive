@@ -68,7 +68,7 @@ function renderDailyQuest(){
 }
 function renderCompanion(){
  const companion=getCompanionStage(data.attempts);
- if($("companionIcon"))$("companionIcon").textContent=companion.icon;
+ if($("companionIcon")){$("companionIcon").textContent=companion.icon;$("companionIcon").dataset.stage=companion.name.toLowerCase()}if($("dashboardMascot"))$("dashboardMascot").textContent=companion.icon;
  if($("companionName"))$("companionName").textContent=companion.name;
  if($("companionTitle"))$("companionTitle").textContent=companion.title;
  if($("companionDetail"))$("companionDetail").textContent=companion.detail;
@@ -212,7 +212,7 @@ function renderWorldMap(){
  sceneLevel.append(sceneLevelValue,sceneLevelLabel);sceneHead.append(sceneCopy,sceneLevel);scene.append(sceneHead);
 
  const stage=document.createElement("div");stage.className="world-3d-stage";stage.setAttribute("aria-label","Mapa tridimensional interactivo de las cinco regiones de inglés");
- stage.innerHTML='<div class="world-3d-caption"><div><b>Explora tu mundo</b><small>Islas flotantes · toca una región para viajar</small></div><span class="world-3d-chip">MODO AVENTURA</span></div><span class="world-3d-cloud cloud-a" aria-hidden="true"></span><span class="world-3d-cloud cloud-b" aria-hidden="true"></span><svg class="world-3d-route" viewBox="0 0 360 365" preserveAspectRatio="none" aria-hidden="true"><path d="M 40 245 C 72 220, 100 118, 157 105 S 268 110, 309 178 S 251 280, 185 286 S 80 265, 40 245"/></svg>';
+ stage.innerHTML='<div class="world-3d-caption"><div><b>Explora tu mundo</b><small>Islas flotantes · toca una región para viajar</small></div><span class="world-3d-chip">MODO AVENTURA</span></div><span class="world-3d-cloud cloud-a" aria-hidden="true"></span><span class="world-3d-cloud cloud-b" aria-hidden="true"></span><span class="world-3d-mountain mountain-left" aria-hidden="true"></span><span class="world-3d-mountain mountain-right" aria-hidden="true"></span><span class="world-3d-aurora" aria-hidden="true"></span><span class="world-3d-orb" aria-hidden="true"></span><span class="world-3d-waterfall" aria-hidden="true"></span><svg class="world-3d-route" viewBox="0 0 360 365" preserveAspectRatio="none" aria-hidden="true"><path d="M 40 245 C 72 220, 100 118, 157 105 S 268 110, 309 178 S 251 280, 185 286 S 80 265, 40 245"/></svg>';
  const islandPositions=[["12%","64%"],["42%","34%"],["82%","48%"],["26%","78%"],["72%","82%"]];
  WORLD_LEVELS.forEach((level,index)=>{
    const snapshot=worldZoneSnapshot(level),isUnlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank;
@@ -228,6 +228,8 @@ function renderWorldMap(){
    island.onclick=()=>{data.worldFocusLevel=level;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
    stage.append(island);
  });
+ stage.addEventListener("pointermove",event=>{const bounds=stage.getBoundingClientRect();stage.style.setProperty("--look-x",(((event.clientX-bounds.left)/bounds.width)-.5).toFixed(2));stage.style.setProperty("--look-y",(((event.clientY-bounds.top)/bounds.height)-.5).toFixed(2))});
+ stage.addEventListener("pointerleave",()=>{stage.style.setProperty("--look-x","0");stage.style.setProperty("--look-y","0")});
  scene.append(stage);
 
  const path=document.createElement("div");path.className="world-journey";
