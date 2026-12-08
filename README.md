@@ -16,7 +16,8 @@ Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido
 - **Perfil de dominio:** separa señales iniciales del diagnóstico de resultados obtenidos en prácticas repetidas; distingue puntos fuertes, áreas en consolidación y posibles brechas.
 - **Práctica adaptativa:** prioriza ejercicios aún no realizados de la zona elegida y, después, refuerza las habilidades con más errores recientes.
 - **Retención:** cada respuesta programa una revisión según acierto y seguridad declarada.
-- **Motivación:** objetivos diarios, rachas, XP, niveles y medallas.
+- **Motivación:** objetivo diario, reto especial rotatorio por área, rachas, XP, niveles y medallas.
+- **Compañero evolutivo:** una criatura cambia de etapa al acumular ejercicios distintos resueltos correctamente; repetir una pregunta no acelera su evolución.
 - **Evolución:** estadísticas por habilidad, comprensión y transferencia.
 
 ## Adaptación pedagógica
@@ -31,7 +32,7 @@ La app no mide únicamente si una respuesta es correcta. Mantiene evidencias sep
 
 El mapa usa el nivel del diagnóstico solo como hipótesis de partida. La región A2 contiene catorce actividades y las demás siete; el contador registra actividades distintas y el dominio provisional exige aciertos, comprensión y transferencia. La app abre una prueba de frontera del nivel siguiente, pero no declara dominio por una única prueba.
 
-La cobertura todavía es limitada: cinco dimensiones y una cobertura inicial desigual, ampliada en A2 no bastan para certificar un nivel MCER completo. Las respuestas escritas se validan con variantes predefinidas y la escucha usa voz sintética del dispositivo; no hay todavía corrección semántica con IA ni evaluación oral.
+La cobertura todavía es limitada: cinco dimensiones y una distribución desigual de actividades no bastan para certificar un nivel MCER completo. Las respuestas escritas se validan con variantes predefinidas y la escucha usa voz sintética del dispositivo; no hay todavía corrección semántica con IA ni evaluación oral.
 
 ## Privacidad y almacenamiento
 
@@ -74,3 +75,8 @@ https://juanjosalguero7-a11y.github.io/english-adaptive/
 - El progreso permanece en el dispositivo donde se utiliza la app.
 
 La biblioteca contiene 42 actividades adaptativas distribuidas entre A1 y C1, con una ampliación específica de contextos A2 y comprobaciones de transferencia graduadas por nivel. La transferencia gramatical se calibra por nivel para no presentar una tarea avanzada a quien está consolidando A2.
+
+
+## Retos y compañero
+
+El reto especial cambia cada día y pide dos actividades distintas correctas de un área concreta. Su recompensa se concede una sola vez al día. El compañero evoluciona al demostrar aciertos en ejercicios distintos, no por repetir intentos ni por acumular XP. Ambos sistemas funcionan localmente y conservan el progreso existente.
