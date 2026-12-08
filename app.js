@@ -426,7 +426,7 @@ $("next").onclick=()=>{
 };
 function activateTab(tab){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
- ["train","course","diagnostic","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
+ ["train","evolve","course","diagnostic","progress","profile"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
  if(tab==="course")renderCourse();
  if(tab==="diagnostic")renderDiagnostic();
  if(tab==="train"&&!lessonSession&&!adaptivePractice)render();
