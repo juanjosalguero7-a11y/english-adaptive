@@ -44,6 +44,39 @@ function dayKey(t=Date.now()){let d=new Date(t);return d.getFullYear()+"-"+(d.ge
 function todayCount(){return data.attempts.filter(a=>dayKey(Date.parse(a.at))===dayKey()).length}
 function grantXP(n){data.xp=(Number(data.xp)||0)+n}
 function gameLevel(){return Math.floor((Number(data.xp)||0)/100)+1}
+function renderHomeWorld(){
+ const host=$("homeWorldNodes"),avatar=$("homeWorldAvatar");
+ if(!host)return;
+ host.replaceChildren();
+ const profile=getDiagnosticProfile(),rank={A1:1,A2:2,B1:3,B2:4,C1:5};
+ let currentRank=rank[profile?.level]||1;
+ WORLD_LEVELS.forEach(level=>{if(worldZoneSnapshot(level).mastered)currentRank=Math.max(currentRank,rank[level])});
+ const unlockedMax=Math.min(5,currentRank+1),currentLevel=WORLD_LEVELS[currentRank-1];
+ const titles=["Campamento base","Valle verde","Ciudad de retos","Cumbre experta","Horizonte"];
+ const icons=["🌱","🌿","🧭","🏔️","🌌"];
+ const coords=[["12%","64%"],["42%","43%"],["78%","61%"],["27%","19%"],["72%","20%"]];
+ WORLD_LEVELS.forEach((level,index)=>{
+  const snapshot=worldZoneSnapshot(level),unlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank;
+  const node=document.createElement("button");
+  node.type="button";node.className="home-world-node"+(isCurrent?" current":"")+(snapshot.mastered?" mastered":"")+(unlocked?"":" locked");
+  node.style.left=coords[index][0];node.style.top=coords[index][1];
+  node.disabled=!unlocked;
+  node.setAttribute("aria-label",level+" "+titles[index]+(unlocked?" · Entrenar":" · Bloqueada"));
+  const emblem=document.createElement("span");emblem.className="home-world-emblem";emblem.textContent=snapshot.mastered?"🏆":icons[index];
+  const code=document.createElement("small");code.textContent=level;
+  const name=document.createElement("b");name.textContent=titles[index];
+  const state=document.createElement("i");state.textContent=snapshot.mastered?"DOMINADA":isCurrent?"TU ZONA":unlocked?"DISPONIBLE":"🔒";
+  node.append(emblem,code,name,state);
+  if(unlocked)node.onclick=()=>{data.worldFocusLevel=level;lessonSession=null;adaptivePractice=true;delete data.activeLesson;save();activateTab("train");render()};
+  host.append(node);
+ });
+ if(avatar){
+  const companion=getCompanionStage(data.attempts),position=coords[currentRank-1];
+  avatar.textContent=companion.icon;avatar.style.left=position[0];avatar.style.top=position[1];
+  avatar.setAttribute("aria-label","Tu compañero "+companion.name+" te acompaña por "+currentLevel);
+ }
+ const label=$("homeWorldCurrent");if(label)label.textContent="REGIÓN ACTUAL · "+currentLevel;
+}
 function renderDashboard(){
  const today=data.attempts.filter(a=>dayKey(Date.parse(a.at))===dayKey());
  const done=Math.min(today.length,5),hits=today.filter(a=>a.correct).length;
@@ -56,6 +89,7 @@ function renderDashboard(){
  if($("dashboardLevel"))$("dashboardLevel").textContent=gameLevel();
  if($("dashboardFocus")){const profile=getDiagnosticProfile();$("dashboardFocus").textContent=profile?"Nivel "+profile.level+" · ruta adaptada":current?current.skill:"Haz el diagnóstico para ajustar tu ruta";const action=$("openCourse");if(action)action.firstChild.textContent=profile?"Empezar mi ruta personalizada ":"Continuar mi curso ";const worldTitle=$("dashboardWorldTitle"),worldNext=$("dashboardWorldNext");if(worldTitle)worldTitle.textContent=profile?"Tu aventura · "+profile.level:"Descubre tu punto de partida";if(worldNext){const ranks={A1:1,A2:2,B1:3,B2:4,C1:5},r=ranks[profile?.level]||1;worldNext.textContent=profile?(r<5?"Tu próxima frontera: "+["","A2","B1","B2","C1"][r]+". Demuestra que estás preparado.":"Has llegado a la última región. Sigue perfeccionando tu inglés."):"Haz el diagnóstico y abre tu primera región."}}
  const host=$("weeklyActivity");if(host){host.replaceChildren();const names=["D","L","M","X","J","V","S"],now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=dayKey(d.getTime()),count=data.attempts.filter(a=>dayKey(Date.parse(a.at))===key).length,el=document.createElement("div");el.className="week-day"+(count?" active":"")+(i===0?" today":"");const n=document.createElement("b");n.textContent=names[d.getDay()];const bar=document.createElement("i");bar.style.height=Math.max(5,Math.min(count,5)/5*48)+"px";bar.title=count+" ejercicios";el.append(n,bar);host.append(el)}}
+ renderHomeWorld();
 }
 function renderDailyQuest(){
  const quest=getDailyQuest(),progress=getQuestProgress(data.attempts,new Date(),quest),done=data.dailyQuestDay===dayKey();

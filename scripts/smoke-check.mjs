@@ -124,3 +124,10 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
   console.error("Native WebGL world renderer is missing or not integrated.");
   process.exitCode = 1;
 }
+
+if (!index.includes('id="homeWorldNodes"') || !index.includes('id="homeWorldAvatar"') ||
+    !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
+    !css.includes(".home-world-node.current") || !sw.includes("english-adaptive-v34")) {
+  console.error("Interactive EVOLVE home world is missing or cache is stale.");
+  process.exitCode = 1;
+}
