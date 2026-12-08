@@ -14,6 +14,7 @@ const evolve = readFileSync("evolve.js", "utf8");
 const evolveCss = readFileSync("evolve-system.css", "utf8");
 const localAI = readFileSync("local-ai.js", "utf8");
 const questEngine = readFileSync("quest-engine.js", "utf8");
+const reviewEngine = readFileSync("review-engine.js", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -51,7 +52,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="evolve-v42"/.test(sw)) {
+if (!/const CACHE="evolve-v43"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -132,7 +133,7 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
 
 if (!html.includes('id="homeWorldNodes"') || !html.includes('id="homeWorldAvatar"') ||
     !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
-    !css.includes(".home-world-node.current") || !sw.includes("evolve-v42")) {
+    !css.includes(".home-world-node.current") || !sw.includes("evolve-v43")) {
   console.error("Interactive EVOLVE home world is missing or cache is stale.");
   process.exitCode = 1;
 }
@@ -142,7 +143,7 @@ if (!html.includes("./evolve-system.css") || !sw.includes("./evolve-system.css")
   process.exitCode = 1;
 }
 
-if (!evolve.includes("allXP") || !evolve.includes("englishSkillStats") || !evolve.includes("data-track") || !evolveCss.includes(".ev-island") || !sw.includes("evolve-v42")) { console.error("EVOLVE shared progression, adaptive skill evidence, or 3D territory interactions are missing."); process.exitCode = 1; }
+if (!evolve.includes("allXP") || !evolve.includes("englishSkillStats") || !evolve.includes("data-track") || !evolveCss.includes(".ev-island") || !sw.includes("evolve-v43")) { console.error("EVOLVE shared progression, adaptive skill evidence, or 3D territory interactions are missing."); process.exitCode = 1; }
 
 if (!evolve.includes("ENTRENADOR ADAPTATIVO") || !evolve.includes("function answerChallenge") || !evolve.includes("function challengeFor") || !evolve.includes("data-answer")) {
   console.error("Interactive adaptive coach is missing.");
@@ -157,3 +158,5 @@ if (!evolve.includes("createLocalTutor") || !evolve.includes("ev-ai-form") || !l
 if (!evolve.includes("state.challenge.progress") || !evolve.includes("if(data.complete)return") || !evolve.includes("state.challenge.xp=(state.challenge.xp||0)+10")) { console.error("Coach progression and anti-repeat XP guard are missing."); process.exitCode = 1; }
 
 if (!evolve.includes("getDailyRoute") || !evolve.includes("data-route-start") || !evolve.includes("getAchievementState") || !evolve.includes("getCompanionStage") || !evolveCss.includes(".ev-daily-route") || !evolveCss.includes(".ev-achievement-grid") || !questEngine.includes("export function getDailyRoute") || !questEngine.includes("export function getAchievementState")) { console.error("Daily quest board, companion, or achievement collection is missing."); process.exitCode = 1; }
+
+if (!evolve.includes("getDueReviews") || !evolve.includes("data-review-start") || !evolve.includes("data-review-rating") || !evolve.includes("createReview(log") || !reviewEngine.includes("export function rateReview") || !reviewEngine.includes("export function getDueReviews") || !evolveCss.includes(".ev-review-due")) { console.error("Spaced active-recall review loop is missing."); process.exitCode = 1; }
