@@ -1,28 +1,49 @@
-const STORAGE_KEY="evolve.domains.v1";
-const domains=["learning","communication","wellbeing","creation"];
-const labels={learning:"Aprendizaje y pensamiento",communication:"Idiomas y expresión",wellbeing:"Bienestar y hábitos",creation:"Trabajo y proyectos"};
-let state={};
-try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")||{}}catch{state={}}
-function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(error){console.warn("No se pudo guardar EVOLVE:",error)}}
-function renderDomain(id){
- const item=state[id],score=document.getElementById("evolveScore-"+id);
- if(!score)return;
- score.textContent=item?("Referencia inicial: "+item.rating+"/5 · Objetivo: "+item.goal):"Sin punto de partida";
- const form=document.getElementById("evolveForm-"+id);
- if(!form)return;
- if(item){form.dataset.selectedRating=String(item.rating);const opener=document.querySelector(`[data-open-domain="${id}"]`);if(opener)opener.textContent="Editar punto de partida";form.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.rating)===item.rating));form.querySelector("[data-rating-label]").textContent=item.rating+"/5";form.querySelector("[data-goal]").value=item.goal}
+const STORAGE_KEY="evolve.progress.v2",LEGACY_KEY="evolve.domains.v1";
+const $=id=>document.getElementById(id);
+const tracks=[
+{id:"learning",name:"Mente",sub:"Pensamiento y aprendizaje",icon:"🧠",color:"violet",desc:"Comprender, razonar, recordar y aprender con intención.",skills:["Comprensión","Razonamiento","Memoria","Pensamiento crítico"],missions:[["l1","Desmonta una idea","Elige una afirmación. Separa hechos, interpretaciones y supuestos.","Escribe un hecho, una interpretación y un supuesto.",10],["l2","Explica sin memorizar","Aprende un concepto y explícalo con tus propias palabras, sin mirar la fuente.","Redacta 3–5 frases y señala qué parte no tienes clara.",15],["l3","Prueba de transferencia","Aplica una regla que ya conoces a un caso diferente.","Describe el caso nuevo y por qué la idea sigue siendo válida.",10]]},
+{id:"communication",name:"Comunicación",sub:"Idiomas y expresión",icon:"🌐",color:"blue",desc:"Entender, expresarte y comunicar ideas con precisión.",skills:["Inglés","Expresión escrita","Escucha","Argumentación"],missions:[["c1","Inglés con intención","Completa una sesión de inglés y explica qué distinción has aprendido.","Anota la regla o expresión y crea un ejemplo propio.",10],["c2","Escucha activa","Escucha un fragmento y resume su idea central sin transcribirlo.","Escribe la idea principal y dos detalles que la apoyen.",10],["c3","Argumenta con rigor","Defiende una postura y formula la objeción más fuerte contra ella.","Incluye tu argumento, la objeción y qué evidencia cambiaría tu opinión.",15]]},
+{id:"wellbeing",name:"Energía",sub:"Hábitos y consistencia",icon:"⚡",color:"green",desc:"Construir rutinas sostenibles sin confundir intensidad con progreso.",skills:["Descanso","Movimiento","Organización","Constancia"],missions:[["w1","Activa el cuerpo","Haz una actividad física adaptada a tu situación y posibilidades.","Registra qué actividad hiciste y durante cuánto tiempo.",15],["w2","Diseña tu entorno","Elimina una fricción que te dificulte empezar una tarea importante.","Describe qué obstáculo has eliminado y cómo cambia el inicio.",10],["w3","Cierre consciente","Revisa cómo has empleado el día y decide una mejora pequeña para mañana.","Anota una cosa que funcionó y un ajuste concreto.",5]]},
+{id:"creation",name:"Construcción",sub:"Proyectos y ejecución",icon:"🚀",color:"orange",desc:"Transformar ideas en entregables que se puedan probar.",skills:["Planificación","Tecnología","Resolución","Entrega"],missions:[["p1","Convierte una idea en tarea","Divide un proyecto en una acción que puedas terminar en menos de 30 minutos.","Define el resultado esperado y cómo comprobarás que está terminado.",10],["p2","Construye una pieza","Avanza una parte pequeña y real de un proyecto: código, diseño, documento o prueba.","Describe el entregable creado y qué comprobación has realizado.",20],["p3","Prueba y corrige","Somete una parte de tu trabajo a una prueba y registra el resultado.","Indica qué probaste, qué ocurrió y qué cambiarás.",15]]}
+];
+let state={logs:[],goals:{},baseline:{}};
+try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(d&&Array.isArray(d.logs))state=Object.assign(state,d)}catch{}
+try{const old=JSON.parse(localStorage.getItem(LEGACY_KEY)||"{}");Object.keys(old).forEach(id=>{if(old[id]){state.baseline[id]=old[id].rating;state.goals[id]=old[id].goal}})}catch{}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const logs=id=>state.logs.filter(x=>x.track===id),todayLogs=()=>state.logs.filter(x=>x.day===today());
+const xp=()=>state.logs.reduce((n,x)=>n+(x.xp||20),0),level=()=>Math.floor(xp()/100)+1;
+const levelName=n=>["","Semilla","Explorador","Constructor","Maestro"][Math.min(4,n)];
+const trackLevel=id=>{const n=logs(id).length;return n<3?1:n<6?2:n<10?3:4};
+const done=(id,mid)=>state.logs.some(x=>x.day===today()&&x.track===id&&x.mission===mid);
+const english=()=>{try{const d=JSON.parse(localStorage.getItem("englishAdaptive.v1")||"{}"),a=Array.isArray(d.attempts)?d.attempts:[];return {n:a.length,c:a.filter(x=>x.correct).length,s:new Set(a.filter(x=>x.correct).map(x=>x.skillId)).size}}catch{return {n:0,c:0,s:0}}};
+const streak=()=>{const days=new Set(state.logs.map(x=>x.day));let d=new Date(),n=0;if(!days.has(today()))d.setDate(d.getDate()-1);while(days.has(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))){n++;d.setDate(d.getDate()-1)}return n};
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){console.warn("EVOLVE storage:",e)}}
+function render(){
+const root=$("evolve");if(!root)return;
+const total=state.logs.length,t=todayLogs().length,l=level(),pct=xp()%100,e=english();
+let html='<div class="ev-shell"><section class="ev-welcome"><div><span class="ev-kicker">TU SISTEMA · EVOLVE</span><h2>Tu progreso se construye.<br><em>No se improvisa.</em></h2><p>Entrena capacidades reales, registra resultados y observa qué cambia con el tiempo.</p></div><div class="ev-orb" aria-hidden="true">✦</div></section>';
+html+='<section class="ev-rank"><div class="ev-rank-top"><div><span class="ev-kicker">NIVEL GLOBAL</span><h3>'+levelName(l)+' <small>· Nivel '+l+'</small></h3></div><div class="ev-xp">'+xp()+' <small>XP</small></div></div><div class="ev-progress"><i style="width:'+pct+'%"></i></div><div class="ev-rank-foot"><span>'+pct+'/100 XP para el siguiente nivel</span><span>'+total+' acciones registradas</span></div></section>';
+html+='<div class="ev-metrics"><article><b>'+t+'/3</b><span>acciones hoy</span></article><article><b>'+streak()+'</b><span>días activos</span></article><article><b>'+tracks.filter(x=>logs(x.id).length).length+'/4</b><span>áreas activas</span></article></div>';
+html+='<section class="ev-section-head"><div><span class="ev-kicker">MAPA DE HABILIDADES</span><h3>Cuatro dimensiones. Un sistema.</h3></div><span class="ev-caption">Actividad registrada</span></section><div class="ev-track-grid">';
+tracks.forEach(x=>{const n=logs(x.id).length,v=trackLevel(x.id);html+='<article class="ev-track ev-'+x.color+'"><div class="ev-track-top"><span class="ev-track-icon">'+x.icon+'</span><span class="ev-track-level">LVL '+v+'</span></div><h3>'+x.name+'</h3><p class="ev-track-sub">'+x.sub+'</p><p class="ev-track-desc">'+x.desc+'</p><div class="ev-track-bar"><i style="width:'+Math.min(100,n*10)+'%"></i></div><div class="ev-track-foot"><b>'+levelName(v)+'</b><span>'+n+' acciones</span></div><div class="ev-skills">'+x.skills.map(s=>'<span>'+s+'</span>').join("")+'</div></article>'});
+html+='</div><section class="ev-section-head"><div><span class="ev-kicker">MISIÓN DE HOY</span><h3>Elige tu siguiente movimiento.</h3></div><span class="ev-caption">'+t+' acciones registradas</span></section><div class="ev-mission-grid">';
+tracks.forEach(x=>{const m=x.missions.find(y=>!done(x.id,y[0]))||x.missions[0],isDone=done(x.id,m[0]);html+='<article class="ev-mission '+(isDone?"is-done":"")+'"><div class="ev-mission-top"><span>'+x.icon+' '+x.name+'</span><small>'+m[4]+' MIN · +20 XP</small></div><h4>'+m[1]+'</h4><p>'+m[2]+'</p><div class="ev-mission-proof"><span>RESULTADO ESPERADO</span>'+m[3]+'</div><button class="ev-action" data-start="'+x.id+':'+m[0]+'" '+(isDone?"disabled":"")+'>'+(isDone?"Completada hoy":"Iniciar misión")+' <span>↗</span></button></article>'});
+html+='</div><section class="ev-section-head"><div><span class="ev-kicker">DATOS Y EVIDENCIAS</span><h3>Lo que realmente has hecho.</h3></div><span class="ev-caption">Registro local privado</span></section><div class="ev-insight-grid"><article class="ev-insight"><span class="ev-kicker">COMUNICACIÓN · INGLÉS</span><b>'+e.n+'</b><p>intentos registrados en tu curso</p><small>'+e.c+' aciertos · '+e.s+' habilidades con aciertos</small></article><article class="ev-insight"><span class="ev-kicker">OBJETIVO DE HOY</span><b>'+Math.min(100,Math.round(t/3*100))+'%</b><p>'+(t>=3?"Objetivo diario alcanzado.":"Te quedan "+(3-t)+" acciones para completar el objetivo.")+'</p><small>Acciones distintas registradas.</small></article></div>';
+html+='<section class="ev-history"><div class="ev-history-head"><div><span class="ev-kicker">HISTORIAL</span><h3>Actividad reciente</h3></div><button class="ev-text-button" id="ev-export">Exportar datos</button></div>';
+if(total){html+='<div class="ev-log-list">'+state.logs.slice(-8).reverse().map(x=>'<article class="ev-log"><span>'+(tracks.find(y=>y.id===x.track)?.icon||"✦")+'</span><div><b>'+safe(x.title)+'</b><small>'+safe(x.day)+' · '+safe(x.reflection)+'</small></div><strong>+'+(x.xp||20)+' XP</strong></article>').join("")+'</div>'}else{html+='<div class="ev-empty"><span>🧭</span><b>Aún no hay actividad registrada</b><p>Empieza una misión. El progreso aparecerá aquí a medida que completes acciones.</p></div>'}
+html+='</section><p class="ev-disclaimer">Los registros de misiones son evidencias aportadas por ti, no mediciones objetivas automáticas. Los niveles representan constancia registrada, no una certificación de capacidad. Todo se guarda en este dispositivo.</p></div>';
+html+='<div class="ev-modal hidden" id="ev-modal" role="dialog" aria-modal="true" aria-labelledby="ev-modal-title"><div class="ev-modal-card"><button class="ev-modal-close" id="ev-close" aria-label="Cerrar">×</button><span class="ev-kicker" id="ev-modal-track">MISIÓN</span><h3 id="ev-modal-title"></h3><p id="ev-modal-brief"></p><form id="ev-form"><label for="ev-proof">¿Qué resultado has conseguido?</label><textarea id="ev-proof" required minlength="8" placeholder="Describe el resultado concreto que has producido…"></textarea><label for="ev-reflection">¿Qué has aprendido o qué mejorarías?</label><textarea id="ev-reflection" required minlength="8" placeholder="Una conclusión concreta…"></textarea><div class="ev-modal-foot"><small>+20 XP · Historial privado</small><button class="ev-action" type="submit">Registrar misión <span>✓</span></button></div></form></div></div>';
+root.innerHTML=html;
+root.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>openMission(b.dataset.start)));
+$("ev-export").addEventListener("click",exportData);$("ev-close").addEventListener("click",closeModal);
+$("ev-modal").addEventListener("click",e=>{if(e.target.id==="ev-modal")closeModal()});
+$("ev-form").addEventListener("submit",submitMission);
 }
-function renderSummary(){
- const count=domains.filter(id=>state[id]).length;
- const el=document.getElementById("evolveSummary");
- if(el)el.textContent=count+" de 4 ámbitos definidos";
-}
-document.addEventListener("click",event=>{
- const open=event.target.closest("[data-open-domain]");
- if(open){const id=open.dataset.openDomain,form=document.getElementById("evolveForm-"+id);form?.classList.toggle("hidden");open.textContent=form?.classList.contains("hidden")?"Definir mi punto de partida":"Cerrar";return}
- const rating=event.target.closest("[data-rating]");
- if(rating){const form=rating.closest(".evolve-form");form.dataset.selectedRating=rating.dataset.rating;form.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("selected",b===rating));form.querySelector("[data-rating-label]").textContent=rating.dataset.rating+"/5";return}
- const save=event.target.closest("[data-save-domain]");
- if(save){const id=save.dataset.saveDomain,form=document.getElementById("evolveForm-"+id),rating=Number(form.dataset.selectedRating),goal=form.querySelector("[data-goal]").value.trim();if(!(rating>=1&&rating<=5)){form.querySelector("[data-rating-label]").textContent="Selecciona 1–5";return}if(!goal){form.querySelector("[data-goal]").focus();form.querySelector("[data-goal]").placeholder="Escribe un objetivo observable para poder guardarlo.";return}state[id]={rating,goal,updatedAt:new Date().toISOString()};saveState();renderDomain(id);renderSummary();form.classList.add("hidden");const opener=document.querySelector('[data-open-domain="'+id+'"]');if(opener)opener.textContent="Editar punto de partida";return}
-});
-domains.forEach(renderDomain);renderSummary();
+let active=null;
+function openMission(key){const a=key.split(":"),tr=tracks.find(x=>x.id===a[0]),m=tr?.missions.find(x=>x[0]===a[1]);if(!tr||!m||done(tr.id,m[0]))return;active={tr,m};$("ev-modal-track").textContent=tr.icon+" "+tr.name.toUpperCase()+" · MISIÓN";$("ev-modal-title").textContent=m[1];$("ev-modal-brief").textContent=m[2]+" "+m[3];$("ev-proof").value="";$("ev-reflection").value="";$("ev-modal").classList.remove("hidden");$("ev-proof").focus()}
+function closeModal(){$("ev-modal")?.classList.add("hidden");active=null}
+function submitMission(e){e.preventDefault();if(!active)return;const proof=$("ev-proof").value.trim(),reflection=$("ev-reflection").value.trim();if(proof.length<8||reflection.length<8)return;state.logs.push({id:String(Date.now()),track:active.tr.id,mission:active.m[0],title:active.m[1],day:today(),at:new Date().toISOString(),proof,reflection,xp:20});save();closeModal();render()}
+function exportData(){const b=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),progress:state},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="evolve-progreso.json";a.click();URL.revokeObjectURL(u)}
+window.addEventListener("storage",e=>{if(e.key==="englishAdaptive.v1")render()});
+render();
