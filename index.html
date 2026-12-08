@@ -296,6 +296,66 @@
     .world-footnote{line-height:1.5;margin:13px 3px 20px}
     @media(max-width:390px){.world-overview{padding:15px;gap:8px}.world-current{flex-basis:88px}.world-skills{gap:7px}.world-skill{padding:10px}.world-skill-top span{font-size:.58rem}}
 
+  
+    /* Adventure interface v2 */
+    .world-teaser{display:grid;grid-template-columns:42% 1fr;min-height:178px;overflow:hidden;position:relative;margin:0 0 14px;border:1px solid #456b70;border-radius:22px;background:linear-gradient(130deg,#142f3d,#1b3851 55%,#292d56);box-shadow:0 16px 38px #0004}
+    .world-teaser-art{position:relative;min-height:178px;overflow:hidden;background:radial-gradient(ellipse at 42% 75%,#5f9a72 0,transparent 37%),radial-gradient(ellipse at 25% 35%,#375f70 0,transparent 48%),linear-gradient(160deg,#14283d,#1d3d53)}
+    .world-teaser-art:before,.world-teaser-art:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}
+    .world-teaser-art:before{width:160px;height:85px;left:-32px;bottom:-38px;background:#1a493e;box-shadow:45px -13px 0 -12px #2c654e}
+    .world-teaser-art:after{width:115px;height:60px;right:-42px;bottom:-25px;background:#263f56}
+    .teaser-star{position:absolute;color:#e5ffbd;opacity:.85;animation:twinkle 2.8s ease-in-out infinite alternate}
+    .star-a{left:18%;top:18%;font-size:18px}.star-b{right:18%;top:32%;font-size:13px;animation-delay:.9s}
+    .teaser-island{position:absolute;z-index:1;display:grid;place-items:center;width:47px;height:47px;border-radius:16px;background:linear-gradient(145deg,#a5d9a1,#427f70);border:1px solid #c6ffcb88;box-shadow:0 8px 20px #06151d77;font-size:23px}
+    .island-a{left:17%;top:43%;transform:rotate(-9deg)}.island-b{right:8%;top:17%;background:linear-gradient(145deg,#d4e4ee,#6985a6);transform:rotate(8deg)}
+    .teaser-route{position:absolute;z-index:1;left:35%;top:45%;width:48%;height:34%;border-top:2px dashed #d9ffb9aa;border-right:2px dashed #d9ffb9aa;border-radius:0 22px 0 0;transform:rotate(-12deg)}
+    .teaser-player{position:absolute;z-index:2;left:48%;top:53%;font-size:24px;filter:drop-shadow(0 4px 5px #06151d)}
+    .world-teaser-copy{align-self:center;padding:15px 15px 15px 4px;position:relative;z-index:2}
+    .world-teaser-copy h3{font-size:1.04rem;line-height:1.2;letter-spacing:-.03em;margin:6px 0}
+    .world-teaser-copy p{font-size:.7rem;line-height:1.4;color:#c3d6e0;margin:0 0 10px}
+    .world-teaser-button{border:1px solid #b9f18b88;background:#a7f36b;color:#142016;border-radius:10px;padding:9px 11px;font-size:.72rem;font-weight:850}
+    .world-teaser-button span{padding-left:6px}
+    .world-map-scene{position:relative;isolation:isolate;overflow:hidden;margin:12px 0 20px;padding:19px 13px 18px;border:1px solid #35546a;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#34566a 0,transparent 48%),linear-gradient(180deg,#142d42 0%,#172b42 54%,#172b36 100%);box-shadow:inset 0 1px #ffffff12,0 18px 42px #0004}
+    .world-map-scene:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#d7f3ff88 .8px,transparent .8px);background-size:39px 39px;opacity:.22;mask-image:linear-gradient(#000,transparent 85%)}
+    .world-map-scene:after{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;bottom:-45px;height:145px;border-radius:50% 50% 0 0;background:linear-gradient(145deg,#254c48,#1d3d43 65%,#20334a);box-shadow:0 -16px 40px #9ce8a011}
+    .world-scene-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 3px 20px}
+    .world-scene-header h3{font-size:1.22rem;letter-spacing:-.04em;margin:5px 0}
+    .world-scene-header p{font-size:.72rem;color:#c1d1df;margin:0;max-width:33ch}
+    .world-scene-level{flex:none;text-align:center;padding:9px 11px;border:1px solid #b5ee9a66;border-radius:14px;background:#b5ee9a16}
+    .world-scene-level b{display:block;color:#caff9f;font-size:1.35rem;line-height:1.1}
+    .world-scene-level small{font-size:.55rem;color:#d4e5d7;letter-spacing:.08em}
+    .world-journey{position:relative;display:grid;gap:12px;padding:2px 0 8px}
+    .world-journey:before{content:"";position:absolute;left:34px;top:24px;bottom:32px;width:3px;border-radius:8px;background:repeating-linear-gradient(to bottom,#b8e9b5 0 8px,transparent 8px 15px);opacity:.55}
+    .world-stop{position:relative;z-index:1;display:grid;grid-template-columns:57px minmax(0,1fr) 22px;gap:10px;align-items:center;width:91%;min-height:94px;margin:0;padding:12px;text-align:left;color:#f4f7ff;border:1px solid #77919a55;border-radius:18px;background:linear-gradient(115deg,#203e51ed,#182b42f2);box-shadow:0 9px 20px #07152266;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .world-stop:nth-child(even){margin-left:auto}
+    .world-stop:not(:disabled):active{transform:scale(.975)}
+    .world-stop:focus-visible{outline:2px solid #caff9f;outline-offset:3px}
+    .world-stop:disabled{opacity:.42;filter:grayscale(.55)}
+    .world-stop.current{border-color:#b9f18b;box-shadow:0 0 0 1px #b9f18b33,0 0 28px #a7f36b20,0 9px 20px #07152266;animation:stopGlow 3s ease-in-out infinite}
+    .world-stop.mastered{border-color:#7ed4a5;background:linear-gradient(115deg,#1d4a43,#183b40)}
+    .world-stop-orb{width:53px;height:53px;display:grid;place-items:center;border-radius:18px;font-size:1.55rem;background:radial-gradient(circle at 35% 25%,#e0f4c6,#6cae86 58%,#2d6c61);box-shadow:inset 0 2px 4px #ffffff77,0 5px 12px #07152288;position:relative}
+    .world-stop:nth-child(3n) .world-stop-orb{background:radial-gradient(circle at 35% 25%,#e7e5ff,#8c92c8 58%,#4b5488)}
+    .world-stop.locked .world-stop-orb{background:linear-gradient(145deg,#64778b,#35475c)}
+    .world-stop-copy{min-width:0}
+    .world-stop-copy small{display:block;color:#c5d6e2;font-size:.59rem;letter-spacing:.1em;font-weight:850}
+    .world-stop-copy b{display:block;font-size:.86rem;line-height:1.2;margin:3px 0}
+    .world-stop-copy p{font-size:.65rem;line-height:1.35;color:#afc3d2;margin:0 0 7px}
+    .world-stop-meter{height:5px;border-radius:9px;background:#091b2b;overflow:hidden}
+    .world-stop-meter i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7ec6ff,#caff9f);transition:width .5s}
+    .world-stop-meta{display:flex;justify-content:space-between;gap:6px;margin-top:4px;color:#c5d6e2;font-size:.57rem}
+    .world-stop-meta strong{color:#d4ffad}
+    .world-stop-arrow{font-size:1.15rem;color:#caff9f}
+    .world-stop.locked .world-stop-arrow{color:#8a9bad}
+    .world-map-legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:15px 0 0;color:#d1dfeb;font-size:.62rem}
+    .world-map-legend span{display:flex;align-items:center;gap:5px}
+    .world-map-legend i{width:7px;height:7px;border-radius:50%;background:#caff9f;box-shadow:0 0 9px #caff9f66}
+    .world-map-legend span:nth-child(2) i{background:#7ed4a5}.world-map-legend span:nth-child(3) i{background:#8595a8}
+    .world-section-title{margin:23px 2px 11px}
+    .world-skill{transition:transform .2s,border-color .2s}.world-skill:active{transform:scale(.985)}
+    @keyframes twinkle{from{opacity:.3;transform:scale(.85)}to{opacity:1;transform:scale(1.15)}}
+    @keyframes stopGlow{0%,100%{box-shadow:0 0 0 1px #b9f18b22,0 0 18px #a7f36b12}50%{box-shadow:0 0 0 2px #b9f18b55,0 0 28px #a7f36b32}}
+    @media(prefers-reduced-motion:reduce){.world-stop,.world-stop.current,.teaser-star{animation:none;transition:none}}
+    @media(max-width:390px){.world-teaser{grid-template-columns:39% 1fr;min-height:164px}.world-teaser-art{min-height:164px}.world-teaser-copy{padding-right:11px}.world-teaser-copy h3{font-size:.94rem}.world-teaser-button{font-size:.66rem;padding:8px 9px}.world-stop{width:96%;grid-template-columns:49px minmax(0,1fr) 16px;padding:10px;gap:8px}.world-stop-orb{width:46px;height:46px;font-size:1.35rem}.world-scene-header h3{font-size:1.08rem}}
+
   </style>
 </head>
 <body>
@@ -311,6 +371,10 @@
       <div class="dashboard-welcome">
         <div><span class="section-kicker">TU PANEL DE HOY</span><h2>Un paso más hacia tu fluidez.</h2><p>La constancia importa más que hacerlo perfecto.</p></div>
         <div class="welcome-mark" aria-hidden="true">✦</div>
+      </div>
+      <div class="world-teaser">
+        <div class="world-teaser-art" aria-hidden="true"><span class="teaser-star star-a">✦</span><span class="teaser-star star-b">✧</span><span class="teaser-island island-a">🌿</span><span class="teaser-island island-b">🏔️</span><span class="teaser-route"></span><span class="teaser-player">🚀</span></div>
+        <div class="world-teaser-copy"><span class="section-kicker">TU AVENTURA</span><h3 id="dashboardWorldTitle">Tu mundo está esperando</h3><p id="dashboardWorldNext">Cada reto te acerca a la siguiente región.</p><button class="world-teaser-button" id="openWorldMap" type="button">Explorar mi mundo <span>↗</span></button></div>
       </div>
       <div class="daily-card">
         <div class="daily-head"><div><span class="section-kicker">OBJETIVO DIARIO</span><h3>5 ejercicios para avanzar</h3></div><div class="daily-count"><b id="dashboardToday">0/5</b><span>completados</span></div></div>
