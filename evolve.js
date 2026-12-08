@@ -11,6 +11,28 @@ let state={logs:[],goals:{},baseline:{},selected:"learning"};
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&Array.isArray(d.logs))state={...state,...d}}catch{}
 try{const old=JSON.parse(localStorage.getItem(LEGACY_KEY)||"{}");Object.keys(old).forEach(id=>{if(old[id]){state.baseline[id]=old[id].rating;state.goals[id]=old[id].goal}})}catch{}
 let cleanup3d=null,active=null;
+state.challenge=state.challenge||{answers:[],feedback:null,xp:0};
+const challenges={
+learning:[
+{q:"Alguien afirma: «He dormido mal dos noches; por tanto, soy incapaz de concentrarme». ¿Qué parte es una conclusión que aún necesita pruebas?",o:["He dormido mal dos noches","Soy incapaz de concentrarme","Han pasado dos noches"],a:1,e:"Dos noches son un dato; la incapacidad general es una conclusión demasiado amplia. Harían falta más observaciones y contexto."},
+{q:"Un método funciona en tres ejercicios guiados. ¿Qué prueba demostraría mejor que lo has aprendido?",o:["Repetir los mismos ejercicios","Explicar la regla y aplicarla a un caso nuevo","Leer otra vez la explicación"],a:1,e:"La transferencia a un caso nuevo es una evidencia más fuerte que repetir el mismo patrón."},
+{q:"Tu primera explicación contradice un dato fiable. ¿Qué haces?",o:["Defenderla porque ya la razonaste","Cambiar la conclusión y explicar qué dato la refuta","Ignorar el dato"],a:1,e:"Una buena estrategia actualiza la conclusión ante evidencia contraria."}],
+communication:[
+{q:"En inglés, «I remembered ___ the door» significa que no olvidaste realizar la tarea. ¿Qué forma completa la frase?",o:["locking","to lock","lock"],a:1,e:"Remember + to + infinitivo expresa recordar realizar una tarea."},
+{q:"Quieres decir que recuerdas la experiencia de cerrar la puerta. ¿Qué forma usarías?",o:["I remember to lock the door","I remember locking the door","I remember lock the door"],a:1,e:"Remember + -ing presenta una acción pasada recordada como experiencia."},
+{q:"En una conversación no entiendes una idea. ¿Qué respuesta comunica mejor la duda?",o:["Yes, exactly (aunque no lo entiendas)","Could you explain what you mean by…?","Cambiar de tema sin decir nada"],a:1,e:"Pedir una aclaración concreta evita fingir comprensión y mantiene la conversación."}],
+wellbeing:[
+{q:"Quieres crear un hábito y sueles abandonarlo cuando el objetivo es demasiado grande. ¿Qué diseño inicial es más sostenible?",o:["Empezar con una versión pequeña y repetible","Hacerlo dos horas cada día desde mañana","Esperar a tener motivación"],a:0,e:"Reducir la fricción y empezar con una acción pequeña facilita la constancia."},
+{q:"Has dormido poco y hoy tienes menos energía. ¿Qué decisión es más razonable?",o:["Ignorar las señales y exigirte el máximo","Ajustar la carga y priorizar recuperación","Concluir que nunca serás constante"],a:1,e:"Adaptar la exigencia al contexto ayuda a sostener el hábito."},
+{q:"Quieres saber si una rutina te ayuda. ¿Qué registro aporta información más útil?",o:["Anotar solo si te gustó","Registrar durante varios días la rutina y un indicador observable","Decidirlo por un único día"],a:1,e:"Una observación repetida permite distinguir tendencia de variación diaria."}],
+creation:[
+{q:"Una idea de aplicación parece enorme. ¿Cuál es el primer paso que permite comprobarla?",o:["Diseñar todas las pantallas","Construir la función mínima y probarla con un caso real","Elegir un nombre definitivo"],a:1,e:"Un prototipo funcional pequeño reduce incertidumbre antes de ampliar el alcance."},
+{q:"Una prueba falla. ¿Qué acción produce el aprendizaje más útil?",o:["Cambiar varias cosas a la vez","Registrar el fallo, aislar una causa y repetir la prueba","Ocultar el error"],a:1,e:"Aislar variables permite saber qué cambio ha provocado el resultado."},
+{q:"¿Qué demuestra mejor que una tarea está terminada?",o:["Que parece visualmente completa","Que cumple un criterio comprobable y supera una prueba","Que has dedicado mucho tiempo"],a:1,e:"El tiempo invertido no garantiza resultado; define criterios y compruébalos."}]
+};
+function challengeFor(id){const bank=challenges[id]||challenges.learning,history=state.challenge.answers.filter(x=>x.track===id),recent=history.slice(-3);const difficulty=recent.length>=2&&recent.every(x=>x.correct)?2:recent.some(x=>!x.correct)?0:1;return {item:bank[difficulty],index:difficulty,history};}
+function answerChallenge(choice){const tr=state.selected||"learning",data=challengeFor(tr),correct=choice===data.item.a;state.challenge.answers.push({track:tr,choice,correct,difficulty:data.index,at:new Date().toISOString()});state.challenge.feedback={track:tr,correct,explanation:data.item.e};if(correct)state.challenge.xp=(state.challenge.xp||0)+10;save();render();}
+
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const logs=id=>state.logs.filter(x=>x.track===id),todayLogs=()=>state.logs.filter(x=>x.day===today());
@@ -38,6 +60,10 @@ const positions=[["12%","57%"],["38%","28%"],["66%","56%"],["86%","24%"]];
 tracks.forEach((x,i)=>{const n=logs(x.id).length,active=selected.id===x.id;html+='<button type="button" class="ev-island ev-island-'+x.color+(active?" selected":"")+'" data-track="'+x.id+'" style="--ix:'+positions[i][0]+';--iy:'+positions[i][1]+'"><span>'+x.icon+'</span><b>'+x.name+'</b><small>LVL '+trackLevel(x.id)+' · '+n+' acciones</small></button>'});
 html+='<div class="ev-world-footer"><span>✦ Mapa interactivo</span><span>Tu compañero evoluciona con tu experiencia</span></div></section>';
 html+='<section class="ev-territory ev-'+selected.color+'"><div class="ev-territory-top"><span class="ev-territory-icon">'+selected.icon+'</span><div><span class="ev-kicker">TERRITORIO SELECCIONADO</span><h3>'+selected.zone+'</h3><p>'+selected.desc+'</p></div><b class="ev-territory-level">LVL '+trackLevel(selected.id)+'</b></div><div class="ev-territory-skills">'+selected.skills.map(x=>'<span>'+x+'</span>').join("")+'</div></section>';
+const challenge=challengeFor(selected.id);
+html+='<section class="ev-coach"><div class="ev-coach-head"><div><span class="ev-kicker">ENTRENADOR ADAPTATIVO</span><h3>Vamos a comprobarlo juntos.</h3><p>No basta con decir que lo sabes: responde y te explicaré qué demuestra tu respuesta.</p></div><span class="ev-coach-avatar">✦</span></div><div class="ev-coach-progress"><span>'+challenge.history.length+' respuestas · '+(state.challenge.xp||0)+' XP de pruebas</span><b>Reto '+(challenge.index+1)+' / 3</b></div><div class="ev-coach-question"><span class="ev-kicker">DESAFÍO · '+selected.name.toUpperCase()+'</span><h4>'+challenge.item.q+'</h4><div class="ev-coach-options">'+challenge.item.o.map((o,i)=>'<button type="button" class="ev-coach-option" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("")+'</div></div>';
+if(state.challenge.feedback&&state.challenge.feedback.track===selected.id){html+='<div class="ev-coach-feedback '+(state.challenge.feedback.correct?"is-correct":"is-wrong")+'"><b>'+(state.challenge.feedback.correct?"Buen razonamiento.":"Aquí hay algo que revisar.")+'</b><p>'+state.challenge.feedback.explanation+'</p><small>'+(state.challenge.feedback.correct?"Has obtenido 10 XP por una respuesta correcta.":"No pierdes progreso: el siguiente reto reforzará esta distinción.")+'</small></div>'}
+html+='<p class="ev-coach-note">La dificultad se ajusta con tus últimas respuestas. Este primer entrenador usa criterios locales explícitos; no finge una evaluación humana ni una IA conectada.</p></section>';
 html+='<section class="ev-section-head"><div><span class="ev-kicker">MISIÓN ACTIVA · '+selected.name.toUpperCase()+'</span><h3>Tu siguiente desafío.</h3></div><span class="ev-caption">+20 XP por evidencia</span></section><div class="ev-mission-grid">';
 selected.missions.forEach(m=>{const isDone=done(selected.id,m[0]);html+='<article class="ev-mission '+(isDone?"is-done":"")+'"><div class="ev-mission-top"><span>'+selected.icon+' '+selected.name+'</span><small>'+m[4]+' MIN · +20 XP</small></div><h4>'+m[1]+'</h4><p>'+m[2]+'</p><div class="ev-mission-proof"><span>RESULTADO ESPERADO</span>'+m[3]+'</div><button class="ev-action" data-start="'+selected.id+':'+m[0]+'" '+(isDone?"disabled":"")+'>'+(isDone?"Completada hoy":"Iniciar misión")+' <span>↗</span></button></article>'});
 html+='</div><section class="ev-section-head"><div><span class="ev-kicker">HABILIDADES MEDIDAS</span><h3>Lo que tu práctica demuestra.</h3></div><span class="ev-caption">Datos del curso de inglés</span></section><div class="ev-skill-evidence">';
@@ -52,6 +78,7 @@ root.innerHTML=html;
 const canvas=$("ev-world-canvas");if(canvas)cleanup3d=initWorld3D(canvas);
 root.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>{state.selected=b.dataset.track;save();render()}));
 root.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>openMission(b.dataset.start)));
+root.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>answerChallenge(Number(b.dataset.answer))));
 $("ev-export").addEventListener("click",exportData);$("ev-close").addEventListener("click",closeModal);
 $("ev-modal").addEventListener("click",e=>{if(e.target.id==="ev-modal")closeModal()});
 $("ev-form").addEventListener("submit",submitMission);
