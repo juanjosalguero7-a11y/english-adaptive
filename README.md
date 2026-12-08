@@ -72,3 +72,5 @@ https://juanjosalguero7-a11y.github.io/english-adaptive/
 - El banco A1–C1 es una primera capa de práctica, no un curso completo de todos los contenidos de cada nivel.
 - Las explicaciones escritas se guardan, pero no se califican semánticamente con IA.
 - El progreso permanece en el dispositivo donde se utiliza la app.
+
+La biblioteca contiene 42 actividades adaptativas distribuidas entre A1 y C1, con una ampliación específica de contextos A2 y comprobaciones de transferencia graduadas por nivel. La transferencia gramatical se calibra por nivel para no presentar una tarea avanzada a quien está consolidando A2.
