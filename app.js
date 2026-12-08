@@ -22,12 +22,6 @@ const exercises = [
 {id:"w3",topic:"Want",skillId:"want-person",skill:"Want · otra persona realiza la acción",mode:"wordbank",instruction:"Ordena la frase: quieren que nosotros lleguemos pronto.",question:"«Ellos quieren que lleguemos pronto»",wordBank:["want","They","us","to","arrive","early."],accepted:["They want us to arrive early"],explain:"Want + persona + to + verbo coloca a quien realiza la acción antes de to.",contrast:"They want to arrive early significa que ellos mismos quieren llegar pronto."},
 {id:"f4",topic:"Forget",skillId:"forget-task",skill:"Forget · olvidar una tarea",mode:"wordbank",instruction:"Construye la frase: olvidé comprar leche.",question:"«Olvidé comprar leche»",wordBank:["forgot","I","to","milk.","buy"],accepted:["I forgot to buy milk"],explain:"Forget + to + verbo indica que olvidaste realizar una tarea.",contrast:"Forget + -ing se refiere a olvidar un hecho o experiencia que sí ocurrió."}
 
-,
-{id:"r4",topic:"Remember",skillId:"remember-task",skill:"Remember · tarea pendiente",mode:"wordbank",instruction:"Ordena las palabras para expresar que te acordaste de llevar las llaves.",question:"«Se acordó de llevar las llaves»",wordBank:["remembered","She","to","her","bring","keys."],accepted:["She remembered to bring her keys"],explain:"Remember + to + verbo expresa que recordó una tarea y la realizó.",contrast:"Remember + -ing describiría el recuerdo de haber vivido la experiencia de llevarlas."},
-{id:"s4",topic:"Stop",skillId:"stop-purpose",skill:"Stop · detenerse para hacer algo",mode:"wordbank",instruction:"Construye la frase que explica por qué hizo una pausa.",question:"«Él paró para contestar el teléfono»",wordBank:["stopped","He","answer","to","the","phone."],accepted:["He stopped to answer the phone"],explain:"Stop + to + infinitivo expresa la finalidad de la pausa.",contrast:"Stop + -ing significaría que abandonó la actividad."},
-{id:"w3",topic:"Want",skillId:"want-person",skill:"Want · otra persona realiza la acción",mode:"wordbank",instruction:"Ordena la frase: quieren que nosotros lleguemos pronto.",question:"«Ellos quieren que lleguemos pronto»",wordBank:["want","They","us","to","arrive","early."],accepted:["They want us to arrive early"],explain:"Want + persona + to + verbo coloca a quien realiza la acción antes de to.",contrast:"They want to arrive early significa que ellos mismos quieren llegar pronto."},
-{id:"f4",topic:"Forget",skillId:"forget-task",skill:"Forget · olvidar una tarea",mode:"wordbank",instruction:"Construye la frase: olvidé comprar leche.",question:"«Olvidé comprar leche»",wordBank:["forgot","I","to","milk.","buy"],accepted:["I forgot to buy milk"],explain:"Forget + to + verbo indica que olvidaste realizar una tarea.",contrast:"Forget + -ing se refiere a olvidar un hecho o experiencia que sí ocurrió."}
-
 ];
 const KEY="englishAdaptive.v1",DAY=86400000,$=id=>document.getElementById(id);
 exercises.push(...adaptiveExercises);
@@ -283,7 +277,7 @@ function render(){
 
 function evidenceButton(label,handler,primary=false){let b=document.createElement("button");b.className=primary?"primary":"secondary";b.textContent=label;b.type="button";b.onclick=handler;return b}
 function startEvidence(exercise){
- const box=$("evidenceBox"),config=getEvidenceForSkill(exercise.skillId);
+ const box=$("evidenceBox"),config=getEvidenceForSkill(exercise.skillId,exercise.level);
  box.replaceChildren();box.classList.remove("hidden");
  let heading=document.createElement("h3");heading.textContent="Nivel 2 · Comprueba si entiendes la regla";
  let prompt=document.createElement("p");prompt.className="small muted";prompt.textContent="No basta con reconocer la estructura: elige la explicación que justifica su uso.";
