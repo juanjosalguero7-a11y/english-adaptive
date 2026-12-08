@@ -1,5 +1,5 @@
-const CACHE="english-adaptive-v32";
-const ASSETS=["./","./index.html","./immersive.css","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./game-systems.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="english-adaptive-v33";
+const ASSETS=["./","./index.html","./immersive.css","./world3d.js","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./game-systems.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
