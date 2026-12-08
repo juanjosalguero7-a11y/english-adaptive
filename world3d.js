@@ -140,7 +140,7 @@ export function initWorld3D(canvas){
   gl.enableVertexAttribArray(phase);gl.vertexAttribPointer(phase,1,gl.FLOAT,false,stride,24);
   const matrixLocation=gl.getUniformLocation(program,"uMatrix"),timeLocation=gl.getUniformLocation(program,"uTime");
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
-  let frame=0,last=0,lookX=0,lookY=0,disposed=false;
+  let frame=0,last=0,lookX=0,lookY=0,disposed=false,cleanup;
   const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const parent=canvas.parentElement;
   const pointer=event=>{
@@ -169,7 +169,7 @@ export function initWorld3D(canvas){
   };
   const tick=time=>{
     if(disposed)return;
-    if(!canvas.isConnected){disposed=true;cancelAnimationFrame(frame);parent?.removeEventListener("pointermove",pointer);parent?.removeEventListener("pointerleave",leave);return}
+    if(!canvas.isConnected){cleanup?.();return}
     if(!document.hidden&&(time-last>32||!last)){draw(time);last=time}
     if(!reduced)frame=requestAnimationFrame(tick);
   };
@@ -178,7 +178,8 @@ export function initWorld3D(canvas){
   window.addEventListener("resize",resize,{passive:true});
   resize();
   if(!reduced)frame=requestAnimationFrame(tick);
-  const visibility=()=>{if(!document.hidden&&!reduced){last=0;frame=requestAnimationFrame(tick)}};
+  const visibility=()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced){last=0;frame=requestAnimationFrame(tick)}};
   document.addEventListener("visibilitychange",visibility);
-  return ()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",visibility);parent?.removeEventListener("pointermove",pointer);parent?.removeEventListener("pointerleave",leave);gl.getExtension("WEBGL_lose_context")?.loseContext()};
+  cleanup=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",visibility);parent?.removeEventListener("pointermove",pointer);parent?.removeEventListener("pointerleave",leave)};
+  return cleanup;
 }
