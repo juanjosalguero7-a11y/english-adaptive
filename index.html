@@ -363,6 +363,23 @@
     @media(prefers-reduced-motion:reduce){.reward-moment{animation:none}}
     @media(max-width:390px){.world-teaser{grid-template-columns:39% 1fr;min-height:164px}.world-teaser-art{min-height:164px}.world-teaser-copy{padding-right:11px}.world-teaser-copy h3{font-size:.94rem}.world-teaser-button{font-size:.66rem;padding:8px 9px}.world-stop{width:96%;grid-template-columns:49px minmax(0,1fr) 16px;padding:10px;gap:8px}.world-stop-orb{width:46px;height:46px;font-size:1.35rem}.world-scene-header h3{font-size:1.08rem}}
 
+  
+    .daily-quest-companion{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;margin:12px 0 16px}
+    .daily-quest-card,.companion-card{min-width:0;border:1px solid #304762;border-radius:18px;padding:13px;background:linear-gradient(145deg,#172b40,#111e31);box-shadow:0 10px 24px #0002}
+    .quest-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.quest-top .section-kicker{font-size:.57rem}
+    .quest-reward{font-size:.62rem;font-weight:850;color:#d9ffbd;white-space:nowrap}
+    .quest-main{display:flex;align-items:center;gap:9px;margin:11px 0 13px}.quest-icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff10;font-size:1.35rem}
+    .quest-main h3{font-size:.83rem;margin:0 0 3px}.quest-main p{font-size:.65rem;line-height:1.35;color:#b9c9d9;margin:0}
+    .quest-track,.companion-track{height:6px;border-radius:10px;background:#30445b;overflow:hidden}.quest-track i,.companion-track i{height:100%;display:block;width:0;background:linear-gradient(90deg,#7fc6ff,#b9f18b);border-radius:10px;transition:width .35s ease}
+    .quest-foot{display:flex;justify-content:space-between;margin-top:7px;font-size:.62rem;color:#c0d0df}.quest-foot b{color:#eaffd8}
+    .companion-card{display:grid;grid-template-columns:47px minmax(0,1fr);column-gap:9px;align-content:start}
+    .companion-art{grid-row:1/3;align-self:center;display:grid;place-items:center;min-height:54px;font-size:2.35rem;filter:drop-shadow(0 5px 8px #0004);animation:companionFloat 3s ease-in-out infinite}
+    .companion-copy .section-kicker{font-size:.56rem}.companion-copy h3{font-size:.85rem;margin:2px 0}.companion-copy>b{font-size:.65rem;color:#dfffc7;line-height:1.3;display:block}.companion-copy p{font-size:.62rem;color:#b9c9d9;line-height:1.35;margin:4px 0 9px}
+    .companion-track{grid-column:1/-1}.companion-card>small{grid-column:1/-1;color:#aebfd1;font-size:.58rem;line-height:1.35;margin-top:6px}
+    @keyframes companionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @media(max-width:390px){.daily-quest-companion{grid-template-columns:1fr}.daily-quest-card,.companion-card{padding:14px}.companion-card{grid-template-columns:54px minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){.companion-art{animation:none}.quest-track i,.companion-track i{transition:none}}
+
   </style>
 </head>
 <body>
@@ -387,6 +404,20 @@
         <div class="daily-head"><div><span class="section-kicker">OBJETIVO DIARIO</span><h3>5 ejercicios para avanzar</h3></div><div class="daily-count"><b id="dashboardToday">0/5</b><span>completados</span></div></div>
         <div class="daily-track"><i id="dashboardTodayFill"></i></div>
         <div class="daily-foot"><span id="dashboardMission">Tu misión empieza aquí.</span><span id="dashboardXP">+20 XP</span></div>
+      </div>
+      <div class="daily-quest-companion">
+        <article class="daily-quest-card">
+          <div class="quest-top"><span class="section-kicker">RETO ESPECIAL DE HOY</span><span id="dailyQuestReward" class="quest-reward">+25 XP</span></div>
+          <div class="quest-main"><span id="dailyQuestIcon" class="quest-icon">🧩</span><div><h3 id="dailyQuestTitle">Reto diario</h3><p id="dailyQuestDetail">Completa dos actividades distintas.</p></div></div>
+          <div class="quest-track"><i id="dailyQuestFill"></i></div>
+          <div class="quest-foot"><span>Progreso del reto</span><b id="dailyQuestCount">0/2</b></div>
+        </article>
+        <article class="companion-card">
+          <div class="companion-art" id="companionIcon" aria-label="Tu compañero">🥚</div>
+          <div class="companion-copy"><span class="section-kicker">TU COMPAÑERO</span><h3 id="companionName">Semilla</h3><b id="companionTitle">Está despertando</b><p id="companionDetail">Cada ejercicio correcto le ayuda a crecer.</p></div>
+          <div class="companion-track"><i id="companionProgress"></i></div>
+          <small id="companionProgressText">0 ejercicios correctos distintos</small>
+        </article>
       </div>
       <div class="dashboard-stats">
         <div class="dash-stat"><span class="dash-icon">⚡</span><b id="dashboardStreak">0</b><small>racha actual</small></div>
