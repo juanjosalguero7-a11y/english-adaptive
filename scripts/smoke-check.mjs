@@ -49,7 +49,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="evolve-v38"/.test(sw)) {
+if (!/const CACHE="evolve-v39"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -130,12 +130,14 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
 
 if (!html.includes('id="homeWorldNodes"') || !html.includes('id="homeWorldAvatar"') ||
     !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
-    !css.includes(".home-world-node.current") || !sw.includes("evolve-v38")) {
+    !css.includes(".home-world-node.current") || !sw.includes("evolve-v39")) {
   console.error("Interactive EVOLVE home world is missing or cache is stale.");
   process.exitCode = 1;
 }
 
-if (!html.includes("./evolve-system.css") || !sw.includes("./evolve-system.css") || !evolve.includes("evolve.progress.v2") || !evolve.includes("function submitMission") || !evolve.includes("function exportData") || !evolveCss.includes(".ev-modal")) {
+if (!html.includes("./evolve-system.css") || !sw.includes("./evolve-system.css") || !evolve.includes("evolve.progress.v2") || !evolve.includes("function submitMission") || !evolve.includes("function exportData") || !evolve.includes("initWorld3D") || !evolve.includes("ev-world-canvas") || !evolve.includes("englishAdaptive.v1") || !evolveCss.includes(".ev-world")) {
   console.error("EVOLVE mission system, evidence capture, or offline styles are missing.");
   process.exitCode = 1;
 }
+
+if (!evolve.includes("allXP") || !evolve.includes("englishSkillStats") || !evolve.includes("data-track") || !evolveCss.includes(".ev-island") || !sw.includes("evolve-v39")) { console.error("EVOLVE shared progression, adaptive skill evidence, or 3D territory interactions are missing."); process.exitCode = 1; }
