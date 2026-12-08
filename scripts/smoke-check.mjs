@@ -84,8 +84,18 @@ if (!diagnostic.includes("initDiagnostic") || !diagnostic.includes("C1") || !htm
   process.exitCode = 1;
 }
 
-if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 35 || !app.includes("getDiagnosticProfile")) {
+if (!adaptiveContent.includes("adaptiveExercises") || (adaptiveContent.match(/level:"/g) || []).length < 42 || !app.includes("getDiagnosticProfile")) {
   console.error("Level-based adaptive practice is missing or incomplete.");
+  process.exitCode = 1;
+}
+
+const coreExerciseIds = [...app.matchAll(/\{id:"([^"]+)",topic:/g)].map((match) => match[1]);
+if (new Set(coreExerciseIds).size !== coreExerciseIds.length) {
+  console.error("Duplicate core exercise IDs detected.");
+  process.exitCode = 1;
+}
+if (!engine.includes("LEVEL_TRANSFER") || !engine.includes("getEvidenceForSkill(skillId, level)") || !app.includes("getEvidenceForSkill(exercise.skillId,exercise.level)")) {
+  console.error("Level-appropriate transfer checks are missing.");
   process.exitCode = 1;
 }
 
