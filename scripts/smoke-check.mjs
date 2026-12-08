@@ -45,7 +45,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v31"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v32"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -111,5 +111,10 @@ if (!gameSystems.includes("getDailyQuest") || !gameSystems.includes("getQuestPro
     !html.includes('id="dailyQuestTitle"') || !html.includes('id="companionIcon"') ||
     !sw.includes('"./game-systems.js"')) {
   console.error("Daily challenge or evolving companion system is missing.");
+  process.exitCode = 1;
+}
+
+if (!html.includes("./immersive.css") || !html.includes("teaser-cloud") || !html.includes("teaser-crystal") || !app.includes("pointermove") || !app.includes("dashboardMascot") || !sw.includes("./immersive.css")) {
+  console.error("Immersive world scene or companion integration is missing.");
   process.exitCode = 1;
 }
