@@ -3,6 +3,7 @@ import { curriculum } from "./curriculum.js";
 import { initDiagnostic, getDiagnosticProfile } from "./diagnostic.js";
 import { adaptiveExercises } from "./adaptive-content.js";
 import { getDailyQuest, getQuestProgress, getCompanionStage } from "./game-systems.js";
+import { initWorld3D } from "./world3d.js";
 const renderDiagnostic = initDiagnostic();
 // Motor adaptativo local inspirado en prácticas abiertas de repetición espaciada.
 const exercises = [
@@ -212,7 +213,7 @@ function renderWorldMap(){
  sceneLevel.append(sceneLevelValue,sceneLevelLabel);sceneHead.append(sceneCopy,sceneLevel);scene.append(sceneHead);
 
  const stage=document.createElement("div");stage.className="world-3d-stage";stage.setAttribute("aria-label","Mapa tridimensional interactivo de las cinco regiones de inglés");
- stage.innerHTML='<div class="world-3d-caption"><div><b>Explora tu mundo</b><small>Islas flotantes · toca una región para viajar</small></div><span class="world-3d-chip">MODO AVENTURA</span></div><span class="world-3d-cloud cloud-a" aria-hidden="true"></span><span class="world-3d-cloud cloud-b" aria-hidden="true"></span><span class="world-3d-mountain mountain-left" aria-hidden="true"></span><span class="world-3d-mountain mountain-right" aria-hidden="true"></span><span class="world-3d-aurora" aria-hidden="true"></span><span class="world-3d-orb" aria-hidden="true"></span><span class="world-3d-waterfall" aria-hidden="true"></span><svg class="world-3d-route" viewBox="0 0 360 365" preserveAspectRatio="none" aria-hidden="true"><path d="M 40 245 C 72 220, 100 118, 157 105 S 268 110, 309 178 S 251 280, 185 286 S 80 265, 40 245"/></svg>';
+ stage.innerHTML='<canvas class="world-3d-canvas" id="world3dCanvas"></canvas><div class="world-3d-caption"><div><b>Explora tu mundo</b><small>Islas flotantes · toca una región para viajar</small></div><span class="world-3d-chip">MODO AVENTURA</span></div><span class="world-3d-cloud cloud-a" aria-hidden="true"></span><span class="world-3d-cloud cloud-b" aria-hidden="true"></span><span class="world-3d-mountain mountain-left" aria-hidden="true"></span><span class="world-3d-mountain mountain-right" aria-hidden="true"></span><span class="world-3d-aurora" aria-hidden="true"></span><span class="world-3d-orb" aria-hidden="true"></span><span class="world-3d-waterfall" aria-hidden="true"></span><svg class="world-3d-route" viewBox="0 0 360 365" preserveAspectRatio="none" aria-hidden="true"><path d="M 40 245 C 72 220, 100 118, 157 105 S 268 110, 309 178 S 251 280, 185 286 S 80 265, 40 245"/></svg>';
  const islandPositions=[["12%","64%"],["42%","34%"],["82%","48%"],["26%","78%"],["72%","82%"]];
  WORLD_LEVELS.forEach((level,index)=>{
    const snapshot=worldZoneSnapshot(level),isUnlocked=rank[level]<=unlockedMax,isCurrent=rank[level]===currentRank;
@@ -255,7 +256,7 @@ function renderWorldMap(){
  scene.append(path);
  const legend=document.createElement("div");legend.className="world-map-legend";
  [["","Disponible"],["","Consolidada"],["","Bloqueada"]].forEach((item,index)=>{const entry=document.createElement("span"),dot=document.createElement("i");dot.setAttribute("aria-hidden","true");const label=document.createElement("span");label.textContent=item[1];entry.append(dot,label);legend.append(entry)});
- scene.append(legend);root.append(scene);
+ scene.append(legend);root.append(scene);initWorld3D(stage.querySelector("#world3dCanvas"));
  const note=document.createElement("p");note.className="muted small world-footnote";note.textContent="Criterio de dominio: al menos cinco actividades distintas, buen rendimiento y evidencias suficientes de comprensión y transferencia. Es una señal de progreso de esta app, no una certificación oficial MCER.";root.append(note);
 }
 
@@ -413,4 +414,4 @@ function progress(){let a=data.attempts,n=a.length,c=a.filter(x=>x.correct).leng
 $("export").onclick=()=>{let diagnostic=null;try{diagnostic=JSON.parse(localStorage.getItem("englishAdaptive.diagnostic.v1")||"null")}catch{}let backup={version:2,app:data,diagnostic};let blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="english-adaptive-progreso.json";a.click();URL.revokeObjectURL(url)};
 $("reset").onclick=()=>{if(confirm("¿Borrar todo el progreso guardado en este dispositivo?")){data={attempts:[],index:0,streak:0,xp:0,unlockedBadges:[],bestStreak:0};localStorage.removeItem("englishAdaptive.diagnostic.v1");save();progress();render()}};
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",async()=>{let reloading=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloading){reloading=true;location.reload()}});try{const registration=await navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"});await registration.update()}catch(error){console.warn("No se pudo actualizar el modo sin conexión:",error)}});
-render();refreshGame();renderCourse();
+render();refreshGame();renderCourse();initWorld3D(document.getElementById("home3dCanvas"));
