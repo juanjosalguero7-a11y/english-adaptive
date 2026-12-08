@@ -8,6 +8,7 @@ const diagnostic = readFileSync("diagnostic.js", "utf8");
 const adaptiveContent = readFileSync("adaptive-content.js", "utf8");
 const curriculum = readFileSync("curriculum.js", "utf8");
 const gameSystems = readFileSync("game-systems.js", "utf8");
+const world3d = readFileSync("world3d.js", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -45,7 +46,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v32"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v33"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -116,5 +117,10 @@ if (!gameSystems.includes("getDailyQuest") || !gameSystems.includes("getQuestPro
 
 if (!html.includes("./immersive.css") || !html.includes("teaser-cloud") || !html.includes("teaser-crystal") || !app.includes("pointermove") || !app.includes("dashboardMascot") || !sw.includes("./immersive.css")) {
   console.error("Immersive world scene or companion integration is missing.");
+  process.exitCode = 1;
+}
+
+if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnimationFrame") || !app.includes("initWorld3D") || !sw.includes("./world3d.js") || !html.includes("home3dCanvas")) {
+  console.error("Native WebGL world renderer is missing or not integrated.");
   process.exitCode = 1;
 }
