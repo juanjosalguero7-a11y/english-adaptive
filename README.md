@@ -50,6 +50,12 @@ El mapa usa el nivel del diagnóstico solo como hipótesis de partida. La regió
 
 La cobertura todavía es limitada: cinco dimensiones y una distribución desigual de actividades no bastan para certificar un nivel MCER completo. Las respuestas escritas se validan con variantes predefinidas y la escucha usa voz sintética del dispositivo; no hay todavía corrección semántica con IA ni evaluación oral.
 
+## EVOLVE: progresión multidimensional
+
+La pestaña Ámbitos incluye cuatro rutas de desarrollo con tres misiones iniciales por ruta. Cada misión solicita un resultado concreto y una reflexión antes de registrar la actividad. El sistema concede 20 XP por registro, mantiene niveles globales y por ámbito, calcula días activos y conserva un historial exportable. Los retos pueden repetirse en días distintos. La actividad de inglés se muestra como contexto informativo y se lee desde el almacenamiento existente, sin sobrescribirlo.
+
+La progresión no debe interpretarse como una medida objetiva de inteligencia, salud, capacidad profesional o dominio lingüístico. El XP representa actividad registrada, no una prueba independiente de calidad.
+
 ## Privacidad y almacenamiento
 
 - El progreso se guarda localmente en el navegador mediante localStorage.
