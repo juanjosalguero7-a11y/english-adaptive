@@ -1,3 +1,19 @@
+# EVOLVE
+
+EVOLVE es la nueva etapa del proyecto English Adaptive. Conserva el motor de aprendizaje de inglés y amplía la aplicación hacia un sistema de desarrollo personal multidimensional.
+
+## Estado de implementación
+
+- **Conservado:** curso de inglés, diagnóstico A1–C1, práctica adaptativa, evidencias de comprensión y transferencia, XP, logros, compañero y mundo 3D.
+- **Añadido:** identidad EVOLVE, navegación por ámbitos y cuatro áreas iniciales: aprendizaje y pensamiento, comunicación, bienestar y hábitos, trabajo y proyectos.
+- **Funcional ahora:** cada ámbito permite registrar una autoevaluación inicial de 1–5 y un objetivo concreto; los datos se guardan localmente en el dispositivo.
+- **Privacidad:** sin cuenta, sin servidor y sin API de pago. La valoración es una referencia subjetiva, no una evaluación clínica ni una medición objetiva de capacidad.
+- **Pendiente:** retos verificables por ámbito, evaluación basada en evidencias, adaptación transversal, progresión de habilidades, recompensas compartidas y expansión del mundo 3D.
+
+La evolución de una habilidad no se dará por demostrada solo por una puntuación autodeclarada. El diseño debe combinar práctica, resultados observables, retención y transferencia.
+
+---
+
 # English Adaptive
 
 Una aplicación web progresiva (PWA) para aprender inglés mediante un recorrido de lecciones y práctica adaptativa.
