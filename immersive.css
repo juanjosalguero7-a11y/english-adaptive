@@ -1,0 +1,66 @@
+
+/* Immersive game layer */
+.wrap{max-width:780px}
+header{padding-bottom:17px}
+nav{overflow-x:auto;scrollbar-width:none;justify-content:space-between}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;white-space:nowrap}
+.dashboard-welcome{padding:5px 4px 15px}
+.world-teaser{display:block;position:relative;min-height:320px;height:clamp(300px,78vw,390px);border:1px solid #547d87;border-radius:26px;overflow:hidden;margin:0 0 16px;background:linear-gradient(180deg,#193c56,#1e5361 54%,#163b43);box-shadow:0 22px 48px #020a13a8,inset 0 1px #ffffff30;isolation:isolate;perspective:1000px;transform-style:preserve-3d}
+.world-teaser:after{content:"";position:absolute;inset:48% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,#09172720 24%,#091727e8)}
+.world-teaser-art{position:absolute;inset:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#a7dce055,transparent 37%),linear-gradient(160deg,#102b45,#286078 54%,#102b3c);transform-style:preserve-3d}
+.world-teaser-art:before{width:125%;height:43%;left:-12%;bottom:-17%;border-radius:50%;background:linear-gradient(180deg,#438d79,#1a574e 55%,#123b45);box-shadow:0 -16px 38px #9ef3c522;filter:none;transform:rotateX(12deg)}
+.world-teaser-art:after{width:52%;height:26%;right:-12%;bottom:-12%;border-radius:50%;background:linear-gradient(145deg,#294f61,#17364b)}
+.teaser-star{z-index:1;text-shadow:0 0 12px #fff}
+.star-a{left:16%;top:15%;font-size:23px}.star-b{right:22%;top:27%;font-size:18px}
+.teaser-island{width:clamp(64px,18vw,92px);height:clamp(56px,15vw,76px);border:0;border-radius:24px;background:linear-gradient(145deg,#d2f3b4,#72bd8c 38%,#32776f 75%,#20525b);box-shadow:0 13px 0 -3px #174b51,0 25px 22px -12px #071622,inset 0 3px 6px #ffffffaa;font-size:clamp(26px,8vw,42px);transform:rotateX(54deg) rotateZ(-24deg);animation:teaserFloat 5s ease-in-out infinite}
+.island-a{left:14%;top:39%}.island-b{right:12%;top:19%;animation-delay:-2s;background:linear-gradient(145deg,#f3f5ff,#9db5d4 45%,#536b94 78%,#344b70);box-shadow:0 13px 0 -3px #344768,0 25px 22px -12px #071622,inset 0 3px 6px #fff}
+.teaser-route{left:28%;top:40%;width:52%;height:32%;border-width:3px;border-color:#dcffb8aa;filter:drop-shadow(0 0 7px #baff8c)}
+.teaser-player{left:48%;top:46%;z-index:4;font-size:clamp(34px,10vw,50px);filter:drop-shadow(0 8px 7px #06151d);animation:avatarHover 2.8s ease-in-out infinite;transform:translateZ(75px)}
+.teaser-cloud{position:absolute;z-index:1;left:8%;top:24%;width:70px;height:20px;border-radius:50px;background:#e4f8ff66;filter:blur(1px);box-shadow:18px -8px 0 -4px #e4f8ff66,-18px -5px 0 -6px #e4f8ff66;animation:teaserCloud 17s ease-in-out infinite alternate}
+.teaser-cloud.cloud-two{left:auto;right:4%;top:47%;transform:scale(.7);animation-delay:-8s}
+.teaser-crystal{position:absolute;z-index:2;right:34%;top:13%;font-size:30px;color:#d9ffb9;text-shadow:0 0 20px #caff9f;animation:crystalPulse 3s ease-in-out infinite}
+.world-teaser-copy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:24px 20px 19px;background:linear-gradient(180deg,transparent,#081827e8 30%)}
+.world-teaser-copy .section-kicker{font-size:.62rem}.world-teaser-copy h3{font-size:1.28rem;margin:5px 0;letter-spacing:-.04em}.world-teaser-copy p{font-size:.75rem;max-width:37ch;margin:0 0 12px}
+.world-teaser-button{padding:10px 14px;border-radius:12px;box-shadow:0 5px 18px #a7f36b33}
+.companion-card{position:relative;overflow:hidden;min-height:142px;grid-template-columns:62px minmax(0,1fr);background:radial-gradient(circle at 15% 50%,#4c987d44,transparent 45%),linear-gradient(145deg,#172e42,#101d31)}
+.companion-art{position:relative;z-index:0;min-height:74px;font-size:3rem;filter:drop-shadow(0 9px 10px #0008);transform-style:preserve-3d}
+.companion-art:before{content:"";position:absolute;z-index:-1;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#b8ff9b55,transparent 68%);filter:blur(3px)}
+.companion-art:after{content:"";position:absolute;z-index:-2;bottom:2px;width:50px;height:13px;border-radius:50%;background:#07162299;filter:blur(4px)}
+.world-3d-stage{height:clamp(390px,105vw,465px);border-radius:27px;background:radial-gradient(ellipse at 50% 17%,#8bc9d244,transparent 40%),radial-gradient(ellipse at 50% 70%,#2d8d8066,transparent 50%),linear-gradient(180deg,#102c48,#1c5366 55%,#102d40);perspective:1100px}
+.world-3d-stage:before{opacity:.42;background-size:31px 31px;transform:translate(calc(var(--look-x,0)*-7px),calc(var(--look-y,0)*-5px))}
+.world-3d-stage:after{height:190px;bottom:-105px;background:linear-gradient(180deg,#3b947c,#1c6158 60%,#123c48);box-shadow:0 -24px 65px #8df6d022}
+.world-3d-mountain{position:absolute;z-index:0;bottom:17%;width:55%;height:40%;background:linear-gradient(145deg,#7698aa,#3b647e 56%,#244b65);clip-path:polygon(0 100%,28% 22%,43% 53%,66% 0,100% 100%);opacity:.55}
+.world-3d-mountain.mountain-left{left:-8%}.world-3d-mountain.mountain-right{right:-12%;bottom:22%;transform:scale(.75)}
+.world-3d-aurora{position:absolute;z-index:0;left:15%;right:15%;top:22%;height:70px;border-radius:50%;background:linear-gradient(90deg,transparent,#a7f36b20,#8adfff28,transparent);filter:blur(17px);animation:auroraShift 8s ease-in-out infinite alternate}
+.world-3d-orb{position:absolute;z-index:1;right:14%;top:19%;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#d5f8c7 18%,#78b8b2 55%,#315c78);box-shadow:0 0 24px #caff9f77,0 0 60px #9fe8ff44;animation:orbFloat 5s ease-in-out infinite}
+.world-3d-waterfall{position:absolute;z-index:1;left:47%;bottom:4%;width:7px;height:74px;border-radius:50%;background:linear-gradient(180deg,#c8f7ff99,#76d9e866,transparent);filter:blur(3px);opacity:.8}
+.world-3d-island{transform:translate(-50%,-50%) translate3d(calc(var(--look-x,0)*6px),calc(var(--look-y,0)*5px),18px);transition:filter .25s}
+.world-3d-island:hover:not(:disabled){filter:brightness(1.16)}
+.world-3d-island:hover:not(:disabled) .world-island-icon{transform:translateY(-9px) scale(1.08)}
+.world-island-rock{height:67px;top:34px;border-radius:26px 19px 30px 21px;box-shadow:0 17px 0 -2px #164653,0 27px 19px -9px #061724c9,inset 0 4px 7px #ffffff88,0 0 26px #a7f36b18}
+.world-island-rock:before{content:"";position:absolute;left:18%;right:17%;top:10%;height:22%;border-radius:50%;background:#efffdc66;filter:blur(5px)}
+.world-island-rock:after{content:"";position:absolute;left:14%;right:14%;bottom:-7px;height:17px;border-radius:50%;background:#153e50;filter:blur(2px)}
+.world-island-icon{top:0;font-size:2.1rem;filter:drop-shadow(0 7px 7px #071722)}
+.world-island-label{bottom:-2px;font-size:.64rem;letter-spacing:.08em}
+.world-journey{display:none!important}
+.lesson-banner{position:relative;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:14px;border:1px solid #466a72;border-radius:18px;background:linear-gradient(125deg,#183d49,#1c344b 55%,#30305b);box-shadow:0 13px 30px #0004;overflow:hidden}
+.lesson-banner:after{content:"✦";position:absolute;right:13px;top:-24px;font-size:90px;color:#d9ffbd12;pointer-events:none}
+.lesson-banner>div:last-child{grid-column:2;width:100%;margin-top:2px}
+.lesson-banner .lesson-progress-track{width:100%;height:6px}
+.lesson-intro{background:linear-gradient(145deg,#172d43,#111c30);border-color:#3a596b}
+.exercise-card{position:relative;overflow:hidden;background:linear-gradient(150deg,#172c43,#111b30);border-color:#3c566d}
+.exercise-card:before{content:"";position:absolute;right:-50px;top:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#a7f36b16,transparent 68%);pointer-events:none}
+.exercise-card>*{position:relative}
+.option{background:linear-gradient(120deg,#1b3049,#14243a);border-color:#3a526a;box-shadow:0 6px 15px #0002}
+.option:hover{border-color:#a7f36b88;transform:translateY(-2px)}
+.option:active{transform:translateY(0) scale(.99)}
+@keyframes teaserFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes avatarHover{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -11px;rotate:4deg}}
+@keyframes teaserCloud{from{translate:-8px 0}to{translate:22px 0}}
+@keyframes crystalPulse{0%,100%{opacity:.65;scale:.9}50%{opacity:1;scale:1.15}}
+@keyframes auroraShift{from{opacity:.35;transform:translateX(-12px) scaleX(.9)}to{opacity:.85;transform:translateX(12px) scaleX(1.1)}}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:520px){.world-teaser{height:330px;min-height:330px}.world-teaser-art{min-height:0}.world-teaser-copy{padding:24px 17px 17px}.world-3d-stage{height:405px}.world-3d-island{width:101px;height:112px}.world-island-rock{height:59px}.world-island-icon{font-size:1.9rem}.world-3d-caption small{max-width:180px}.world-3d-chip{font-size:.53rem;padding:5px 7px}}
+@media(max-width:380px){.world-3d-stage{height:380px}.world-3d-island{width:91px;height:103px}.world-island-rock{height:53px;left:6px;right:6px}.world-island-icon{font-size:1.7rem}.world-island-label{font-size:.54rem}}
+@media(prefers-reduced-motion:reduce){.teaser-island,.teaser-player,.teaser-cloud,.teaser-crystal,.world-3d-aurora,.world-3d-orb{animation:none}.world-3d-island,.world-island-rock,.option{transition:none}}
