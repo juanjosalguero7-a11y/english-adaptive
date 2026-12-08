@@ -154,7 +154,7 @@ function worldZoneSnapshot(level){
  return {bank,attempts,unique,accuracy,why,transfer,whyRate,transferRate,mastered};
 }
 function renderWorldMap(){
- const root=$("worldMap");if(!root)return;root.replaceChildren();
+ const root=$("worldMap");if(!root)return;if(root._world3dCleanup){root._world3dCleanup();root._world3dCleanup=null}root.replaceChildren();
  const profile=getDiagnosticProfile(),rank={A1:1,A2:2,B1:3,B2:4,C1:5};
  let currentRank=rank[profile?.level]||1;
  WORLD_LEVELS.forEach(level=>{if(worldZoneSnapshot(level).mastered)currentRank=Math.max(currentRank,rank[level])});
@@ -256,7 +256,7 @@ function renderWorldMap(){
  scene.append(path);
  const legend=document.createElement("div");legend.className="world-map-legend";
  [["","Disponible"],["","Consolidada"],["","Bloqueada"]].forEach((item,index)=>{const entry=document.createElement("span"),dot=document.createElement("i");dot.setAttribute("aria-hidden","true");const label=document.createElement("span");label.textContent=item[1];entry.append(dot,label);legend.append(entry)});
- scene.append(legend);root.append(scene);initWorld3D(stage.querySelector("#world3dCanvas"));
+ scene.append(legend);root.append(scene);root._world3dCleanup=initWorld3D(stage.querySelector("#world3dCanvas"));
  const note=document.createElement("p");note.className="muted small world-footnote";note.textContent="Criterio de dominio: al menos cinco actividades distintas, buen rendimiento y evidencias suficientes de comprensión y transferencia. Es una señal de progreso de esta app, no una certificación oficial MCER.";root.append(note);
 }
 
