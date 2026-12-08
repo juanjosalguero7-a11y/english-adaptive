@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --check app.js && node --check diagnostic.js && node --check adaptive-content.js && node --check curriculum.js && node --test scripts/*.test.mjs && node scripts/smoke-check.mjs"
+    "test": "node --check app.js && node --check world3d.js && node --check diagnostic.js && node --check adaptive-content.js && node --check curriculum.js && node --test scripts/*.test.mjs && node scripts/smoke-check.mjs"
   }
 }
