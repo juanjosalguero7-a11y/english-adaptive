@@ -7,6 +7,7 @@ const engine = readFileSync("learning-engine.js", "utf8");
 const diagnostic = readFileSync("diagnostic.js", "utf8");
 const adaptiveContent = readFileSync("adaptive-content.js", "utf8");
 const curriculum = readFileSync("curriculum.js", "utf8");
+const gameSystems = readFileSync("game-systems.js", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -44,7 +45,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v29"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v30"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -105,3 +106,10 @@ if (!engine.includes("evaluateChoice") || !engine.includes("evaluateTextAnswer")
 }
 
 if (!process.exitCode) console.log("Application smoke checks passed.");
+if (!gameSystems.includes("getDailyQuest") || !gameSystems.includes("getQuestProgress") || !gameSystems.includes("getCompanionStage") ||
+    !app.includes("renderDailyQuest") || !app.includes("renderCompanion") ||
+    !html.includes('id="dailyQuestTitle"') || !html.includes('id="companionIcon"') ||
+    !sw.includes('"./game-systems.js"')) {
+  console.error("Daily challenge or evolving companion system is missing.");
+  process.exitCode = 1;
+}
