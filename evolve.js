@@ -10,7 +10,7 @@ function renderDomain(id){
  score.textContent=item?("Referencia inicial: "+item.rating+"/5 · Objetivo: "+item.goal):"Sin punto de partida";
  const form=document.getElementById("evolveForm-"+id);
  if(!form)return;
- if(item){form.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.rating)===item.rating));form.querySelector("[data-rating-label]").textContent=item.rating+"/5";form.querySelector("[data-goal]").value=item.goal}
+ if(item){form.dataset.selectedRating=String(item.rating);const opener=document.querySelector(`[data-open-domain="${id}"]`);if(opener)opener.textContent="Editar punto de partida";form.querySelectorAll("[data-rating]").forEach(b=>b.classList.toggle("selected",Number(b.dataset.rating)===item.rating));form.querySelector("[data-rating-label]").textContent=item.rating+"/5";form.querySelector("[data-goal]").value=item.goal}
 }
 function renderSummary(){
  const count=domains.filter(id=>state[id]).length;
