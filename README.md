@@ -80,3 +80,12 @@ La biblioteca contiene 42 actividades adaptativas distribuidas entre A1 y C1, co
 ## Retos y compañero
 
 El reto especial cambia cada día y pide dos actividades distintas correctas de un área concreta. Su recompensa se concede una sola vez al día. El compañero evoluciona al demostrar aciertos en ejercicios distintos, no por repetir intentos ni por acumular XP. Ambos sistemas funcionan localmente y conservan el progreso existente.
+
+
+## Escenario 3D y experiencia de juego
+
+- La pantalla de inicio incorpora un escenario de aventura con capas, islas flotantes, compañero evolutivo y animación.
+- El mapa de regiones se renderiza también mediante WebGL nativo, sin bibliotecas externas ni servicios de pago. Incluye islas low-poly, montañas, nubes, luces y movimiento de cámara por puntero.
+- Si el dispositivo no ofrece WebGL, permanece disponible la representación visual CSS de respaldo.
+- El renderizador y sus estilos se incluyen en la caché del service worker para el uso sin conexión.
+- El movimiento respeta la preferencia del sistema para reducir animaciones.
