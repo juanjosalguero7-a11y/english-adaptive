@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e1d">
-<meta name="description" content="EVOLVE: tu sistema personal de aprendizaje, autonomía y progreso.">
+<meta name="description" content="EVOLVE: tu sistema personal de aprendizaje, autonomía y progreso."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>EVOLVE — Tu mundo evoluciona contigo</title>
 <style>
 :root{color-scheme:dark;--bg:#080e1d;--panel:#111b2d;--panel2:#17243a;--line:#293b55;--text:#f4f7ff;--muted:#9cabc3;--lime:#b8f477;--cyan:#73d9d2;--violet:#a99aff;--gold:#ffd58b;--red:#ff929d}
@@ -94,6 +94,7 @@ $("addMission").addEventListener("click",()=>{const title=prompt("¿Qué resulta
 $("exportData").addEventListener("click",exportData);$("settingsBtn").addEventListener("click",()=>switchView("profile"));$("resetData").addEventListener("click",()=>{if(confirm("¿Borrar todo el progreso guardado en este dispositivo?")){state=fresh();save();toast("Progreso reiniciado.")}});$("exportData").addEventListener("click",exportData);
 function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="evolve-progreso.json";a.click();URL.revokeObjectURL(url);toast("Copia de progreso preparada.")}
 render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 </script>
 </body>
 </html>
