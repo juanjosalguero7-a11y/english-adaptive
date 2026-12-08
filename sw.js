@@ -1,5 +1,5 @@
-const CACHE="evolve-v40";
-const ASSETS=["./","./index.html","./immersive.css","./evolve-system.css","./world3d.js","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./game-systems.js","./evolve.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="evolve-v41";
+const ASSETS=["./","./index.html","./immersive.css","./evolve-system.css","./world3d.js","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./game-systems.js","./evolve.js","./local-ai.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
