@@ -9,6 +9,7 @@ const adaptiveContent = readFileSync("adaptive-content.js", "utf8");
 const curriculum = readFileSync("curriculum.js", "utf8");
 const gameSystems = readFileSync("game-systems.js", "utf8");
 const world3d = readFileSync("world3d.js", "utf8");
+const css = readFileSync("immersive.css", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -46,7 +47,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v33"/.test(sw)) {
+if (!/const CACHE="english-adaptive-v34"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -125,7 +126,7 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
   process.exitCode = 1;
 }
 
-if (!index.includes('id="homeWorldNodes"') || !index.includes('id="homeWorldAvatar"') ||
+if (!html.includes('id="homeWorldNodes"') || !html.includes('id="homeWorldAvatar"') ||
     !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
     !css.includes(".home-world-node.current") || !sw.includes("english-adaptive-v34")) {
   console.error("Interactive EVOLVE home world is missing or cache is stale.");
