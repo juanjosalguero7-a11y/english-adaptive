@@ -10,6 +10,8 @@ const curriculum = readFileSync("curriculum.js", "utf8");
 const gameSystems = readFileSync("game-systems.js", "utf8");
 const world3d = readFileSync("world3d.js", "utf8");
 const css = readFileSync("immersive.css", "utf8");
+const evolve = readFileSync("evolve.js", "utf8");
+const evolveCss = readFileSync("evolve-system.css", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -47,7 +49,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="english-adaptive-v34"/.test(sw)) {
+if (!/const CACHE="evolve-v38"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -128,7 +130,12 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
 
 if (!html.includes('id="homeWorldNodes"') || !html.includes('id="homeWorldAvatar"') ||
     !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
-    !css.includes(".home-world-node.current") || !sw.includes("english-adaptive-v34")) {
+    !css.includes(".home-world-node.current") || !sw.includes("evolve-v38")) {
   console.error("Interactive EVOLVE home world is missing or cache is stale.");
+  process.exitCode = 1;
+}
+
+if (!html.includes("./evolve-system.css") || !sw.includes("./evolve-system.css") || !evolve.includes("evolve.progress.v2") || !evolve.includes("function submitMission") || !evolve.includes("function exportData") || !evolveCss.includes(".ev-modal")) {
+  console.error("EVOLVE mission system, evidence capture, or offline styles are missing.");
   process.exitCode = 1;
 }
