@@ -166,3 +166,8 @@ if (!evolve.includes("TU CENTRO DE MANDO") || !evolve.includes("function getSmar
   console.error("Proactive emotion-inspired guide or low-typing interaction controls are missing.");
   process.exitCode = 1;
 }
+
+if (!html.includes('<button class="active" data-tab="evolve">Mi mundo</button>') || !html.includes('<section id="train" class="hidden">') || !html.includes('<section id="evolve">')) {
+  console.error("The integrated EVOLVE world is not configured as the landing experience.");
+  process.exitCode = 1;
+}
