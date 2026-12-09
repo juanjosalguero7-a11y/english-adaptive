@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {getAdaptiveChallenge} from "../domain-engine.js";
+const bank=[{id:"a",skill:"analysis",q:"A",o:["x","y"],a:1,e:"e"},{id:"b",skill:"memory",q:"B",o:["x","y"],a:0,e:"e"},{id:"c",skill:"analysis",q:"C",o:["x","y"],a:0,e:"e"},{id:"d",skill:"transfer",q:"D",o:["x","y"],a:1,e:"e"}];
+test("first challenge starts with first available question",()=>{const r=getAdaptiveChallenge(bank,[],"learning");assert.equal(r.item.id,"a");assert.equal(r.progress,0);assert.equal(r.bankSize,4)});
+test("an incorrect answer is retried before moving on",()=>{const a=[{track:"learning",questionId:"a",correct:false,at:"1"}];assert.equal(getAdaptiveChallenge(bank,a,"learning").item.id,"a")});
+test("a mastered question is not repeated and weak skills are prioritized",()=>{const a=[{track:"learning",questionId:"a",correct:true},{track:"learning",questionId:"b",correct:true},{track:"learning",questionId:"c",correct:false}];assert.equal(getAdaptiveChallenge(bank,a,"learning").item.id,"c")});
+test("progress counts unique mastered questions",()=>{const a=[{track:"learning",questionId:"a",correct:true},{track:"learning",questionId:"a",correct:true},{track:"learning",questionId:"b",correct:false}];assert.equal(getAdaptiveChallenge(bank,a,"learning").progress,1)});
+test("legacy difficulty-only records remain readable",()=>{const a=[{track:"learning",difficulty:0,correct:true}];assert.equal(getAdaptiveChallenge(bank,a,"learning").progress,1);assert.equal(getAdaptiveChallenge(bank,a,"learning").item.id,"b")});
+test("completed domain returns a completed state",()=>{const a=bank.map(q=>({track:"learning",questionId:q.id,correct:true}));const r=getAdaptiveChallenge(bank,a,"learning");assert.equal(r.complete,true);assert.equal(r.progress,4)});
