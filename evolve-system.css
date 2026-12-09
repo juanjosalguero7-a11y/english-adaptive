@@ -88,3 +88,7 @@ body nav{position:relative;top:auto;z-index:2;margin-bottom:18px}
 @media(min-width:560px){.ev-drive small{display:block;color:#aab8d2;font-size:.56rem;line-height:1.25;text-align:center}.ev-drive{padding:10px 6px}}
 @media(max-width:390px){.ev-inner-console{padding:14px;border-radius:21px}.ev-drive-grid{gap:5px}.ev-drive{padding:8px 2px}.ev-drive-orb{width:37px;height:37px}.ev-drive b{font-size:.59rem}.ev-smart-guide{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px}.ev-guide-avatar{width:50px;height:50px}.ev-guide-copy h4{font-size:.88rem}.ev-console-foot{font-size:.45rem}}
 @media(prefers-reduced-motion:reduce){.ev-drive-orb,.ev-guide-avatar,.ev-guide-aura,.ev-console-spark{animation:none!important}}
+
+/* Expressive original guide companion */
+.ev-guide-avatar b{display:block;position:relative;width:29px;height:20px;font-size:0;background:radial-gradient(circle at 23% 32%,#493047 0 2.1px,transparent 2.7px),radial-gradient(circle at 77% 32%,#493047 0 2.1px,transparent 2.7px),radial-gradient(ellipse at 22% 67%,#f6a4a8aa 0 3px,transparent 4px),radial-gradient(ellipse at 78% 67%,#f6a4a8aa 0 3px,transparent 4px)}
+.ev-guide-avatar b:after{content:"";position:absolute;left:9px;top:10px;width:11px;height:6px;border-bottom:2px solid #59384f;border-radius:0 0 12px 12px}
