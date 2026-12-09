@@ -163,7 +163,7 @@ if (!evolve.includes("getDailyRoute") || !evolve.includes("data-route-start") ||
 
 if (!evolve.includes("getDueReviews") || !evolve.includes("data-review-start") || !evolve.includes("data-review-rating") || !evolve.includes('id="ev-review-ratings"') || !evolve.includes('id="ev-modal-reward"') || !evolve.includes("createReview(log") || !reviewEngine.includes("export function rateReview") || !reviewEngine.includes("export function getDueReviews") || !evolveCss.includes(".ev-review-due")) { console.error("Spaced active-recall review loop is missing."); process.exitCode = 1; }
 
-if (!evolve.includes("TU CENTRO DE MANDO") || !evolve.includes("function getSmartSuggestion") || !evolve.includes("data-drive") || !evolve.includes("data-smart-action") || !evolve.includes("function speakGuide") || !evolve.includes("function startDictation") || !evolve.includes("data-fill-proof") || !evolve.includes("data-fill-reflection") || !evolveCss.includes(".ev-inner-console") || !evolveCss.includes(".ev-drive-orb") || !evolveCss.includes(".ev-smart-guide")) {
+if (!evolve.includes("TU CENTRO DE MANDO") || !evolve.includes("function getSmartSuggestion") || !evolve.includes("data-drive") || !evolve.includes("data-smart-action") || !evolve.includes("function speakGuide") || !evolve.includes("function startDictation") || !evolve.includes('minlength="20"') || !evolve.includes("¿Qué resultado concreto has conseguido?") || !evolveCss.includes(".ev-inner-console") || !evolveCss.includes(".ev-drive-orb") || !evolveCss.includes(".ev-smart-guide")) {
   console.error("Proactive emotion-inspired guide or low-typing interaction controls are missing.");
   process.exitCode = 1;
 }
