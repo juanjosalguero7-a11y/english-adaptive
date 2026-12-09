@@ -1,4 +1,4 @@
-const CACHE="evolve-v44";
+const CACHE="evolve-v45";
 const ASSETS=["./","./index.html","./immersive.css","./evolve-system.css","./world3d.js","./app.js","./diagnostic.js","./adaptive-content.js","./learning-engine.js","./curriculum.js","./game-systems.js","./evolve.js","./local-ai.js","./quest-engine.js","./review-engine.js","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
