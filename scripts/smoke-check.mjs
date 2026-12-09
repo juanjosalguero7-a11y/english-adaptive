@@ -15,6 +15,7 @@ const evolveCss = readFileSync("evolve-system.css", "utf8");
 const localAI = readFileSync("local-ai.js", "utf8");
 const questEngine = readFileSync("quest-engine.js", "utf8");
 const reviewEngine = readFileSync("review-engine.js", "utf8");
+const domainEngine = readFileSync("domain-engine.js", "utf8");
 
 const allHtmlIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
 const htmlIds = new Set(allHtmlIds);
@@ -171,3 +172,5 @@ if (!html.includes('<button class="active" data-tab="evolve">Mi mundo</button>')
   console.error("The integrated EVOLVE world is not configured as the landing experience.");
   process.exitCode = 1;
 }
+
+if (!evolve.includes("getAdaptiveChallenge") || !evolve.includes("data-jump-missions") || !domainEngine.includes("weakest") || !sw.includes("./domain-engine.js")) { console.error("Adaptive domain learning engine is missing."); process.exitCode = 1; }
