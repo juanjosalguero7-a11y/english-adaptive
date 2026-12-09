@@ -52,7 +52,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-if (!/const CACHE="evolve-v43"/.test(sw)) {
+if (!/const CACHE="evolve-v44"/.test(sw)) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
 }
@@ -133,7 +133,7 @@ if (!world3d.includes("getContext(\"webgl\"") || !world3d.includes("requestAnima
 
 if (!html.includes('id="homeWorldNodes"') || !html.includes('id="homeWorldAvatar"') ||
     !app.includes("function renderHomeWorld()") || !app.includes("homeWorldCurrent") ||
-    !css.includes(".home-world-node.current") || !sw.includes("evolve-v43")) {
+    !css.includes(".home-world-node.current") || !sw.includes("evolve-v44")) {
   console.error("Interactive EVOLVE home world is missing or cache is stale.");
   process.exitCode = 1;
 }
@@ -143,7 +143,7 @@ if (!html.includes("./evolve-system.css") || !sw.includes("./evolve-system.css")
   process.exitCode = 1;
 }
 
-if (!evolve.includes("allXP") || !evolve.includes("englishSkillStats") || !evolve.includes("data-track") || !evolveCss.includes(".ev-island") || !sw.includes("evolve-v43")) { console.error("EVOLVE shared progression, adaptive skill evidence, or 3D territory interactions are missing."); process.exitCode = 1; }
+if (!evolve.includes("allXP") || !evolve.includes("englishSkillStats") || !evolve.includes("data-track") || !evolveCss.includes(".ev-island") || !sw.includes("evolve-v44")) { console.error("EVOLVE shared progression, adaptive skill evidence, or 3D territory interactions are missing."); process.exitCode = 1; }
 
 if (!evolve.includes("ENTRENADOR ADAPTATIVO") || !evolve.includes("function answerChallenge") || !evolve.includes("function challengeFor") || !evolve.includes("data-answer")) {
   console.error("Interactive adaptive coach is missing.");
