@@ -40,3 +40,51 @@ body nav{position:relative;top:auto;z-index:2;margin-bottom:18px}
 
 /* Spaced recall review loop inspired by the MIT-licensed Kotoba scheduler and review UI. */
 .ev-review-due{margin:0 0 18px;padding:16px;border:1px solid #625a87;border-radius:20px;background:linear-gradient(145deg,#2b2850,#17263b)}.ev-review-due h3{margin:5px 0;font-size:1.04rem}.ev-review-due p{margin:0;color:#c0c6dc;font-size:.72rem;line-height:1.45}.ev-review-cards{display:grid;gap:8px;margin-top:13px}.ev-review-cards article{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #7770a4;border-radius:12px;background:#111b31}.ev-review-cards article>span{font-size:1.3rem}.ev-review-cards article>div{display:grid;gap:3px}.ev-review-cards b{font-size:.72rem}.ev-review-cards small{font-size:.58rem;color:#aab7d0}.ev-review-cards button{border:1px solid #c1a8ff;border-radius:10px;padding:8px 10px;background:#c1a8ff;color:#211b38;font-size:.65rem;font-weight:900}.ev-review-more{display:block;margin-top:9px;color:#aeb8d0;font-size:.59rem}.ev-review-ratings{margin-top:14px;padding:12px;border:1px solid #5a6480;border-radius:13px;background:#142239}.ev-review-ratings.hidden{display:none}.ev-review-ratings>span{display:block;margin-bottom:9px;font-size:.7rem;font-weight:800}.ev-review-ratings>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ev-review-ratings button{min-height:42px;padding:8px;border:1px solid #465a75;border-radius:10px;background:#1b2c43;color:#eaf1ff;font-size:.67rem;font-weight:750}.ev-review-ratings button.selected{border-color:#c1a8ff;background:#4b3b73;color:white}.ev-review-ratings button:first-child.selected{border-color:#f59aa4;background:#67313b}
+
+
+
+/* EVOLVE · inner control room — original emotion-inspired visual language */
+.ev-inner-console{position:relative;overflow:hidden;margin:12px 0 19px;padding:18px;border:1px solid #55436e;border-radius:25px;background:radial-gradient(ellipse at 10% 0%,#6b4a8933,transparent 42%),radial-gradient(ellipse at 95% 22%,#315d8133,transparent 38%),linear-gradient(145deg,#211c3a 0%,#17243a 54%,#142c3b 100%);box-shadow:0 18px 42px #05071366}
+.ev-console-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ev-console-heading h3{margin:5px 0 4px;font-size:1.2rem;letter-spacing:-.035em;color:#fff}
+.ev-console-heading p{margin:0;max-width:34ch;color:#bac5dc;font-size:.78rem;line-height:1.5}
+.ev-console-spark{font-size:2rem;color:#ffe08b;text-shadow:0 0 22px #ffc86d99;animation:evSpark 3s ease-in-out infinite}
+.ev-drive-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:17px 0}
+.ev-drive{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 3px 8px;border:1px solid #ffffff1b;border-radius:16px;background:#ffffff09;color:#eaf0ff;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.ev-drive:active{transform:scale(.94)}
+.ev-drive.selected{border-color:#f5e1a4;background:#ffffff18;box-shadow:0 0 0 2px #f4d38b26,0 8px 20px #0003}
+.ev-drive-orb{position:relative;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff 0 3%,var(--orb-hi) 10%,var(--orb) 57%,var(--orb-shadow) 100%);box-shadow:inset -5px -7px 12px #080c2355,0 0 18px var(--orb-glow);animation:evOrbFloat 4s ease-in-out infinite}
+.ev-drive-orb:before{content:"";position:absolute;inset:5px 8px auto;height:9px;border-radius:50%;background:#ffffff55;filter:blur(3px)}
+.ev-drive-orb i{position:relative;font-style:normal;font-size:1.2rem;filter:drop-shadow(0 2px 2px #1117)}
+.ev-drive b{font-size:.64rem;line-height:1.1}
+.ev-drive small{display:none}
+.ev-drive.violet{--orb:#a88af2;--orb-hi:#e2d4ff;--orb-shadow:#44316f;--orb-glow:#b48dff66}
+.ev-drive.blue{--orb:#67b9ee;--orb-hi:#d7f3ff;--orb-shadow:#24517e;--orb-glow:#5dc6ff66}
+.ev-drive.orange{--orb:#ffad59;--orb-hi:#ffe5a7;--orb-shadow:#90442c;--orb-glow:#ff9a4f66}
+.ev-drive.teal{--orb:#55d5c6;--orb-hi:#d2fff0;--orb-shadow:#1e6b71;--orb-glow:#55ead566}
+.ev-drive.pink{--orb:#f18ac2;--orb-hi:#ffe0f1;--orb-shadow:#853e77;--orb-glow:#ff8dcc66}
+.ev-smart-guide{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:13px;padding:14px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(115deg,#ffffff13,#ffffff08);box-shadow:inset 0 1px #ffffff12}
+.ev-guide-avatar{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:48% 52% 43% 57%;background:radial-gradient(circle at 34% 25%,#fff8,#fff0 25%),linear-gradient(145deg,#f6d57d,#d88e87 48%,#8d79d5);box-shadow:inset -8px -8px 16px #2c1b4a55,0 8px 22px #0005;animation:evGuideFloat 3.8s ease-in-out infinite}
+.ev-guide-avatar b{position:relative;font-size:2rem;color:#fff9;text-shadow:0 2px 8px #573e7b}
+.ev-guide-aura{position:absolute;inset:-6px;border:1px solid #f8d99a66;border-radius:50%;box-shadow:0 0 19px #e9b5ff44;animation:evAura 4s linear infinite}
+.ev-guide-copy{min-width:0}
+.ev-guide-copy h4{margin:3px 0 5px;color:#fff;font-size:.96rem;line-height:1.25}
+.ev-guide-copy p{margin:0;color:#c2cce0;font-size:.72rem;line-height:1.45}
+.ev-guide-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.ev-guide-start{border:0;border-radius:11px;padding:10px 12px;background:linear-gradient(110deg,#f7d88e,#f5b5a0);color:#32233b;font-size:.72rem;font-weight:850;box-shadow:0 5px 15px #0003}
+.ev-guide-start span{margin-left:4px}
+.ev-guide-speak{border:1px solid #ffffff27;border-radius:11px;padding:9px 10px;background:#ffffff0b;color:#e9eaff;font-size:.68rem;font-weight:700}
+.ev-console-foot{display:flex;justify-content:space-between;gap:8px;margin:12px 2px 0;color:#899bb8;font-size:.52rem;letter-spacing:.09em;font-weight:800}
+.ev-quick-picks{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 9px}
+.ev-quick-picks button{border:1px solid #455b79;border-radius:10px;padding:8px 10px;background:#1a2c43;color:#dce8f8;font-size:.72rem;font-weight:700}
+.ev-quick-picks button.selected{border-color:#b9e889;background:#293f38;color:#e5ffd1}
+.ev-input-with-voice{position:relative}
+.ev-input-with-voice textarea{padding-bottom:43px}
+.ev-dictate{display:block;margin:-39px 8px 12px auto;position:relative;border:1px solid #455b79;border-radius:9px;padding:6px 9px;background:#24374d;color:#dff4ff;font-size:.68rem;font-weight:700}
+@keyframes evOrbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes evGuideFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes evAura{to{transform:rotate(360deg)}}
+@keyframes evSpark{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(12deg) scale(1.12)}}
+@media(min-width:560px){.ev-drive small{display:block;color:#aab8d2;font-size:.56rem;line-height:1.25;text-align:center}.ev-drive{padding:10px 6px}}
+@media(max-width:390px){.ev-inner-console{padding:14px;border-radius:21px}.ev-drive-grid{gap:5px}.ev-drive{padding:8px 2px}.ev-drive-orb{width:37px;height:37px}.ev-drive b{font-size:.59rem}.ev-smart-guide{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px}.ev-guide-avatar{width:50px;height:50px}.ev-guide-copy h4{font-size:.88rem}.ev-console-foot{font-size:.45rem}}
+@media(prefers-reduced-motion:reduce){.ev-drive-orb,.ev-guide-avatar,.ev-guide-aura,.ev-console-spark{animation:none!important}}
