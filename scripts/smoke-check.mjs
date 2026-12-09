@@ -52,7 +52,7 @@ for (const required of ["ruleSelect", "reasoningSummary", "evidenceSummary", "ev
   }
 }
 
-const cacheVersion = sw.match(/const CACHE="(evolve-v\\d+)"/)?.[1];
+const cacheVersion = sw.match(/const CACHE="(evolve-v[0-9]+)"/)?.[1];
 if (!cacheVersion) {
   console.error("Service worker cache version was not updated.");
   process.exitCode = 1;
