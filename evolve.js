@@ -50,6 +50,7 @@ function challengeFor(id){const bank=challenges[id]||challenges.learning,history
 function answerChallenge(choice){const tr=state.selected||"learning",data=challengeFor(tr);if(data.complete)return;const correct=choice===data.item.a;state.challenge.answers.push({track:tr,choice,correct,difficulty:data.index,at:new Date().toISOString()});state.challenge.feedback={track:tr,correct,explanation:data.item.e};if(correct){state.challenge.progress[tr]=data.progress+1;state.challenge.xp=(state.challenge.xp||0)+10;}save();render();}
 
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+if(state.pulse.day!==today())state.pulse={day:today(),mode:"auto"};
 const safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const logs=id=>state.logs.filter(x=>x.track===id),todayLogs=()=>state.logs.filter(x=>x.day===today());
 const english=()=>{try{const d=JSON.parse(localStorage.getItem(ENGLISH_KEY)||"{}");return {attempts:Array.isArray(d.attempts)?d.attempts:[],xp:Number(d.xp)||0}}catch{return {attempts:[],xp:0}}};
